@@ -10,7 +10,7 @@ import { logFailure } from '@/lib/utils/log';
 
 export async function POST(req: Request) {
   try {
-    // The buyer is the signed-in user: the account id and the e-mail come from the profile,
+    // The buyer is the signed-in user: the account id comes from the profile,
     // never from the request, so a session cannot be made in another account's name.
     const profile = await currentProfile();
     if (!profile) {
@@ -43,7 +43,7 @@ export async function POST(req: Request) {
     const session = await stripeClient.checkout.sessions.create(
       subscriptionSessionParams({
         priceId,
-        buyer: { userId: profile.user_id, email: profile.email || null },
+        buyer: { userId: profile.user_id },
         discount,
         siteUrl: SITE_URL,
       }),

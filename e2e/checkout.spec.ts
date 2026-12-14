@@ -7,7 +7,7 @@ import { formatMoney, formatUsd } from '@/lib/pricing/format';
 import type { FollowerDiscount } from '@/lib/types/discount';
 import { expect, test } from './fixtures';
 
-const BUYER = { userId: '00000000-0000-0000-0000-000000000001', email: 'user@example.com' };
+const BUYER = { userId: '00000000-0000-0000-0000-000000000001' };
 const SITE = 'http://localhost:3000';
 const NONE: FollowerDiscount = { active: false, percent: null, expires_at: null, stripe_coupon_id: null };
 const FOLLOWER: FollowerDiscount = {
@@ -28,12 +28,12 @@ test.describe('the session', () => {
       line_items: [{ price: 'price_basic_month', quantity: 1 }],
       success_url: `${SITE}/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${SITE}/profile/plans`,
-      customer_email: BUYER.email,
       client_reference_id: BUYER.userId,
       metadata: { userId: BUYER.userId, customer_user_id: BUYER.userId },
       discounts: [{ coupon: 'example_follower_50' }],
     });
     expect(params).not.toHaveProperty('allow_promotion_codes');
+    expect(params).not.toHaveProperty('customer_email');
   });
 
   test('without a discount, or without a coupon for Stripe, the session has none', () => {
