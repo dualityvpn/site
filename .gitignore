@@ -52,14 +52,14 @@ public/robots.txt
 /test-results/
 /playwright-report/
 
-# Icons made from licensed artwork: not in this repository. scripts/fetch.sh puts the real
-# files (or the stand-ins from placeholders/) here before a build.
-/app/icon.png
-/app/apple-icon.png
-/app/favicon.ico
-/app/safari-pinned-tab.svg
+# Icons made from licensed artwork: not in this repository. deps/fetch.sh puts the real
+# files (or the stand-ins from deps/placeholders/) here before a build.
+/src/app/icon.png
+/src/app/apple-icon.png
+/src/app/favicon.ico
+/src/app/safari-pinned-tab.svg
 /public/icon-192.png
-# Clone of the private assets repository made by scripts/fetch.sh in CI
+# Clone of the private assets repository made by deps/fetch.sh in CI
 /.assets-cache/
 /public/assets/images/og/duality-home.png
 /public/assets/images/og/duality-pricing.png
@@ -73,31 +73,31 @@ public/robots.txt
 /public/assets/routing/Body.png
 /public/assets/routing/Body-1.png
 /public/assets/routing/Group-1171275253.png
-# The blog (posts and their images): not in this repository, put in place by scripts/fetch.sh.
+# The blog (posts and their images): not in this repository, put in place by deps/fetch.sh.
 # There are no stand-ins for it: without the assets repository the blog is empty.
 /content/blog/
 /public/assets/images/blog/
 # The operator's policies, white paper and llms.txt: not in this repository, put in place by
-# scripts/fetch.sh (the real files, or the stand-ins from placeholders/content/).
+# deps/fetch.sh (the real files, or the stand-ins from deps/placeholders/content/).
 /content/documents/
 /content/llms.txt
 # The landing pages' texts (/vpn-for, /not-working, /vpn-for-country): not in this repository, put
-# in place by scripts/fetch.sh. There are no stand-ins: without the assets repository those pages
+# in place by deps/fetch.sh. There are no stand-ins: without the assets repository those pages
 # and their hubs answer 404 and are left out of the sitemap and the footer.
 /content/landing/
-# The partner page's text (/partners): not in this repository, put in place by scripts/fetch.sh.
+# The partner page's text (/partners): not in this repository, put in place by deps/fetch.sh.
 # There are no stand-ins: without the assets repository the page answers 404.
 /content/partners/
-# The media kit's text (/creators): not in this repository, put in place by scripts/fetch.sh.
+# The media kit's text (/creators): not in this repository, put in place by deps/fetch.sh.
 # There is no stand-in: without the assets repository the page answers 404.
 /content/creators/
 # The product catalogue (products, prices, store ids): not in this repository, put in place by
-# scripts/fetch.sh from the private assets. There is no stand-in: without it the site runs on the
+# deps/fetch.sh from the private assets. There is no stand-in: without it the site runs on the
 # catalogue of the duality-config package.
 /catalog/
 # The icons of the payment methods outside the stores, one per method id: not in this repository, put
-# in place by scripts/fetch.sh. There are no stand-ins: without them a method shows its label alone.
+# in place by deps/fetch.sh. There are no stand-ins: without them a method shows its label alone.
 /public/assets/payment-methods/
-# The router guide's text (/router): not in this repository, put in place by scripts/fetch.sh.
+# The router guide's text (/router): not in this repository, put in place by deps/fetch.sh.
 # There is no stand-in: without the assets repository the page answers 404.
 /content/router/

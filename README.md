@@ -56,8 +56,8 @@ cp .env.example .env.local
 npm run dev                # http://localhost:3000
 ```
 
-`npm run dev` and `npm run build` first run `scripts/fetch.sh`, which puts the private images and
-texts in place, or neutral stand-ins from `placeholders/` when they are not available. A clone
+`npm run dev` and `npm run build` first run `deps/fetch.sh`, which puts the private images and
+texts in place, or neutral stand-ins from `deps/placeholders/` when they are not available. A clone
 builds and runs without any secret.
 
 ```

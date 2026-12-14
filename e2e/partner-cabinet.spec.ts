@@ -1,4 +1,4 @@
-// The partner cabinet, /partner (components/PartnerCabinet): the code issued on the site, the
+// The partner cabinet, /partner (src/components/PartnerCabinet): the code issued on the site, the
 // counts, the wallet and the payout request, against the partner endpoints of e2e/mock-api.mjs.
 import fs from 'node:fs';
 import path from 'node:path';

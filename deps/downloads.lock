@@ -1,6 +1,6 @@
-# What a build of the site takes from outside this repository. scripts/fetch.sh puts it in place
+# What a build of the site takes from outside this repository. deps/fetch.sh puts it in place
 # before `npm run dev` and `npm run build`; `--require-real` refuses the stand-ins.
-# Format: see the top of scripts/fetch.sh.
+# Format: see the top of deps/fetch.sh.
 
 # Icons, images, blog, landing pages and other texts: the operator's private assets repository.
 # The artwork is licensed from a third party; the licence does not allow redistribution. Also the product

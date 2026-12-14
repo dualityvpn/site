@@ -1,5 +1,5 @@
 // The text of /partners, the partner program for bloggers: one JSON file per language,
-// content/partners/partners.<locale>.json, put in place by scripts/fetch.sh from the private assets
+// content/partners/partners.<locale>.json, put in place by deps/fetch.sh from the private assets
 // (wiki page Partner-Page). There are no stand-ins.
 //
 // The file also holds the resellers' part (`resellers`), whose terms (wholesale discount, smallest

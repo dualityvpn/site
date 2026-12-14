@@ -1,4 +1,4 @@
-// The router guide, /router (lib/router/content.ts), and its installer, /router.sh (public/router.sh).
+// The router guide, /router (src/lib/router/content.ts), and its installer, /router.sh (public/router.sh).
 import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test } from './fixtures';

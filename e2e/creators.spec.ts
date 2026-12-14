@@ -1,4 +1,4 @@
-// The media kit for a paid integration, /creators (lib/creators/content.ts), and its link on /partners.
+// The media kit for a paid integration, /creators (src/lib/creators/content.ts), and its link on /partners.
 import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test } from './fixtures';

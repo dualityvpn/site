@@ -1,5 +1,5 @@
 // Sign-in and sign-up return to where they were sent from (`/signin?next=/partner`), and only to a path
-// of this site (lib/utils/return-path.ts): no open redirect.
+// of this site (src/lib/utils/return-path.ts): no open redirect.
 import { expect, test } from './fixtures';
 import { localizedReturnPath, returnTarget, safeReturnPath, withReturnPath } from '@/lib/utils/return-path';
 

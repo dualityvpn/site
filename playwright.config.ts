@@ -52,7 +52,7 @@ export default defineConfig({
       // Built before next dev starts (next dev keeps its own files in .next/dev). In CI the
       // landing pages get test texts (e2e/landing-texts.mjs), so that a hub and a page of every
       // kind are rendered.
-      command: `sh scripts/fetch.sh && node e2e/landing-texts.mjs && node e2e/partner-kit.mjs && npx next build && npx next start -p ${PRODUCTION_PORT}`,
+      command: `sh deps/fetch.sh && node e2e/landing-texts.mjs && node e2e/partner-kit.mjs && npx next build && npx next start -p ${PRODUCTION_PORT}`,
       port: PRODUCTION_PORT,
       timeout: 600_000,
       reuseExistingServer: false,
@@ -61,7 +61,7 @@ export default defineConfig({
     {
       // fetch.sh first: the icons are not in the repository (real files or stand-ins). In CI the cabinet
       // gets a test kit (e2e/partner-kit.mjs).
-      command: `sh scripts/fetch.sh && node e2e/partner-kit.mjs && npx next dev --turbopack -p ${PORT}`,
+      command: `sh deps/fetch.sh && node e2e/partner-kit.mjs && npx next dev --turbopack -p ${PORT}`,
       port: PORT,
       timeout: 180_000,
       reuseExistingServer: false,

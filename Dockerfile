@@ -59,7 +59,7 @@ COPY . .
 
 # Build Next.js app (creates standalone output) with the real icons, texts and product
 # catalogue. They are not in this repository (see https://github.com/dualityvpn/site/wiki/Build#what-a-build-downloads).
-# scripts/fetch.sh clones the private assets repository at the tag in downloads.lock and
+# deps/fetch.sh clones the private assets repository at the tag in deps/downloads.lock and
 # copies them in; --require-real makes the build fail rather than ship the stand-ins.
 # The catalogue lands in catalog/ and duality-config reads it from DUALITY_CONFIG_CATALOG:
 # a build whose catalog/ lacks a document stops with the package's CatalogNotFound.
@@ -70,7 +70,7 @@ COPY . .
 # neither the URL nor the clone is written to a layer.
 ENV DUALITY_CONFIG_CATALOG=/app/catalog
 RUN --mount=type=secret,id=assets_repo_url,required=true \
-    ASSETS_REPO_URL="$(cat /run/secrets/assets_repo_url)" sh scripts/fetch.sh --require-real \
+    ASSETS_REPO_URL="$(cat /run/secrets/assets_repo_url)" sh deps/fetch.sh --require-real \
     && npm run build \
     && rm -rf .assets-cache
 
@@ -91,7 +91,7 @@ COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 # The product catalogue the build was made with; the server reads the same one and does not
-# start without it (instrumentation.ts).
+# start without it (src/instrumentation.ts).
 COPY --from=builder --chown=nextjs:nodejs /app/catalog ./catalog
 ENV DUALITY_CONFIG_CATALOG=/app/catalog
 

@@ -1,6 +1,6 @@
 // The text of /creators, the media kit for channels that want a paid integration (a fixed fee per
 // video) rather than the partner program's share of sales: content/creators/creators.en.json, put
-// in place by scripts/fetch.sh from the private assets (wiki page Media-Kit). English
+// in place by deps/fetch.sh from the private assets (wiki page Media-Kit). English
 // only, no stand-in: without the file the page answers 404 and /partners shows no link to it.
 //
 // Server only, like the partner page.

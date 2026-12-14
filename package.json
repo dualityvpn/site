@@ -4,16 +4,16 @@
   "private": true,
   "license": "GPL-3.0-only",
   "scripts": {
-    "predev": "sh scripts/fetch.sh",
+    "predev": "sh deps/fetch.sh",
     "dev": "next dev --turbopack",
-    "predev:lan": "sh scripts/fetch.sh",
+    "predev:lan": "sh deps/fetch.sh",
     "dev:lan": "next dev --turbopack -H 0.0.0.0",
-    "prebuild": "sh scripts/fetch.sh",
+    "prebuild": "sh deps/fetch.sh",
     "build": "next build",
     "start": "next start",
     "lint": "npm run check:prices && eslint .",
-    "check:prices": "node scripts/check-no-hardcoded-prices.mjs",
-    "postbuild": "next-sitemap",
+    "check:prices": "node .github/scripts/check-no-hardcoded-prices.mjs",
+    "postbuild": "next-sitemap --config src/next-sitemap.config.js",
     "test:e2e": "playwright test"
   },
   "dependencies": {
@@ -58,5 +58,13 @@
     "prettier": "^3.5.3",
     "typescript": "^5",
     "typescript-eslint": "^8.34.1"
+  },
+  "prettier": {
+    "printWidth": 120,
+    "tabWidth": 2,
+    "singleQuote": true,
+    "semi": true,
+    "trailingComma": "all",
+    "singleAttributePerLine": true
   }
 }

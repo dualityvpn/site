@@ -4,8 +4,8 @@
  * written into the site instead of being read from duality-config.
  *
  * Rule: a price is written in exactly one place (duality-config). The site
- * reads it through lib/pricing/catalog.ts and formats it in
- * lib/pricing/format.ts. This script scans every tracked source/content file
+ * reads it through src/lib/pricing/catalog.ts and formats it in
+ * src/lib/pricing/format.ts. This script scans every tracked source/content file
  * for literals that look like one and exits 1 if it finds any.
  *
  * Usage: npm run check:prices
@@ -18,7 +18,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
+const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const git = (...args) => execFileSync('git', args, { cwd: repoRoot, encoding: 'utf8' });
 
 const SCANNED = /\.(tsx?|jsx?|mjs|json|mdx?|txt|html)$/;
@@ -26,8 +26,8 @@ const SKIPPED = [
   /^package(-lock)?\.json$/,
   /^docs\//,
   /^[A-Z_]+\.md$/, // README.md, AGENTS.md, … (developer docs, not shipped)
-  /^scripts\/check-no-hardcoded-prices\.mjs$/,
-  /^lib\/utils\/currency\.ts$/, // FX rates and currency symbols, not prices
+  /^\.github\/scripts\/check-no-hardcoded-prices\.mjs$/,
+  /^src\/lib\/utils\/currency\.ts$/, // FX rates and currency symbols, not prices
 ];
 
 const RULES = [
@@ -82,7 +82,7 @@ const problems = checkLiterals();
 if (problems.length) {
   console.error('Hardcoded price / plan figures found (they must come from duality-config):\n');
   for (const p of problems) console.error('  ' + p);
-  console.error('\nRead them from lib/pricing/catalog.ts and format with lib/pricing/format.ts.');
+  console.error('\nRead them from src/lib/pricing/catalog.ts and format with src/lib/pricing/format.ts.');
   process.exit(1);
 }
 console.log('✓ No hardcoded prices, package sizes or device limits.');

@@ -1,7 +1,7 @@
 // The text of the landing pages (data/landing-pages.ts): one JSON file per page and language,
 // content/landing/<kind>/<slug>.<locale>.json, plus content/landing/ui.<locale>.json for the hub
 // pages and the headings and labels around the text. The texts are the operator's and are not in
-// this repository: scripts/fetch.sh puts them in place from the private assets, and there are no
+// this repository: deps/fetch.sh puts them in place from the private assets, and there are no
 // stand-ins. A page is published when its English file is there; without the assets (a public
 // clone) no page is, and the routes, the hubs, the sitemap and the footer leave them out, the way
 // the blog is empty there.

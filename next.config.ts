@@ -2,8 +2,8 @@ import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
 import path from 'path';
-import { locales } from './i18n/locales';
-import { MINI_APP_PATH, TELEGRAM_WEB_ORIGIN } from './lib/config/config';
+import { locales } from './src/i18n/locales';
+import { MINI_APP_PATH, TELEGRAM_WEB_ORIGIN } from './src/lib/config/config';
 
 const securityHeaders = [
   {
@@ -47,7 +47,10 @@ const nextConfig: NextConfig = {
   // streaming metadata Googlebot got it in <body>, where Google ignores canonical and hreflang.
   htmlLimitedBots: /.*/,
   sassOptions: {
-    includePaths: [path.resolve('./')],
+    // `@use 'styles/variables'` in the .module.scss files resolves against src/: includePaths for
+    // Sass's legacy API, loadPaths for the modern one that Turbopack uses.
+    includePaths: [path.resolve('./src')],
+    loadPaths: [path.resolve('./src')],
   },
   async headers() {
     return [
@@ -77,6 +80,6 @@ const nextConfig: NextConfig = {
   },
 };
 
-const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 export default withNextIntl(nextConfig);

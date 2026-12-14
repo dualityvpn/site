@@ -1,4 +1,4 @@
-// The /partners earnings estimate (components/PartnersPage/EarningsCalculator, lib/partners/earnings.ts):
+// The /partners earnings estimate (src/components/PartnersPage/EarningsCalculator, src/lib/partners/earnings.ts):
 // monthly and yearly plans. A yearly customer's first fullSharePayments payments are its first years, at
 // fullSharePercent of net; every later yearly renewal is at laterSharePercent.
 import { expect, test } from './fixtures';
@@ -35,7 +35,7 @@ const usd = (text: string | null) => Number((text ?? '').replace(/[^\d.]/g, ''))
 
 test('the calculator offers yearly plans and says what a year brings', async ({ page }) => {
   const response = await page.goto('/en/partners');
-  // The page is published only with its text in the private assets (lib/partners/content.ts).
+  // The page is published only with its text in the private assets (src/lib/partners/content.ts).
   test.skip(response?.status() === 404, '/partners is not published without the private assets');
 
   const results = page.locator('dl[aria-live="polite"]');
