@@ -1,0 +1,99 @@
+html, body, div, span, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+abbr, address, cite, code,
+del, dfn, em, img, ins, kbd, q, samp,
+small, strong, sub, sup, var,
+b, i,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font-size: 100%;
+  outline: 0;
+  vertical-align: baseline;
+}
+
+ul {
+  list-style: none;
+}
+
+html {
+  box-sizing: border-box;
+}
+
+a {
+  outline: 0;
+  text-decoration: none;
+
+  &:hover, &:active, &:focus, &:visited {
+    outline: 0;
+    text-decoration: none;
+  }
+}
+
+input, select, textarea {
+  margin: 0;
+  background: #FFF;
+  border: 0;
+  box-shadow: none;
+  appearance: none;
+  font-family: inherit;
+  font-weight: 400;
+  outline: 0;
+}
+
+button {
+  margin: 0;
+  border: none;
+  box-shadow: none;
+  font-family: inherit;
+  outline: 0;
+}
+
+button::-moz-focus-inner,
+input::-moz-focus-inner,
+select::-moz-focus-inner {
+  padding: 0;
+  border: 0;
+  outline: 0;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+input[type="number"] {
+  appearance: textfield;
+}
+
+svg {
+  display: block;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+input::-webkit-calendar-picker-indicator{
+  display: none;
+}
+
+input[type="date"] {
+  height: 50px;
+  appearance: textfield;
+  padding-inline-start: 0;
+}
+
+input[type="date"] {
+  visibility: hidden !important;
+}

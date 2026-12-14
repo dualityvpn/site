@@ -1,0 +1,78 @@
+@use 'styles/mixins';
+@use 'styles/variables';
+
+.heroTitle {
+  margin-bottom: 0;
+}
+
+.heading {
+  font-size: variables.$textSizeL;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 16px;
+
+  @include mixins.mobile {
+    font-size: variables.$textSizeM;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+
+  @include mixins.mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.downloadButton {
+  margin-top: 50px;
+  max-width: 400px;
+
+  @include mixins.mobile {
+    margin-top: 40px;
+    width: 100%;
+  }
+}
+
+.imgWrap {
+  position: relative;
+  min-height: clamp(300px, 48vw, 640px);
+  overflow: visible;
+  margin-right: -54px;
+
+  @include mixins.mobile {
+    margin-top: 36px;
+    margin-right: -16px;
+  }
+}
+
+.image {
+  width: auto !important;
+  left: auto !important;
+}
+
+.devices {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 16px;
+
+  @include mixins.mobile {
+    margin-top: 24px;
+    align-items: start;
+  }
+}
+
+.deviceGrid {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.text {
+  font-size: variables.$textSizeS;
+  color: variables.$colorGrey;
+  white-space: nowrap;
+}

@@ -1,0 +1,85 @@
+@use '@/styles/mixins.scss' as m;
+@use '@/styles/variables.scss' as v;
+
+.outer {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 16px;
+
+  @include m.hideOnMobile();
+}
+
+.outerContainer {
+  margin-top: 44px;
+}
+
+.inner {
+  color: v.$colorBlack;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+}
+
+.innerContainer {
+  margin-top: 60px;
+}
+
+.cta {
+  width: fit-content;
+  margin-top: auto;
+}
+
+.ctaFree {
+  border: 1px solid v.$colorWhite;
+  margin-top: 75px;
+  margin-bottom: 40px;
+  width: fit-content;
+}
+
+.header {
+  margin-bottom: 60px;
+}
+
+.bigPrice {
+  font-size: v.$textSizeXXL;
+  font-weight: 600;
+}
+
+.smallPrice {
+  font-size: v.$textSizeS;
+  font-weight: 600;
+}
+
+.fullPrice {
+  font-size: v.$textSizeS;
+  margin-right: 8px;
+  opacity: 0.6;
+}
+
+.offer {
+  font-size: v.$textSizeS;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.subtitle {
+  font-size: v.$textSizeS;
+  margin-top: 12px;
+}
+
+.list {
+  list-style: disc inside;
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+  font-size: v.$textSizeXS;
+}
+
+.mobileOnly {
+  @include m.showOnMobile();
+}

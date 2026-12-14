@@ -1,0 +1,141 @@
+@use '@/styles/variables' as v;
+@use '@/styles/mixins';
+
+// --card-* are set in the Mini App (globals.scss); the website uses the fallbacks.
+.card {
+  flex: 1 1 280px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 20px;
+  border: 2px solid var(--card-border, #{v.$colorGrey});
+  background: var(--card-bg, #{v.$colorWhite});
+  color: var(--card-text, #{v.$colorBlack});
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
+
+  @include mixins.smallMobile {
+    padding: 16px;
+  }
+}
+
+.offer,
+.selected,
+.current {
+  border-color: var(--card-accent, #{v.$colorBlack});
+}
+
+.selectable {
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--card-accent, #{v.$colorBlack});
+    outline-offset: 2px;
+  }
+}
+
+.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--card-accent, #{v.$colorBlack});
+  color: var(--card-accent-text, #{v.$colorWhite});
+  font-size: v.$textSizeXXS;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.subtitle {
+  margin: -6px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--card-hint, #{v.$colorHint});
+}
+
+.priceBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.price {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.amount {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+
+  @include mixins.smallMobile {
+    font-size: 30px;
+  }
+}
+
+.per {
+  font-size: v.$textSizeXS;
+  color: var(--card-hint, #{v.$colorHint});
+}
+
+.fullPrice {
+  font-size: v.$textSizeS;
+  color: var(--card-hint, #{v.$colorHint});
+}
+
+.offer {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--card-hint, #{v.$colorHint});
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.statusDetail {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}

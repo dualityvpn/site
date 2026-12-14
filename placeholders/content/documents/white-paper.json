@@ -1,0 +1,18 @@
+{
+  "title": {
+    "en": "White Paper"
+  },
+  "items": {
+    "en": [
+      {
+        "term": "About this text",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Stand-in text: the real document is kept outside this repository (see https://github.com/dualityvpn/site/wiki/Texts-Not-in-the-Repository)."
+          }
+        ]
+      }
+    ]
+  }
+}

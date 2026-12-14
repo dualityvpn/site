@@ -1,0 +1,27 @@
+@use "styles/variables" as v;
+@use "styles/mixins" as m;
+
+.metaContainer {
+  padding-bottom: 60px;
+  border-bottom: 1px solid v.$colorGrey;
+
+  @include m.mobile {
+    padding-bottom: 24px;
+  }
+}
+
+.meta {
+  color: v.$colorGrey;
+  font-size: v.$textSizeL;
+  line-height: 38px;
+
+  @include m.mobile {
+    font-size: v.$textSizeXS;
+    line-height: 1.2;
+  }
+}
+
+.link {
+  text-decoration: underline;
+  color: v.$colorBlack;
+}

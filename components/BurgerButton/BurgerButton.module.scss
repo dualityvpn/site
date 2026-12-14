@@ -1,0 +1,79 @@
+@use "@/styles/mixins" as m;
+@use "@/styles/variables" as v;
+
+$w: 23px;     // total width
+$h: 16px;     // total height
+$th: 2px;     // line thickness
+$radius: 2px; // rounded edges
+$dur: 180ms;  // animation duration
+
+.button {
+  @include m.showOnMobile();
+
+  & {
+    position: relative;
+    width: $w;
+    height: $h;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    color: v.$colorBlack;
+
+    @include m.mobile {
+      display: inline-block;
+    }
+  }
+
+
+  &:after {
+    content: '';
+    position: absolute;
+    inset: -8px; // enlarge tap area
+  }
+}
+
+/* Shared line style */
+.line,
+.button::before,
+.button::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: $th;
+  background: currentColor;
+  border-radius: $radius;
+  transition: transform $dur ease, opacity $dur ease;
+}
+
+/* Center line (main span) */
+.line {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Top line: above center */
+.button::before {
+  top: 50%;
+  transform: translateY(calc(-50% - #{$h / 2 - $th / 2}));
+}
+
+/* Bottom line: below center */
+.button::after {
+  top: 50%;
+  transform: translateY(calc(-50% + #{$h / 2 - $th / 2}));
+}
+
+/* ---- Open state (X shape) ---- */
+.open {
+  .line { opacity: 0; } /* hide middle bar */
+
+  &::before {
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  &::after {
+    transform: translateY(-50%) rotate(-45deg);
+  }
+}

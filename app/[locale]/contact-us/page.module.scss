@@ -1,0 +1,58 @@
+@use "@/styles/variables" as v;
+@use "@/styles/mixins" as m;
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+
+  @include m.mobile {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.header {
+  font-size: v.$textSizeXL;
+  font-weight: 600;
+  margin-bottom: 24px;
+
+  @include m.mobile {
+    font-size: v.$textSizeS;
+    margin-bottom: 16px;
+  }
+}
+
+.grayText {
+  color: v.$colorGrey;
+  font-size: v.$textSizeM;
+  line-height: 1.4;
+
+  @include m.mobile {
+    font-size: v.$textSizeXS;
+    line-height: 1.2;
+  }
+}
+
+.link {
+  display: inline-block;
+  font-size: v.$textSizeM;
+  margin-bottom: 24px;
+
+  &:visited {
+    color: v.$colorBlack;
+  }
+
+  @include m.mobile {
+    font-size: v.$textSizeXS;
+    margin-bottom: 0;
+  }
+}
+
+.withMargin {
+  margin-bottom: 24px;
+
+  @include m.mobile {
+    margin-bottom: 0;
+  }
+}

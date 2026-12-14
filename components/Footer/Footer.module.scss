@@ -1,0 +1,64 @@
+@use '@/styles/variables';
+@use '@/styles/mixins';
+
+.footer {
+  padding: 54px;
+  color: variables.$colorWhite;
+  background-color: variables.$colorBlack;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+
+  @include mixins.tablet {
+    padding: 16px 16px 40px;
+  }
+}
+
+.flex {
+  display: flex;
+}
+
+.title {
+  position: relative;
+  font-size: 142px;
+  font-weight: 600;
+  line-height: 160px;
+  margin-bottom: 35px;
+
+  &::after {
+  }
+}
+
+.links {
+  gap: 100px;
+  margin-inline-start: auto;
+
+  @include mixins.tablet {
+    flex-direction: column;
+    margin-inline-start: 0;
+    gap: 40px;
+  }
+}
+
+.linksContainer {
+  gap: 16px;
+
+  @include mixins.tablet {
+    gap: 8px;
+  }
+
+  a {
+    @include mixins.tablet {
+      font-size: variables.$textSizeS;
+    };
+  }
+}
+
+.note {
+  color: variables.$colorGrey;
+  @include mixins.hideOnTablet();
+}
+
+.mobileNote {
+  color: variables.$colorGrey;
+  @include mixins.showOnTablet();
+}

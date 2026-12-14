@@ -1,0 +1,37 @@
+{
+  "home": "Home",
+  "hubs": {
+    "vpn-for": {
+      "navLabel": "Test hub vpn-for",
+      "metaTitle": "Test hub vpn-for",
+      "metaDescription": "Test hub vpn-for of the smoke tests.",
+      "h1": "Test hub vpn-for",
+      "intro": "A hub page made of test text."
+    },
+    "not-working": {
+      "navLabel": "Test hub not-working",
+      "metaTitle": "Test hub not-working",
+      "metaDescription": "Test hub not-working of the smoke tests.",
+      "h1": "Test hub not-working",
+      "intro": "A hub page made of test text."
+    },
+    "vpn-for-country": {
+      "navLabel": "Test hub vpn-for-country",
+      "metaTitle": "Test hub vpn-for-country",
+      "metaDescription": "Test hub vpn-for-country of the smoke tests.",
+      "h1": "Test hub vpn-for-country",
+      "intro": "A hub page made of test text."
+    }
+  },
+  "downloadHeading": "Download",
+  "faqHeading": "Questions",
+  "relatedHeading": "Related pages",
+  "blogHeading": "From the blog",
+  "nextHeading": "Next steps",
+  "links": {
+    "download": "Download",
+    "pricing": "Plans",
+    "servers": "Locations",
+    "home": "Home"
+  }
+}

@@ -1,0 +1,13 @@
+# What a build of the site takes from outside this repository. scripts/fetch.sh puts it in place
+# before `npm run dev` and `npm run build`; `--require-real` refuses the stand-ins.
+# Format: see the top of scripts/fetch.sh.
+
+# Icons, images, blog, landing pages and other texts: the operator's private assets repository.
+# The artwork is licensed from a third party; the licence does not allow redistribution. Also the product
+# catalogue (catalog/products.json, plans.json, paywalls.json), read through duality-config when
+# DUALITY_CONFIG_CATALOG names catalog/. It has no stand-in: without access to the private assets
+# nothing is copied there and the site runs on the config package's example catalogue (see
+# https://github.com/dualityvpn/site/wiki/Product-Catalogue).
+[private assets]
+platform = site
+tag      = v40

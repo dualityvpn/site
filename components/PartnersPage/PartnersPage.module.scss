@@ -1,0 +1,804 @@
+@use '@/styles/mixins.scss' as m;
+@use '@/styles/variables.scss' as v;
+
+// /partners. The site's own language: Outfit, black and white with the light grey cards, 20px card
+// corners, pill buttons. The one loud element is the payment strip in the hero: the terms drawn as one
+// customer's payments.
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 0;
+
+  @include m.mobile {
+    padding: 16px 0 0;
+  }
+
+  // Not the global 200px gap between the home page's sections.
+  section {
+    margin-bottom: 0;
+  }
+}
+
+// ==================== Hero ====================
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+
+  @include m.tablet {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+.title {
+  font-size: 76px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin: 0 0 28px;
+
+  @include m.tablet {
+    font-size: 56px;
+  }
+
+  @include m.mobile {
+    font-size: 40px;
+    margin-bottom: 20px;
+  }
+}
+
+.lead.lead {
+  font-size: v.$textSizeS;
+  line-height: 1.5;
+  max-width: 34em;
+  margin: 0 0 14px;
+  color: #333;
+
+  @include m.mobile {
+    font-size: v.$textSizeXS;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 32px;
+
+  @include m.mobile {
+    margin-top: 24px;
+  }
+}
+
+.textLink {
+  font-size: v.$textSizeXS;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+// ==================== The payment strip ====================
+
+.strip {
+  margin: 0;
+  background: v.$colorBlack;
+  color: v.$colorWhite;
+  border-radius: 20px;
+  padding: 32px 32px 28px;
+
+  @include m.mobile {
+    padding: 24px 20px 20px;
+  }
+}
+
+.stripTitle {
+  font-size: v.$textSizeXS;
+  color: v.$colorGrey;
+  margin-bottom: 28px;
+}
+
+.bars {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.barColumn,
+.laterGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  min-width: 0;
+}
+
+.barColumn {
+  flex: 1 1 0;
+}
+
+.laterGroup {
+  flex: 2.4 1 0;
+}
+
+.barValue {
+  // 40px and the margin: VALUE_SPACE of PaymentStrip.tsx.
+  flex-shrink: 0;
+  height: 40px;
+  margin-bottom: 10px;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+
+  @include m.mobile {
+    font-size: 28px;
+  }
+}
+
+.barTrack {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  // The bars' heights are a share of the track, below the value written on top of them.
+  height: 260px;
+  border-bottom: 1px solid #444;
+
+  @include m.mobile {
+    height: 190px;
+  }
+}
+
+.bar {
+  display: block;
+  width: 100%;
+  background: v.$colorWhite;
+  border-radius: 10px 10px 0 0;
+}
+
+.laterBars {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.laterBar {
+  display: block;
+  flex: 1 1 0;
+  background: v.$colorGrey;
+  border-radius: 8px 8px 0 0;
+}
+
+.barLabel {
+  font-size: 14px;
+  color: v.$colorGrey;
+  line-height: 1.3;
+}
+
+.stripCaption {
+  font-size: 14px;
+  color: v.$colorGrey;
+  margin: 24px 0 0;
+}
+
+// ==================== Facts ====================
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+  margin: 72px 0 0;
+
+  @include m.tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include m.mobile {
+    margin-top: 40px;
+    gap: 16px;
+  }
+}
+
+.fact {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+  padding-top: 16px;
+  border-top: 2px solid v.$colorBlack;
+}
+
+.factValue {
+  margin: 0;
+  font-size: v.$textSizeL;
+  font-weight: 600;
+  line-height: 1.1;
+
+  @include m.mobile {
+    font-size: v.$textSizeM;
+  }
+}
+
+.factLabel {
+  font-size: v.$textSizeXS;
+  color: v.$colorHint;
+  line-height: 1.35;
+
+  @include m.mobile {
+    font-size: 14px;
+  }
+}
+
+// ==================== Sections ====================
+
+.block {
+  margin-top: 120px;
+
+  @include m.mobile {
+    margin-top: 64px;
+  }
+}
+
+.heading {
+  font-size: v.$textSizeXL;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 32px;
+
+  @include m.mobile {
+    font-size: v.$textSizeM;
+    margin-bottom: 20px;
+  }
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding: 0;
+  list-style: none;
+
+  @include m.tablet {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+.step {
+  background: v.$colorLightGrey;
+  border-radius: 20px;
+  padding: 32px 28px 36px;
+
+  @include m.mobile {
+    padding: 24px 20px;
+  }
+}
+
+.stepNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: v.$colorBlack;
+  color: v.$colorWhite;
+  font-size: v.$textSizeS;
+  font-weight: 600;
+  margin-bottom: 28px;
+
+  @include m.mobile {
+    margin-bottom: 16px;
+  }
+}
+
+.stepTitle {
+  font-size: v.$textSizeM;
+  font-weight: 600;
+  margin: 0 0 10px;
+
+  @include m.mobile {
+    font-size: v.$textSizeS;
+  }
+}
+
+.stepText.stepText {
+  font-size: v.$textSizeXS;
+  line-height: 1.55;
+  color: #333;
+  margin: 0;
+}
+
+.list {
+  max-width: 820px;
+  padding-inline-start: 22px;
+  margin: 0;
+  list-style: disc;
+
+  li {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+
+    @include m.mobile {
+      font-size: v.$textSizeXS;
+    }
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
+
+.intro.intro {
+  max-width: 820px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #333;
+  margin: 0 0 16px;
+
+  @include m.mobile {
+    font-size: v.$textSizeXS;
+  }
+}
+
+.faq {
+  max-width: 880px;
+}
+
+// ==================== Calculator ====================
+
+.calculator {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px 56px;
+  background: v.$colorLightGrey;
+  border-radius: 20px;
+  padding: 40px;
+
+  @include m.tablet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @include m.mobile {
+    padding: 24px 20px;
+    gap: 28px;
+  }
+}
+
+.calculatorInputs {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.inputLabel {
+  display: block;
+  font-size: v.$textSizeXS;
+  color: v.$colorHint;
+  margin-bottom: 12px;
+  padding: 0;
+}
+
+// Monthly or yearly plans: two segments of one pill.
+.periodToggle {
+  border: 0;
+  margin: 0 0 -12px;
+  padding: 0;
+  display: inline-grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: start;
+
+  legend {
+    grid-column: 1 / -1;
+  }
+}
+
+.periodOption {
+  padding: 10px 22px;
+  border: 1px solid v.$colorGrey;
+  background: v.$colorWhite;
+  font-size: v.$textSizeXS;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:first-of-type {
+    border-radius: 999px 0 0 999px;
+  }
+
+  &:last-of-type {
+    border-radius: 0 999px 999px 0;
+    border-left: 0;
+  }
+
+  &:focus-within {
+    outline: 2px solid v.$colorBlack;
+    outline-offset: 2px;
+  }
+}
+
+.periodOptionActive {
+  background: v.$colorBlack;
+  border-color: v.$colorBlack;
+  color: v.$colorWhite;
+}
+
+.planPicker {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  legend {
+    grid-column: 1 / -1;
+  }
+}
+
+.planOption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid v.$colorGrey;
+  background: v.$colorWhite;
+  cursor: pointer;
+
+  &:focus-within {
+    outline: 2px solid v.$colorBlack;
+    outline-offset: 2px;
+  }
+}
+
+.planOptionActive {
+  background: v.$colorBlack;
+  border-color: v.$colorBlack;
+  color: v.$colorWhite;
+
+  .planPrice {
+    color: v.$colorGrey;
+  }
+}
+
+.planName {
+  font-size: v.$textSizeS;
+  font-weight: 600;
+}
+
+.planPrice {
+  font-size: 14px;
+  color: v.$colorHint;
+}
+
+.sliderRow {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.range {
+  flex: 1 1 auto;
+  accent-color: v.$colorBlack;
+  height: 28px;
+  cursor: pointer;
+}
+
+.sliderValue {
+  min-width: 3ch;
+  font-size: v.$textSizeL;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.calculatorResults {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: v.$colorBlack;
+  color: v.$colorWhite;
+  border-radius: 16px;
+  padding: 8px 28px;
+
+  @include m.mobile {
+    padding: 4px 20px;
+  }
+}
+
+.result {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 20px 0;
+
+  & + & {
+    border-top: 1px solid #333;
+  }
+}
+
+.resultLabel {
+  font-size: v.$textSizeXS;
+  color: v.$colorGrey;
+}
+
+.resultValue {
+  margin: 0;
+  font-size: v.$textSizeL;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  @include m.mobile {
+    font-size: v.$textSizeM;
+  }
+}
+
+.calculatorNote.calculatorNote {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  line-height: 1.5;
+  color: v.$colorHint;
+  margin: 0;
+  max-width: 70ch;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// ==================== Closing call to action ====================
+
+.page .closing {
+  margin: 120px 0 120px;
+  padding: 72px 40px;
+  border-radius: 20px;
+  background: v.$colorBlack;
+  color: v.$colorWhite;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  @include m.mobile {
+    margin: 64px 0;
+    padding: 48px 20px;
+  }
+}
+
+.closingTitle {
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+
+  @include m.mobile {
+    font-size: 32px;
+  }
+}
+
+.closingText.closingText {
+  font-size: v.$textSizeS;
+  color: v.$colorGrey;
+  margin: 0 0 32px;
+  max-width: 32em;
+
+  @include m.mobile {
+    font-size: v.$textSizeXS;
+  }
+}
+
+// ==================== Hero: payout speed and the worked example ====================
+
+.payoutHeadline.payoutHeadline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 28px 0 0;
+  padding-top: 20px;
+  border-top: 2px solid v.$colorBlack;
+  max-width: 34em;
+}
+
+.payoutDays {
+  font-size: v.$textSizeL;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+
+  @include m.mobile {
+    font-size: v.$textSizeM;
+  }
+}
+
+.payoutText {
+  font-size: v.$textSizeS;
+  color: #333;
+
+  @include m.mobile {
+    font-size: v.$textSizeXS;
+  }
+}
+
+.example {
+  margin: 0;
+  padding: 32px 32px 28px;
+  border-radius: 20px;
+  background: v.$colorBlack;
+  color: v.$colorWhite;
+  font-variant-numeric: tabular-nums;
+
+  @include m.mobile {
+    padding: 24px 20px 20px;
+  }
+}
+
+.exampleTitle {
+  font-size: v.$textSizeM;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.exampleSetup.exampleSetup,
+.exampleNote.exampleNote {
+  margin: 0;
+  color: v.$colorGrey;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.ledger {
+  margin: 20px 0 0;
+}
+
+.ledgerRow,
+.ledgerTotal {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #2a2a2a;
+
+  dt,
+  dd {
+    margin: 0;
+  }
+}
+
+.ledgerRow dd {
+  font-weight: 600;
+}
+
+.ledgerTotal {
+  align-items: baseline;
+  border-bottom: 0;
+  padding-top: 16px;
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    font-size: v.$textSizeXL;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+
+    @include m.mobile {
+      font-size: v.$textSizeL;
+    }
+  }
+}
+
+.exampleScale.exampleScale {
+  margin: 8px 0 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #1c1c1c;
+  font-size: v.$textSizeXS;
+  line-height: 1.5;
+}
+
+// ==================== What you get, and the cabinet preview ====================
+
+.getGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.getList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0 0 32px;
+
+  @include m.tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include m.mobile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  > div {
+    padding-top: 14px;
+    border-top: 2px solid v.$colorBlack;
+  }
+}
+
+.getTitle {
+  font-size: v.$textSizeS;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.getText {
+  margin: 0;
+  color: v.$colorHint;
+  font-size: v.$textSizeXS;
+  line-height: 1.5;
+}
+
+.preview {
+  margin: 0;
+}
+
+// The cabinet as drawn by its own components, on a grey ground so it reads as a screen of the site.
+.previewFrame {
+  padding: 24px;
+  border: 1px solid v.$colorGrey;
+  border-radius: 24px;
+  background: v.$colorWhite;
+  user-select: none;
+
+  @include m.mobile {
+    padding: 12px;
+    border-radius: 16px;
+  }
+}
+
+.previewLinks {
+  margin-top: 16px;
+  padding: 20px 24px 4px;
+  border: 1px solid v.$colorLightGrey;
+  border-radius: 20px;
+  background: v.$colorWhite;
+
+  @include m.mobile {
+    padding: 12px 16px 0;
+  }
+}
+
+.previewCaption {
+  margin-top: 12px;
+  color: v.$colorHint;
+  font-size: 14px;
+}
+
+.earnGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+
+  @include m.tablet {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}

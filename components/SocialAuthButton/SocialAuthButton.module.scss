@@ -1,0 +1,49 @@
+@use '@/styles/variables' as v;
+@use '@/styles/mixins';
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 60px;
+  padding: 0 24px;
+  border-radius: 30px;
+  border: 1px solid v.$colorGrey;
+  background-color: v.$colorWhite;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+
+  &:hover:not(:disabled) {
+    background-color: v.$colorLightGrey;
+    border-color: v.$colorBlack;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  @include mixins.mobile {
+    height: 52px;
+  }
+}
+
+.google {
+  // Google-specific styles if needed
+}
+
+.apple {
+  // Apple-specific styles if needed
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.label {
+  font-size: v.$textSizeXS;
+  font-weight: 500;
+  color: v.$colorBlack;
+}

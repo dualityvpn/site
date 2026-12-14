@@ -1,0 +1,13 @@
+@use '@/styles/variables';
+@use '@/styles/mixins' as m;
+
+.text {
+  font-size: variables.$textSizeM;
+  color: variables.$colorGrey;
+  line-height: 28px;
+
+  @include m.tablet {
+    font-size: variables.$textSizeXS;
+    line-height: 1.25;
+  }
+}

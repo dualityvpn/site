@@ -1,0 +1,382 @@
+@use '@/styles/variables.scss' as v;
+@use '@/styles/mixins.scss' as m;
+
+// Body text dark enough to read comfortably on white and on the grey cards.
+$bodyColor: #3c3c43;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  padding-bottom: 120px;
+
+  @include m.tablet {
+    gap: 56px;
+    padding-bottom: 80px;
+  }
+
+  @include m.mobile {
+    gap: 40px;
+    padding-bottom: 64px;
+  }
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px;
+  padding: 56px 64px;
+  border-radius: 32px;
+
+  @include m.tablet {
+    grid-template-columns: 1fr;
+    padding: 40px;
+    gap: 32px;
+  }
+
+  @include m.mobile {
+    padding: 32px 20px;
+    gap: 24px;
+    text-align: center;
+  }
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.heroTitle {
+  font-size: v.$textSizeL;
+  font-weight: 600;
+
+  @include m.mobile {
+    font-size: v.$textSizeM;
+  }
+}
+
+.heroBody {
+  font-size: v.$textSizeM;
+  line-height: 1.6;
+  color: $bodyColor;
+
+  @include m.mobile {
+    font-size: v.$textSizeS;
+  }
+}
+
+.heroButton {
+  align-self: flex-start;
+
+  @include m.mobile {
+    align-self: center;
+  }
+}
+
+.heroMedia {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.heroFrame {
+  width: 100%;
+  max-width: 352px;
+}
+
+.heroImage {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+}
+
+.featureStack {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+
+  @include m.tablet {
+    gap: 48px;
+  }
+
+  @include m.mobile {
+    gap: 32px;
+  }
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  align-items: stretch;
+
+  @include m.tablet {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  @include m.mobile {
+    text-align: center;
+  }
+}
+
+.featureLeft .featureMedia {
+  order: 1;
+}
+
+.featureLeft .featureContent {
+  order: 2;
+}
+
+.featureRight .featureMedia {
+  order: 2;
+
+  @include m.tablet {
+    order: 1;
+  }
+}
+
+.featureRight .featureContent {
+  order: 1;
+
+  @include m.tablet {
+    order: 2;
+  }
+}
+
+.featureMedia {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.featureImageSet {
+  position: relative;
+  width: 100%;
+  max-width: 252px;
+  aspect-ratio: 3 / 5;
+  overflow: hidden;
+}
+
+.featureImageSetShort {
+  aspect-ratio: auto;
+  height: 540px;
+  max-height: 540px;
+}
+
+.featureImageSet40 {
+  aspect-ratio: auto;
+  height: clamp(200px, 35vw, 280px);
+  max-height: 280px;
+}
+
+.featureImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+}
+
+.featureImageTop {
+  object-position: top;
+}
+
+.featureImageBottom {
+  object-position: bottom;
+}
+
+.featureContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.featureContent h2 {
+  font-size: v.$textSizeXL;
+  font-weight: 600;
+
+  @include m.mobile {
+    font-size: v.$textSizeL;
+  }
+}
+
+.featureContent p {
+  font-size: v.$textSizeM;
+  line-height: 1.6;
+  color: $bodyColor;
+
+  @include m.mobile {
+    font-size: v.$textSizeS;
+  }
+}
+
+.featureList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px 24px;
+  padding: 0;
+  margin: 8px 0 0;
+  list-style: none;
+  font-size: v.$textSizeS;
+  color: v.$colorBlack;
+
+  @include m.mobile {
+    justify-items: center;
+  }
+}
+
+.featureList li {
+  position: relative;
+  padding-left: 18px;
+
+  @include m.mobile {
+    padding-left: 0;
+  }
+}
+
+.featureList li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: v.$colorBlack;
+
+  @include m.mobile {
+    display: none;
+  }
+}
+
+.finalSection {
+  display: grid;
+  grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  padding: 48px 56px;
+  border-radius: 32px;
+
+  @include m.tablet {
+    grid-template-columns: 1fr;
+    padding: 36px 40px;
+    gap: 32px;
+  }
+
+  @include m.mobile {
+    padding: 28px 20px;
+    gap: 24px;
+    text-align: center;
+  }
+}
+
+.finalMedia {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.finalFrame {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 5;
+}
+
+.finalImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 28px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.18);
+}
+
+.finalContent {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.finalContent h2 {
+  font-size: v.$textSizeXL;
+  font-weight: 600;
+
+  @include m.mobile {
+    font-size: v.$textSizeL;
+  }
+}
+
+.finalBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: v.$textSizeM;
+  line-height: 1.6;
+  color: $bodyColor;
+
+  @include m.mobile {
+    font-size: v.$textSizeS;
+  }
+}
+
+.finalButton {
+  align-self: flex-start;
+
+  @include m.mobile {
+    align-self: center;
+  }
+}
+
+.faqList {
+  display: grid;
+  gap: 16px;
+}
+
+.faqAnswer {
+  padding-top: 30px;
+  line-height: 1.6;
+
+  @include m.mobile {
+    padding-top: 12px;
+    font-size: v.$textSizeS;
+  }
+}
+
+.more {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  h2 {
+    font-size: v.$textSizeL;
+    font-weight: 600;
+
+    @include m.mobile {
+      font-size: v.$textSizeM;
+    }
+  }
+}
+
+.moreList {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font-size: v.$textSizeM;
+
+  a {
+    color: v.$colorBlack;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @include m.mobile {
+    font-size: v.$textSizeS;
+  }
+}

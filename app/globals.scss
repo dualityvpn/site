@@ -1,0 +1,189 @@
+@use "@/styles/variables.scss";
+@use "@/styles/mixins.scss";
+@use "@/styles/typography.scss" as t;
+
+:root {
+  --background: variables.$colorWhite;
+  --foreground: variables.$colorBlack;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: var(--font-outfit), var(--font-arabic), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  // Apply centralized typography
+  @include t.global-typography;
+}
+
+// Arabic text takes its own font first: Outfit's metric fallback (a system font) has Arabic
+// letters and would win otherwise.
+html[dir='rtl'] body {
+  font-family: var(--font-arabic), var(--font-outfit), sans-serif;
+}
+
+// The Latin logotype keeps the brand font.
+html[dir='rtl'] [dir='ltr'] {
+  font-family: var(--font-outfit), sans-serif;
+}
+
+section {
+  margin-bottom: 200px;
+
+  @include mixins.mobile {
+    margin-bottom: 80px;
+  }
+}
+
+body.legal-page {
+  header,
+  footer {
+    display: none;
+  }
+
+  main {
+    min-height: 100vh;
+  }
+}
+
+// ===========================================
+// TELEGRAM MINI APP MODE (/<locale>/telegram)
+// The page marks itself with [data-telegram-mini-app] (server-rendered, so no
+// flash of the site header) and the body gets .telegram-mode once mounted (for
+// web views without :has). No header, footer or cookie banner (the banner comes
+// with Google Tag Manager, which is not loaded there either: app/layout.tsx).
+// Colours: the one mapping of Telegram's theme (the --tg-theme-* variables
+// telegram-web-app.js sets on <html>) onto the site's tokens, which are the
+// fallbacks outside Telegram. Everything in the Mini App reads --tma-*.
+// ===========================================
+body.telegram-mode,
+body:has([data-telegram-mini-app]) {
+  --tma-bg: var(--tg-theme-bg-color, #{variables.$colorWhite});
+  --tma-text: var(--tg-theme-text-color, #{variables.$colorBlack});
+  --tma-hint: var(--tg-theme-hint-color, #{variables.$colorHint});
+  --tma-link: var(--tg-theme-link-color, #{variables.$colorBlack});
+  --tma-section: var(--tg-theme-secondary-bg-color, #{variables.$colorLightGrey});
+  --tma-button: var(--tg-theme-button-color, #{variables.$colorBlack});
+  --tma-button-text: var(--tg-theme-button-text-color, #{variables.$colorWhite});
+  --tma-danger: var(--tg-theme-destructive-text-color, #{variables.$colorError});
+
+  // Site-wide variables and the shared plan card (components/SubscriptionCard).
+  --background: var(--tma-bg);
+  --foreground: var(--tma-text);
+  --card-bg: var(--tma-section);
+  --card-border: var(--tma-section);
+  --card-text: var(--tma-text);
+  --card-hint: var(--tma-hint);
+  --card-accent: var(--tma-button);
+  --card-accent-text: var(--tma-button-text);
+  --card-divider: color-mix(in srgb, var(--tma-hint) 30%, transparent);
+
+  background-color: var(--background);
+  color: var(--foreground);
+
+  header,
+  footer,
+  .cky-consent-container,
+  .cky-overlay,
+  .cky-btn-revisit-wrapper {
+    display: none !important;
+  }
+
+  // The site's page container padding (styles/shared.module.scss) is for the
+  // marketing pages; the Mini App sets its own.
+  main > div {
+    padding: 0;
+  }
+}
+
+.cky-consent-bar {
+  background-color: variables.$colorWhite !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.06) !important;
+}
+
+.cky-title {
+  color: #111 !important;
+  font-weight: 600 !important;
+}
+
+.cky-notice-des,
+.cky-notice-des * {
+  color: #555 !important;
+}
+
+.cky-btn {
+  border-radius: 34px !important;
+  font-family: var(--font-outfit), var(--font-arabic), sans-serif !important;
+  font-weight: 500 !important;
+  padding: 10px 28px !important;
+  font-size: 14px !important;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
+}
+
+.cky-btn-accept {
+  background-color: variables.$colorBlack !important;
+  border-color: variables.$colorBlack !important;
+  color: variables.$colorWhite !important;
+
+  &:hover {
+    background-color: #333 !important;
+    border-color: #333 !important;
+  }
+}
+
+.cky-btn-reject {
+  background-color: variables.$colorWhite !important;
+  border-color: variables.$colorBlack !important;
+  color: variables.$colorBlack !important;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.05) !important;
+  }
+}
+
+.cky-btn-customize {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  color: variables.$colorBlack !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+
+  &:hover {
+    color: #555 !important;
+  }
+}
+
+.cky-btn-preferences {
+  background-color: variables.$colorBlack !important;
+  border-color: variables.$colorBlack !important;
+  color: variables.$colorWhite !important;
+
+  &:hover {
+    background-color: #333 !important;
+    border-color: #333 !important;
+  }
+}
+
+.cky-show-desc-btn {
+  color: variables.$colorBlack !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+
+  &:hover {
+    color: #555 !important;
+  }
+}
+
+// ===========================================
+// RUSSIAN LOCALE FONT ADJUSTMENT
+// Applies 0.96 scale + letter-spacing from
+// centralized typography system
+// ===========================================
+html[lang="ru"] {
+  @include t.russian-text-adjust;
+}

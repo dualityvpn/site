@@ -1,0 +1,18 @@
+@use '@/styles/variables.scss' as v;
+@use '@/styles/mixins.scss' as m;
+
+.compare {
+  margin: 0;
+  text-align: center;
+  font-size: v.$textSizeS;
+
+  a {
+    color: v.$colorBlack;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @include m.mobile {
+    font-size: 16px;
+  }
+}

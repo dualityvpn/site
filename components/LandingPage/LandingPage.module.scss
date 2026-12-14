@@ -1,0 +1,161 @@
+@use '@/styles/mixins.scss' as m;
+@use '@/styles/variables.scss' as v;
+
+// The landing pages and their hubs: one column of text, like the server location pages.
+.article {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+  line-height: 1.65;
+  font-size: 18px;
+
+  @include m.mobile {
+    padding: 32px 0 64px;
+    font-size: v.$textSizeXS;
+  }
+
+  // Text links; the store buttons (ButtonLink) keep their own colours.
+  a:not([class]) {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  // The global paragraph size is for the marketing sections; this is running text.
+  p {
+    font-size: inherit;
+    line-height: inherit;
+    margin: 0 0 12px;
+  }
+
+  ul,
+  ol {
+    padding-inline-start: 24px;
+    margin: 0 0 12px;
+
+    li {
+      margin: 0 0 6px;
+    }
+  }
+
+  ul {
+    list-style-type: disc;
+  }
+
+  ol {
+    list-style-type: decimal;
+  }
+
+  h3 {
+    font-size: v.$textSizeXS;
+    font-weight: 600;
+    margin: 20px 0 6px;
+  }
+}
+
+.breadcrumbs {
+  font-size: 14px;
+  opacity: 0.65;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-size: v.$textSizeXL;
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 16px;
+
+  @include m.mobile {
+    font-size: v.$textSizeM;
+  }
+}
+
+.lead.lead {
+  font-size: v.$textSizeS;
+  opacity: 0.8;
+
+  @include m.mobile {
+    font-size: v.$textSizeXS;
+  }
+}
+
+.section {
+  // Not the global 200px gap between the marketing sections.
+  margin: 40px 0 0;
+
+  h2 {
+    font-size: v.$textSizeM;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 0 0 12px;
+
+    @include m.mobile {
+      font-size: v.$textSizeS;
+    }
+  }
+}
+
+.stores {
+  @extend .section;
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+
+    li {
+      margin: 0;
+    }
+  }
+}
+
+.faqEntry {
+  margin-bottom: 16px;
+}
+
+.linkList {
+  columns: 2;
+
+  @include m.mobile {
+    columns: 1;
+  }
+}
+
+.article .nextSteps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.article .cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0;
+  margin-top: 32px;
+  list-style: none;
+
+  @include m.mobile {
+    grid-template-columns: 1fr;
+  }
+
+  li {
+    background: v.$colorLightGrey;
+    border-radius: 20px;
+    padding: 24px;
+    margin: 0;
+
+    a {
+      font-size: v.$textSizeS;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 8px 0 0;
+      opacity: 0.8;
+    }
+  }
+}

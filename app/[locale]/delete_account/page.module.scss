@@ -1,0 +1,63 @@
+@use '@/styles/variables' as v;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  max-width: 540px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.passwordInput {
+  margin-bottom: 8px;
+}
+
+.submitButton {
+  width: 100%;
+  height: 60px;
+  margin-top: 40px;
+}
+
+.heroTitle {
+  //margin-bottom: 0;
+}
+
+.formContainer {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.description {
+  font-size: v.$textSizeS;
+  color: v.$colorGrey;
+  margin-bottom: 24px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.registerLink {
+  max-width: 540px;
+  font-size: v.$textSizeXS;
+  color: v.$colorGrey;
+  margin-top: 24px;
+  text-align: center;
+}
+
+.link {
+  text-decoration: none;
+  color: v.$colorBlack;
+  &:visited {
+    color: v.$colorBlack;
+  }
+}
+
+.forgotLink {
+  margin-top: 16px;
+  font-size: v.$textSizeXS;
+  color: v.$colorGrey;
+  text-align: end;
+
+  &:visited {
+    color: v.$colorGrey;
+  }
+}

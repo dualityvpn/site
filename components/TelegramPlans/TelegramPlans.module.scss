@@ -1,0 +1,99 @@
+@use '@/styles/variables' as v;
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+// One row of a choice: the radio, the text, and the price or the icon at the end.
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--tma-hint) 45%, transparent);
+  background: var(--tma-bg);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+  box-sizing: border-box;
+}
+
+.optionActive {
+  border-color: var(--tma-link);
+  box-shadow: inset 0 0 0 1px var(--tma-link);
+}
+
+// Drawn here: the global reset (appearance: none) leaves a native radio with no size.
+.radio {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border-radius: 50%;
+  border: 2px solid var(--tma-hint);
+  background: transparent;
+  cursor: pointer;
+
+  &:checked {
+    border-color: var(--tma-link);
+    box-shadow: inset 0 0 0 4px var(--tma-bg);
+    background: var(--tma-link);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--tma-link);
+    outline-offset: 2px;
+  }
+}
+
+.optionText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.optionLabel {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.optionHint {
+  font-size: 13px;
+  color: var(--tma-hint);
+}
+
+.price {
+  margin-left: auto;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tma-link) 15%, transparent);
+  color: var(--tma-link);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.starIcon {
+  margin-left: auto;
+  font-size: 22px;
+  line-height: 1;
+}
+
+// On a light badge: a logo's dark lettering stays readable in a dark Telegram theme.
+.methodIcon {
+  flex: none;
+  margin-left: auto;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: v.$colorWhite;
+  box-sizing: content-box;
+}

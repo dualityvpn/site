@@ -1,0 +1,47 @@
+@use "@/styles/variables" as v;
+@use "@/styles/mixins" as m;
+
+.card {
+  padding: 40px;
+
+  @include m.mobile {
+    padding: 16px;
+  }
+}
+
+.title {
+  font-size: v.$textSizeXL;
+  line-height: 40px;
+  margin: 0 0 16px;
+
+  @include m.hideOnMobile();
+}
+
+.input.input {
+  border: none;
+}
+
+.spacing {
+  margin-bottom: 24px;
+
+  @include m.mobile {
+    margin-bottom: 8px;
+  }
+}
+
+.submit {
+  width: 100%;
+  height: 60px;
+  margin-top: 24px;
+
+  @include m.mobile {
+    width: 100%;
+    margin-top: 16px;
+    height: 52px;
+  }
+}
+
+.error {
+  color: #dc2626;
+  margin-top: 12px;
+}

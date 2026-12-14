@@ -1,0 +1,32 @@
+@use "styles/mixins";
+
+.sectionWithHeader {
+  margin-bottom: 200px;
+
+  @include mixins.mobile {
+    margin-bottom: 80px;
+  }
+}
+
+.headerContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 60px;
+
+  @include mixins.mobile {
+    margin-bottom: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+  }
+}
+
+.headerLink {
+  text-decoration: none;
+  color: inherit;
+  
+  &:hover h2 {
+    text-decoration: underline;
+  }
+}

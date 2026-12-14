@@ -1,0 +1,86 @@
+@use '@/styles/variables' as v;
+
+.formWrapper {
+  display: flex;
+  flex-direction: column;
+  max-width: 540px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.passwordInput {
+  margin-bottom: 8px;
+}
+
+.submitButton {
+  width: 100%;
+  height: 60px;
+  margin-top: 40px;
+}
+
+.heroTitle {
+  //margin-bottom: 0;
+}
+
+.formContainer {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.registerLink {
+  max-width: 540px;
+  font-size: v.$textSizeXS;
+  color: v.$colorGrey;
+  margin-top: 24px;
+  text-align: center;
+}
+
+.link {
+  text-decoration: none;
+  color: v.$colorBlack;
+  &:visited {
+    color: v.$colorBlack;
+  }
+}
+
+.forgotLink {
+  margin-top: 16px;
+  font-size: v.$textSizeXS;
+  color: v.$colorGrey;
+  text-align: end;
+
+  &:visited {
+    color: v.$colorGrey;
+  }
+}
+
+.separator {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 40px 0;
+}
+
+.separatorLine {
+  flex: 1;
+  height: 1px;
+  background-color: v.$colorGrey;
+}
+
+.separatorText {
+  font-size: v.$textSizeXS;
+  color: v.$colorGrey;
+  text-transform: lowercase;
+}
+
+.socialButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

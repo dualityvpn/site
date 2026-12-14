@@ -1,0 +1,58 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modalContainer {
+  max-width: 500px;
+  width: 90%;
+  margin: 0 auto;
+}
+
+.modalContent {
+  padding: 24px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+  color: #000;
+}
+
+.message {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0 0 24px 0;
+  color: #4b5563;
+}
+
+.buttonGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+/* A label that does not fit moves the button to its own line instead of breaking the label. */
+.buttonGroup button {
+  min-width: 100px;
+  padding-inline: 24px;
+  white-space: nowrap;
+}
+
+.dangerButton {
+  background-color: #dc2626 !important;
+}
+
+.dangerButton:hover:not(:disabled) {
+  background-color: #b91c1c !important;
+}

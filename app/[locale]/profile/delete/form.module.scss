@@ -1,0 +1,57 @@
+@use "@/styles/variables" as v;
+@use "@/styles/mixins" as m;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.title {
+  font-size: v.$textSizeM;
+  font-weight: 700;
+  line-height: 1.1;
+  color: v.$colorBlack;
+}
+
+.warningSection {
+  background-color: #fef2f2;
+  border: 2px solid #dc2626;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.warningTitle {
+  font-size: v.$textSizeS;
+  font-weight: 600;
+  color: #dc2626;
+  margin: 0 0 12px 0;
+}
+
+.warningText {
+  font-size: v.$textSizeXS;
+  line-height: 1.5;
+  color: #4b5563;
+  margin: 0 0 12px 0;
+}
+
+.warningList {
+  margin: 12px 0;
+  padding-left: 24px;
+  color: #4b5563;
+  list-style: disc;
+}
+
+.warningList li {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 14px;
+  padding: 12px;
+  background-color: #fef2f2;
+  border-radius: 4px;
+  border: 1px solid #fecaca;
+}

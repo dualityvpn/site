@@ -1,0 +1,107 @@
+@use '@/styles/variables.scss' as variables;
+@use '@/styles/mixins.scss' as mixins;
+
+// A sticker slapped next to the logo: white, a black edge, a hard shadow, a few degrees off.
+// In a right-to-left page it leans and casts its shadow the other way.
+$tilt: -4deg;
+$shadow: 2px;
+
+// Where the words do not fit: the mark alone, named by the link's aria-label.
+@mixin markOnly {
+  width: 34px;
+  padding: 0;
+  justify-content: center;
+
+  .label {
+    display: none;
+  }
+}
+
+.badge {
+  --tilt: #{$tilt};
+  --shadow-x: #{$shadow};
+
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  margin-inline-start: 16px;
+  border: 1.5px solid variables.$colorBlack;
+  border-radius: 10px;
+  background-color: variables.$colorWhite;
+  color: variables.$colorBlack;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transform: rotate(var(--tilt));
+  box-shadow: var(--shadow-x) $shadow 0 variables.$colorBlack;
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+
+  // The sticker is 32px tall; the area a finger can hit is 48px.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -8px -4px;
+  }
+
+  &:hover {
+    --tilt: #{$tilt * 0.5};
+    box-shadow: calc(var(--shadow-x) * 1.5) #{$shadow * 1.5} 0 variables.$colorBlack;
+  }
+
+  &:focus-visible {
+    outline: 2px solid variables.$colorBlack;
+    outline-offset: 4px;
+  }
+
+  :global(html[dir='rtl']) & {
+    --tilt: #{-$tilt};
+    --shadow-x: #{-$shadow};
+  }
+
+  :global(html[dir='rtl']) &:hover {
+    --tilt: #{-$tilt * 0.5};
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  // A tablet shows the whole nav in one row: no room for the words.
+  @include mixins.tablet {
+    @include markOnly;
+  }
+
+  // A phone hides the nav behind the burger: the words fit again.
+  @include mixins.mobile {
+    width: auto;
+    padding: 0 12px;
+    margin-inline-start: 12px;
+    // Logo and sticker at the start, the burger at the end.
+    margin-inline-end: auto;
+
+    .label {
+      display: inline;
+    }
+  }
+
+  @include mixins.smallMobile {
+    @include markOnly;
+  }
+}
+
+.mark {
+  flex-shrink: 0;
+}
+
+// Outfit sits a pixel high in the box; this centres the words on the mark.
+.label {
+  padding-block-start: 1px;
+}

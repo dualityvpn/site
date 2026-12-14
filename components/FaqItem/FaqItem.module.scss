@@ -1,0 +1,93 @@
+@use 'styles/variables' as v;
+@use 'styles/mixins' as m;
+
+/* Root card */
+.item {
+  background: v.$colorLightGrey;
+  border-radius: 20px;
+  padding: 36px;
+  transition: background 200ms ease, box-shadow 200ms ease;
+
+  &:hover {
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+  }
+
+  @include m.mobile {
+    padding: 8px 16px;
+  }
+}
+
+/* Header row */
+.header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: start;
+}
+
+/* Title size = $textSizeL */
+.title {
+  font-size: v.$textSizeL;
+  line-height: 1.2;
+  color: v.$colorBlack;
+
+  @include m.mobile {
+    font-size: v.$textSizeXS;
+  }
+}
+
+/* Animated plus icon */
+.plus {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+}
+
+.plus::before,
+.plus::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 2px;
+  background: v.$colorBlack;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  transition: transform 220ms ease, opacity 200ms ease;
+}
+
+/* vertical bar */
+.plus::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+/* When open -> turn plus into minus by hiding vertical */
+.open .plus::after {
+  transform: translate(-50%, -50%) rotate(90deg) scaleX(0);
+  opacity: 0;
+}
+
+/* Collapsible body */
+.body {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: max-height 320ms ease, opacity 180ms ease, transform 260ms ease;
+}
+
+/* Open state */
+.open .body {
+  max-height: 500px;
+  opacity: 1;
+  transform: translateY(0);
+  margin-top: 12px;
+}

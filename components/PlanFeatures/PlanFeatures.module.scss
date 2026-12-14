@@ -1,0 +1,33 @@
+@use '@/styles/variables' as v;
+
+// --card-* are set in the Mini App (globals.scss); the website uses the fallbacks.
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--card-divider, #{v.$colorLightGrey});
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.check {
+  flex: none;
+  margin-top: 1px;
+
+  circle {
+    fill: var(--card-accent, #{v.$colorBlack});
+  }
+
+  path {
+    stroke: var(--card-accent-text, #{v.$colorWhite});
+  }
+}

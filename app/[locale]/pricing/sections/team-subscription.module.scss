@@ -1,0 +1,109 @@
+@use '@/styles/mixins.scss' as m;
+@use '@/styles/variables.scss' as v;
+
+/* Top grid: 2 columns; bottom card spans both */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+
+  @include m.mobile {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* Cards (layout-only) */
+.mediaCard {
+  min-height: clamp(220px, 32vw, 380px);
+
+  @include m.mobile {
+    min-height: clamp(370px, 32vw, 500px);
+  }
+}
+
+.copyCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(16px, 2.2vw, 20px);
+
+  @include m.mobile {
+    gap: 0;
+  }
+}
+
+/* Full-width bottom card */
+.contactCard {
+  grid-column: 1 / -1;
+  position: relative;
+  padding: clamp(16px, 2.4vw, 24px);
+}
+
+/* Two-column layout inside the bottom card */
+.contactInner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 16px;
+
+  @include m.mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contactCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 60ch;
+
+  @include m.mobile {
+    gap: 0;
+  }
+}
+
+.cta {
+  align-self: flex-start;
+  margin-top: 100px;
+
+  @include m.hideOnMobile();
+}
+
+/* Decorative globe on the right */
+.globeWrap {
+  position: relative;
+  width: clamp(180px, 28vw, 320px);
+  aspect-ratio: 1 / 1;
+  pointer-events: none;
+  opacity: 0.5;
+
+  @include m.hideOnMobile();
+}
+
+.header {
+  @include m.mobile {
+    margin: 0;
+  }
+}
+
+.grayText {
+  color: v.$colorGrey;
+  margin-top: 500px;
+
+  @include m.mobile {
+    margin-top: 24px;
+  }
+}
+
+.teamText {
+  color: v.$colorGrey;
+}
+
+.mobileCta {
+  @include m.showOnMobile(flex);
+  & {
+    width: 100%;
+    margin-top: 8px;
+  }
+}

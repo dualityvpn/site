@@ -1,0 +1,33 @@
+@use 'styles/variables' as v;
+@use 'styles/mixins' as m;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  max-width: 540px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.description {
+  color: v.$colorGrey;
+  font-size: v.$textSizeS;
+  margin-bottom: 16px;
+
+  @include m.mobile {
+    font-size: v.$textSizeXS;
+    margin-bottom: 8px;
+  }
+}
+
+.submitButton {
+  margin-top: 40px;
+}
+
+.hint {
+  margin-top: 16px;
+
+  @include m.mobile {
+    margin-top: 8px;
+  }
+}

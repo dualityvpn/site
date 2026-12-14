@@ -1,0 +1,218 @@
+@use '@/styles/mixins.scss' as m;
+@use '@/styles/variables.scss' as v;
+
+// A reading column: about 70 characters a line, near-black text, one column on every screen.
+$textColor: #1d1d1f;
+$mutedColor: #6e6e73;
+$ruleColor: #e5e5ea;
+$codeBackground: #f4f4f5;
+
+.article {
+  max-width: 752px; // 720px of text plus the padding
+  margin: 0 auto;
+  padding: 16px 16px 64px;
+  color: $textColor;
+  font-size: 19px;
+  line-height: 1.65;
+
+  @include m.tablet {
+    font-size: 17px;
+    line-height: 1.6;
+    padding-bottom: 40px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(29, 29, 31, 0.35);
+    text-underline-offset: 3px;
+
+    &:hover { text-decoration-color: currentColor; }
+  }
+}
+
+.title {
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 8px 0 24px;
+
+  @include m.tablet {
+    font-size: 30px;
+    margin-bottom: 16px;
+  }
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: clamp(180px, 40vw, 360px);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0 0 12px;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  color: $mutedColor;
+  font-size: 14px;
+
+  .author { white-space: nowrap; }
+}
+
+// The lead: one step larger than the body, same colour.
+.intro {
+  margin-bottom: 40px;
+
+  p {
+    font-size: 21px;
+    line-height: 1.6;
+    margin: 0 0 16px;
+
+    @include m.tablet { font-size: 18px; }
+  }
+}
+
+.section {
+  margin: 0 0 40px;
+
+  @include m.tablet { margin-bottom: 32px; }
+}
+
+.sectionTitle {
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.25;
+  margin: 0 0 16px;
+
+  @include m.tablet {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+}
+
+.sectionBody {
+  // The site's global paragraph size is for landing pages: the body copy sets its own.
+  p,
+  li {
+    font-size: 19px;
+    line-height: 1.65;
+
+    @include m.tablet {
+      font-size: 17px;
+      line-height: 1.6;
+    }
+  }
+
+  p,
+  ul,
+  ol,
+  blockquote,
+  table,
+  pre {
+    margin: 0 0 20px;
+  }
+
+  > :last-child { margin-bottom: 0; }
+
+  ul,
+  ol {
+    padding-inline-start: 24px;
+  }
+
+  ul { list-style-type: disc; }
+  ol { list-style-type: decimal; }
+
+  li {
+    margin: 0 0 8px;
+    padding-inline-start: 4px;
+
+    > p { margin: 0; }
+  }
+
+  blockquote {
+    padding-left: 16px;
+    border-left: 3px solid $ruleColor;
+    color: $mutedColor;
+  }
+
+  strong { font-weight: 600; }
+
+  // Tables and code scroll sideways on their own, so a wide one never widens the page.
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 16px;
+    line-height: 1.5;
+
+    th,
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid $ruleColor;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 600;
+      border-bottom-color: #c7c7cc;
+      white-space: nowrap;
+    }
+
+    @include m.tablet {
+      font-size: 15px;
+
+      th,
+      td { padding: 8px 10px; }
+    }
+  }
+
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: $codeBackground;
+    font-size: 14px;
+    line-height: 1.6;
+
+    code {
+      padding: 0;
+      background: none;
+      font-size: inherit;
+    }
+
+    @include m.tablet {
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85em;
+    padding: 0.1em 0.35em;
+    border-radius: 6px;
+    background: $codeBackground;
+  }
+}
+
+.fullImage {
+  width: 100%;
+  margin: 20px 0;
+  border-radius: 12px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+    position: absolute;
+  }
+}

@@ -1,0 +1,82 @@
+import type { NextConfig } from 'next';
+import createNextIntlPlugin from 'next-intl/plugin';
+
+import path from 'path';
+import { locales } from './i18n/locales';
+import { MINI_APP_PATH, TELEGRAM_WEB_ORIGIN } from './lib/config/config';
+
+const securityHeaders = [
+  {
+    key: 'Strict-Transport-Security',
+    value: 'max-age=63072000; includeSubDomains; preload',
+  },
+  {
+    key: 'X-Content-Type-Options',
+    value: 'nosniff',
+  },
+  {
+    key: 'X-Frame-Options',
+    value: 'SAMEORIGIN',
+  },
+  {
+    key: 'Referrer-Policy',
+    value: 'strict-origin-when-cross-origin',
+  },
+  {
+    key: 'Permissions-Policy',
+    value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()',
+  },
+  {
+    key: 'X-DNS-Prefetch-Control',
+    value: 'on',
+  },
+];
+
+const nextConfig: NextConfig = {
+  output: 'standalone',
+  // duality-config reads its JSON with node:fs at runtime: the catalogue named by
+  // DUALITY_CONFIG_CATALOG (the image copies catalog/ next to the server), else its
+  // own. Keep it out of the bundle and copy its files into the standalone output
+  // explicitly, otherwise the production server cannot find them.
+  serverExternalPackages: ['duality-config'],
+  outputFileTracingIncludes: {
+    '/**': ['./node_modules/duality-config/**/*'],
+  },
+  trailingSlash: false, // Enforce no trailing slashes for consistent URLs
+  // Metadata (title, canonical, hreflang, Open Graph) in <head> for every client. With Next's default
+  // streaming metadata Googlebot got it in <body>, where Google ignores canonical and hreflang.
+  htmlLimitedBots: /.*/,
+  sassOptions: {
+    includePaths: [path.resolve('./')],
+  },
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: securityHeaders,
+      },
+      {
+        // Marketing/static HTML may use bf-cache; only API responses need no-store.
+        source: '/((?!api|_next/static|_next/image|favicon.ico).*)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=0, must-revalidate',
+          },
+        ],
+      },
+      {
+        // The Telegram Mini App: Telegram Web (web.telegram.org) shows it in an
+        // iframe, which X-Frame-Options: SAMEORIGIN above would block. A CSP
+        // frame-ancestors directive takes precedence over X-Frame-Options in
+        // browsers that support it, and allows exactly this site and Telegram Web.
+        source: `/:locale(${locales.join('|')})${MINI_APP_PATH}/:path*`,
+        headers: [{ key: 'Content-Security-Policy', value: `frame-ancestors 'self' ${TELEGRAM_WEB_ORIGIN}` }],
+      },
+    ];
+  },
+};
+
+const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
+
+export default withNextIntl(nextConfig);

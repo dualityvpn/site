@@ -1,0 +1,218 @@
+name: Deploy to VPS
+
+# Production is deployed only from a push to `main`. The deploy and run-time secrets are in the
+# `production` environment; no workflow that runs on pull requests reads them.
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+# Two deploys never overlap: a second push waits until the first deploy has finished.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+
+      # Every value the production site needs must be set in the `production` environment
+      # (Settings -> Environments) before anything is built. A missing one would not break the
+      # build: the site would silently ship without that link, id or sign-in. Names only are printed.
+      # The log of a run is public: everything that is not public by nature (keys, the server, the
+      # API address, webhook URLs) is a secret, so it is masked. The variables are values that are
+      # published anyway: the NEXT_PUBLIC_* ones are compiled into the shipped JavaScript, and
+      # ANDROID_CERT_SHA256 and APPLE_APP_ID are served in /.well-known/.
+      - name: Check required configuration
+        env:
+          ASSETS_REPO_URL: ${{ secrets.ASSETS_REPO_URL }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_GTM_ID: ${{ vars.NEXT_PUBLIC_GTM_ID }}
+          NEXT_PUBLIC_APP_STORE_ID: ${{ vars.NEXT_PUBLIC_APP_STORE_ID }}
+          NEXT_PUBLIC_ANDROID_PACKAGE: ${{ vars.NEXT_PUBLIC_ANDROID_PACKAGE }}
+          NEXT_PUBLIC_IOS_DOWNLOAD_URL: ${{ vars.NEXT_PUBLIC_IOS_DOWNLOAD_URL }}
+          NEXT_PUBLIC_APP_ONELINK_URL: ${{ vars.NEXT_PUBLIC_APP_ONELINK_URL }}
+          NEXT_PUBLIC_ANDROID_APK_URL: ${{ vars.NEXT_PUBLIC_ANDROID_APK_URL }}
+          NEXT_PUBLIC_SIDEQUEST_URL: ${{ vars.NEXT_PUBLIC_SIDEQUEST_URL }}
+          NEXT_PUBLIC_TELEGRAM_BOT_URL: ${{ vars.NEXT_PUBLIC_TELEGRAM_BOT_URL }}
+          NEXT_PUBLIC_SUPPORT_EMAIL: ${{ vars.NEXT_PUBLIC_SUPPORT_EMAIL }}
+          NEXT_PUBLIC_APP_DEVELOPER: ${{ vars.NEXT_PUBLIC_APP_DEVELOPER }}
+          NEXT_PUBLIC_FIREBASE_API_KEY: ${{ secrets.NEXT_PUBLIC_FIREBASE_API_KEY }}
+          NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: ${{ secrets.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN }}
+          NEXT_PUBLIC_FIREBASE_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_PROJECT_ID }}
+          NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: ${{ secrets.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET }}
+          NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID }}
+          NEXT_PUBLIC_FIREBASE_APP_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_APP_ID }}
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+          SUPPORT_CONTACT_WEBHOOK: ${{ secrets.SUPPORT_CONTACT_WEBHOOK }}
+          ANDROID_CERT_SHA256: ${{ vars.ANDROID_CERT_SHA256 }}
+          APPLE_APP_ID: ${{ vars.APPLE_APP_ID }}
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+        run: |
+          missing=""
+          for name in \
+            ASSETS_REPO_URL SSH_HOST SSH_USER SSH_KEY \
+            NEXT_PUBLIC_SITE_URL NEXT_PUBLIC_GTM_ID \
+            NEXT_PUBLIC_APP_STORE_ID NEXT_PUBLIC_ANDROID_PACKAGE NEXT_PUBLIC_IOS_DOWNLOAD_URL \
+            NEXT_PUBLIC_ANDROID_APK_URL NEXT_PUBLIC_SIDEQUEST_URL NEXT_PUBLIC_TELEGRAM_BOT_URL \
+            NEXT_PUBLIC_SUPPORT_EMAIL NEXT_PUBLIC_APP_DEVELOPER NEXT_PUBLIC_FIREBASE_API_KEY NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN \
+            NEXT_PUBLIC_FIREBASE_PROJECT_ID NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID \
+            NEXT_PUBLIC_FIREBASE_APP_ID API_BASE_URL SUPPORT_CONTACT_WEBHOOK \
+            ANDROID_CERT_SHA256 APPLE_APP_ID \
+            STRIPE_SECRET_KEY
+          do
+            if [ -z "${!name}" ]; then missing="$missing $name"; fi
+          done
+          if [ -n "$missing" ]; then
+            for name in $missing; do
+              echo "::error::Required secret or variable $name is not set in the production environment."
+            done
+            exit 1
+          fi
+
+      # ASSETS_REPO_URL (https URL of the private assets repository, with a read-only
+      # token in it) is passed as a BuildKit secret: it is never stored in an image layer
+      # or the build history. The image build clones the real icons,
+      # texts and the product catalogue with it (scripts/fetch.sh --require-real,
+      # downloads.lock) and fails without them. The Dockerfile points
+      # DUALITY_CONFIG_CATALOG at that catalogue for the build and the server; a build or
+      # a server that cannot read it stops (CatalogNotFound).
+      # The NEXT_PUBLIC_* values are compiled into the bundle, so the build receives
+      # them as build arguments (`--build-arg NAME` takes the value from this step's env).
+      - name: Build Docker image
+        env:
+          ASSETS_REPO_URL: ${{ secrets.ASSETS_REPO_URL }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_GTM_ID: ${{ vars.NEXT_PUBLIC_GTM_ID }}
+          NEXT_PUBLIC_APP_STORE_ID: ${{ vars.NEXT_PUBLIC_APP_STORE_ID }}
+          NEXT_PUBLIC_ANDROID_PACKAGE: ${{ vars.NEXT_PUBLIC_ANDROID_PACKAGE }}
+          NEXT_PUBLIC_IOS_DOWNLOAD_URL: ${{ vars.NEXT_PUBLIC_IOS_DOWNLOAD_URL }}
+          NEXT_PUBLIC_APP_ONELINK_URL: ${{ vars.NEXT_PUBLIC_APP_ONELINK_URL }}
+          NEXT_PUBLIC_ANDROID_APK_URL: ${{ vars.NEXT_PUBLIC_ANDROID_APK_URL }}
+          # Optional: unset, the site has no Windows download (not in the required check above).
+          NEXT_PUBLIC_WINDOWS_ZIP_URL: ${{ vars.NEXT_PUBLIC_WINDOWS_ZIP_URL }}
+          NEXT_PUBLIC_SIDEQUEST_URL: ${{ vars.NEXT_PUBLIC_SIDEQUEST_URL }}
+          NEXT_PUBLIC_TELEGRAM_BOT_URL: ${{ vars.NEXT_PUBLIC_TELEGRAM_BOT_URL }}
+          NEXT_PUBLIC_SUPPORT_EMAIL: ${{ vars.NEXT_PUBLIC_SUPPORT_EMAIL }}
+          NEXT_PUBLIC_APP_DEVELOPER: ${{ vars.NEXT_PUBLIC_APP_DEVELOPER }}
+          NEXT_PUBLIC_FIREBASE_API_KEY: ${{ secrets.NEXT_PUBLIC_FIREBASE_API_KEY }}
+          NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: ${{ secrets.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN }}
+          NEXT_PUBLIC_FIREBASE_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_PROJECT_ID }}
+          NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: ${{ secrets.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET }}
+          NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID }}
+          NEXT_PUBLIC_FIREBASE_APP_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_APP_ID }}
+        run: |
+          docker build \
+            --secret id=assets_repo_url,env=ASSETS_REPO_URL \
+            --build-arg NEXT_PUBLIC_SITE_URL \
+            --build-arg NEXT_PUBLIC_GTM_ID \
+            --build-arg NEXT_PUBLIC_APP_STORE_ID \
+            --build-arg NEXT_PUBLIC_ANDROID_PACKAGE \
+            --build-arg NEXT_PUBLIC_IOS_DOWNLOAD_URL \
+            --build-arg NEXT_PUBLIC_APP_ONELINK_URL \
+            --build-arg NEXT_PUBLIC_ANDROID_APK_URL \
+            --build-arg NEXT_PUBLIC_WINDOWS_ZIP_URL \
+            --build-arg NEXT_PUBLIC_SIDEQUEST_URL \
+            --build-arg NEXT_PUBLIC_TELEGRAM_BOT_URL \
+            --build-arg NEXT_PUBLIC_SUPPORT_EMAIL \
+            --build-arg NEXT_PUBLIC_APP_DEVELOPER \
+            --build-arg NEXT_PUBLIC_FIREBASE_API_KEY \
+            --build-arg NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN \
+            --build-arg NEXT_PUBLIC_FIREBASE_PROJECT_ID \
+            --build-arg NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET \
+            --build-arg NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID \
+            --build-arg NEXT_PUBLIC_FIREBASE_APP_ID \
+            -t duality-vpn-site:latest .
+          docker save duality-vpn-site:latest | gzip > duality-vpn-site.tar.gz
+
+      - name: Copy Docker image to VPS
+        uses: appleboy/scp-action@917f8b81dfc1ccd331fef9e2d61bdc6c8be94634 # v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: 22
+          source: "duality-vpn-site.tar.gz,docker-compose.yml"
+          target: "/opt/duality-vpn-site"
+
+      - name: Deploy on VPS
+        uses: appleboy/ssh-action@7eaf76671a0d7eec5d98ee897acda4f968735a17 # v1.2.0
+        env:
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          SUPPORT_CONTACT_WEBHOOK: ${{ secrets.SUPPORT_CONTACT_WEBHOOK }}
+          ANDROID_CERT_SHA256: ${{ vars.ANDROID_CERT_SHA256 }}
+          APPLE_APP_ID: ${{ vars.APPLE_APP_ID }}
+          INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: 22
+          envs: API_BASE_URL,NEXT_PUBLIC_SITE_URL,STRIPE_SECRET_KEY,SUPPORT_CONTACT_WEBHOOK,ANDROID_CERT_SHA256,APPLE_APP_ID,INDEXNOW_KEY
+          script: |
+            cd /opt/duality-vpn-site
+
+            # Load the Docker image
+            docker load < duality-vpn-site.tar.gz
+
+            # Stop and remove old containers
+            docker-compose down || true
+
+            # Run-time configuration of the container. The NEXT_PUBLIC_* values are already
+            # inside the image; NEXT_PUBLIC_SITE_URL is repeated here as it always was.
+            cat > .env << EOF
+            NODE_ENV=production
+            API_BASE_URL=$API_BASE_URL
+            NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
+            STRIPE_SECRET_KEY=$STRIPE_SECRET_KEY
+            SUPPORT_CONTACT_WEBHOOK=$SUPPORT_CONTACT_WEBHOOK
+            ANDROID_CERT_SHA256=$ANDROID_CERT_SHA256
+            APPLE_APP_ID=$APPLE_APP_ID
+            INDEXNOW_KEY=$INDEXNOW_KEY
+            EOF
+
+            # Start the new container
+            docker-compose up -d
+
+            # Clean up
+            rm duality-vpn-site.tar.gz
+
+            # Remove old images
+            docker image prune -f
+
+            echo "Deployment completed successfully!"
+
+      # Bing, Yandex and the other IndexNow engines hear about the pages whose lastmod changed in
+      # the last two days, so a new or updated page is crawled within hours. Optional: skipped
+      # while INDEXNOW_KEY is not set. A failed submission does not fail the deploy.
+      - name: Submit changed pages to IndexNow
+        if: vars.INDEXNOW_KEY != ''
+        continue-on-error: true
+        env:
+          SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl -fsS "$SITE_URL/indexnow.txt" >/dev/null 2>&1; then break; fi
+            sleep 5
+          done
+          node scripts/indexnow.mjs --days 2

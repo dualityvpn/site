@@ -1,0 +1,42 @@
+@use '@/styles/variables' as v;
+@use '@/styles/mixins' as m;
+
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 80px 20px;
+  margin-bottom: 120px;
+
+  @include m.mobile {
+    padding: 40px 16px;
+    margin-bottom: 60px;
+  }
+}
+
+.title {
+  font-size: v.$textSizeXXL;
+  font-weight: 700;
+  margin-bottom: 16px;
+
+  @include m.mobile {
+    font-size: v.$textSizeXL;
+  }
+}
+
+.subtitle {
+  font-size: v.$textSizeL;
+  color: v.$colorGrey;
+  margin-bottom: 32px;
+  max-width: 600px;
+
+  @include m.mobile {
+    font-size: v.$textSizeM;
+    margin-bottom: 24px;
+  }
+}
+
+.button {
+  min-width: 200px;
+}

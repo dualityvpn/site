@@ -1,0 +1,53 @@
+@use "@/styles/mixins.scss";
+
+.wrap {
+  display: inline-block;
+  white-space: nowrap;  /* single-line hero */
+  isolation: isolate;   /* avoids odd blends with heavy blur */
+}
+
+.ch {
+  font-weight: 600;
+  --b: 0px;
+  display: inline-block;
+  filter: blur(var(--b));
+  will-change: filter;
+  letter-spacing: 0;
+
+  /* Large title */
+  &.large {
+    /* font-size: 71 → 260, fluid in between */
+    font-size: clamp(71px, 18vw, 260px);
+    /* line-height: 74 → 300, fluid in between */
+    line-height: clamp(74px, 20vw, 300px);
+  }
+
+  /* Smaller title */
+  &.small {
+    /* font-size: 71 → 176 */
+    font-size: clamp(24px, 12vw, 176px);
+    /* line-height: 74 → 200 */
+    line-height: clamp(28px, 14vw, 200px);
+  }
+
+  &.xsmall {
+    /* font-size: 71 → 128 */
+    font-size: clamp(20px, 10vw, 160px);
+    /* line-height: 74 → 150 */
+    line-height: clamp(18px, 9vw, 180px);
+  }
+
+  /* Keep the lighter blur on mobile for performance/legibility */
+  @include mixins.mobile {
+    filter: blur(calc(var(--b) * 0.6));
+  }
+}
+
+.header {
+  margin-bottom: 100px;
+  text-align: center;
+
+  @include mixins.mobile {
+    margin-bottom: 60px;
+  }
+}

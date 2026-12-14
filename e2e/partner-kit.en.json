@@ -1,0 +1,14 @@
+{
+  "heading": "Ready to post",
+  "intro": "Test kit of the e2e suite.",
+  "rules": ["Mark every post as an ad.", "Describe the app as it is."],
+  "texts": [
+    { "id": "script30", "title": "Video script", "text": "This video is sponsored by Duality VPN. My code {code} gives you {{partners.codeBonusGb}} GB." },
+    { "id": "telegram", "title": "Telegram post", "text": "#ad My code {code}: {link}" }
+  ],
+  "banners": {
+    "heading": "Pictures",
+    "note": "Pictures from our site.",
+    "items": [{ "title": "Link preview", "file": "/assets/images/og/duality-home.png", "size": "1200 × 630" }]
+  }
+}

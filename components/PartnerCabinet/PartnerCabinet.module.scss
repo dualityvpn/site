@@ -1,0 +1,1023 @@
+@use '@/styles/mixins.scss' as m;
+@use '@/styles/variables.scss' as v;
+
+// The partner cabinet (/partner). The site's language, as on /partners: the code is the one big thing,
+// set large in a black card; everything else is quiet grey and white panels.
+
+.cabinet {
+  max-width: 1200px;
+  margin: 0 auto 120px;
+  padding: 24px 24px 0;
+
+  @include m.mobile {
+    margin-bottom: 64px;
+    padding: 24px 0 0;
+  }
+}
+
+.pageTitle {
+  font-size: v.$textSizeXL;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 24px;
+
+  @include m.mobile {
+    font-size: v.$textSizeM;
+    margin-bottom: 16px;
+  }
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 48px 0;
+  font-size: v.$textSizeS;
+  color: v.$colorHint;
+}
+
+.notice {
+  background: v.$colorLightGrey;
+  border-radius: 20px;
+  padding: 24px;
+}
+
+// ==================== The gate and the join card: one black card in the middle ====================
+
+.gate,
+.join {
+  max-width: 720px;
+  margin: 24px auto 0;
+  background: v.$colorBlack;
+  color: v.$colorWhite;
+  border-radius: 20px;
+  padding: 64px 56px;
+
+  @include m.mobile {
+    margin-top: 8px;
+    padding: 40px 24px;
+  }
+}
+
+.gateTitle,
+.joinTitle {
+  font-size: 52px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 20px;
+
+  @include m.mobile {
+    font-size: 32px;
+  }
+}
+
+.gateText.gateText,
+.joinText.joinText {
+  font-size: v.$textSizeS;
+  line-height: 1.5;
+  color: #d9d9d9;
+  margin: 0 0 12px;
+  max-width: 34em;
+
+  @include m.mobile {
+    font-size: v.$textSizeXS;
+  }
+}
+
+.gateActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+// A black button on the black card: drawn by its outline.
+.outlineOnDark.outlineOnDark {
+  border: 1px solid #555;
+}
+
+.joinNote.joinNote {
+  font-size: 14px;
+  color: v.$colorGrey;
+  margin: 24px 0 0;
+}
+
+.joinButton {
+  margin-top: 28px;
+
+  @include m.mobile {
+    width: 100%;
+  }
+}
+
+// ==================== The Partner Terms: the join step's checkbox, and the banner of a partner from before ====
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 28px;
+  font-size: v.$textSizeXS;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.consentOnDark {
+  color: #d9d9d9;
+}
+
+.consentBox {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: v.$colorBlack;
+  cursor: pointer;
+}
+
+.consentOnDark .consentBox {
+  accent-color: v.$colorWhite;
+}
+
+.termsBanner {
+  background: v.$colorLightGrey;
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.termsBannerTitle {
+  font-size: v.$textSizeS;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.termsBannerText {
+  font-size: v.$textSizeXS;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 40em;
+}
+
+.termsBanner .consent {
+  margin-top: 16px;
+}
+
+.termsBannerButton {
+  margin-top: 16px;
+}
+
+.termsBannerError {
+  margin: 12px 0 0;
+  color: #c62828;
+  font-size: v.$textSizeXS;
+}
+
+.joinError.joinError {
+  margin: 16px 0 0;
+  color: #ff8a8a;
+  font-size: v.$textSizeXS;
+}
+
+// ==================== The code ====================
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  background: v.$colorBlack;
+  color: v.$colorWhite;
+  border-radius: 20px;
+  overflow: hidden;
+
+  @include m.tablet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.heroCode,
+.heroShare {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+
+  @include m.mobile {
+    padding: 28px 20px;
+  }
+}
+
+.heroShare {
+  border-left: 1px solid #2a2a2a;
+
+  @include m.tablet {
+    border-left: 0;
+    border-top: 1px solid #2a2a2a;
+  }
+}
+
+.heroLabel.heroLabel {
+  font-size: v.$textSizeXS;
+  color: v.$colorGrey;
+  margin: 0 0 12px;
+}
+
+.code.code {
+  font-size: 88px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  margin: 0 0 28px;
+  overflow-wrap: anywhere;
+
+  @include m.tablet {
+    font-size: 72px;
+  }
+
+  @include m.mobile {
+    font-size: 52px;
+    margin-bottom: 20px;
+  }
+}
+
+.link.link {
+  font-size: v.$textSizeM;
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 0 0 24px;
+  overflow-wrap: anywhere;
+
+  @include m.mobile {
+    font-size: v.$textSizeS;
+  }
+}
+
+.copyButton,
+.shareButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0 28px;
+  border-radius: 26px;
+  font: inherit;
+  font-size: v.$textSizeXS;
+  cursor: pointer;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid v.$colorWhite;
+    outline-offset: 3px;
+  }
+}
+
+.copyButton {
+  background: v.$colorWhite;
+  color: v.$colorBlack;
+  border: 0;
+  min-width: 160px;
+  font-weight: 600;
+}
+
+.shareButton {
+  background: transparent;
+  color: v.$colorWhite;
+  border: 1px solid #555;
+}
+
+.shareActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  @include m.mobile {
+    .copyButton {
+      flex: 1 1 100%;
+    }
+
+    .shareButton {
+      flex: 1 1 auto;
+    }
+  }
+}
+
+.heroHint.heroHint {
+  font-size: 14px;
+  color: v.$colorGrey;
+  margin: 20px 0 0;
+  max-width: 40em;
+}
+
+// ==================== Stats ====================
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0 0;
+
+  @include m.tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include m.smallMobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.stat {
+  background: v.$colorLightGrey;
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  @include m.mobile {
+    padding: 18px 16px;
+  }
+}
+
+.statLabel {
+  font-size: v.$textSizeXS;
+  color: v.$colorHint;
+
+  @include m.mobile {
+    font-size: 14px;
+  }
+}
+
+.statValue {
+  margin: 10px 0 6px;
+  font-size: v.$textSizeL;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+
+  @include m.mobile {
+    font-size: v.$textSizeS;
+  }
+}
+
+.statNote {
+  margin: 0;
+  font-size: 14px;
+  color: v.$colorHint;
+  line-height: 1.35;
+}
+
+// ==================== Sales and payouts ====================
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+  align-items: start;
+
+  @include m.tablet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.panel {
+  background: v.$colorWhite;
+  border: 1px solid v.$colorGrey;
+  border-radius: 20px;
+  padding: 28px;
+  min-width: 0;
+
+  @include m.mobile {
+    padding: 20px 16px;
+  }
+}
+
+.panelTitle {
+  font-size: v.$textSizeM;
+  font-weight: 600;
+  margin: 0 0 16px;
+
+  @include m.mobile {
+    font-size: v.$textSizeS;
+  }
+}
+
+.empty {
+  border: 1px dashed v.$colorGrey;
+  border-radius: 16px;
+  padding: 32px 24px;
+}
+
+.emptyTitle.emptyTitle {
+  font-size: v.$textSizeS;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.emptyText.emptyText {
+  font-size: v.$textSizeXS;
+  color: v.$colorHint;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.sales {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sale {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+
+  & + & {
+    border-top: 1px solid v.$colorLightGrey;
+  }
+}
+
+.saleMain {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.saleWhat {
+  font-size: v.$textSizeXS;
+  font-weight: 500;
+}
+
+.saleWhen {
+  font-size: 14px;
+  color: v.$colorHint;
+}
+
+.saleAmount {
+  font-size: v.$textSizeS;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.negative {
+  color: v.$colorError;
+}
+
+.muted {
+  color: v.$colorGrey;
+  text-decoration: line-through;
+}
+
+.txLink {
+  font-size: 14px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+// ==================== Wallet and payout ====================
+
+.wallet {
+  padding-bottom: 20px;
+  border-bottom: 1px solid v.$colorLightGrey;
+}
+
+.walletLabel.walletLabel {
+  font-size: 14px;
+  color: v.$colorHint;
+  margin: 0 0 6px;
+}
+
+.walletAddress.walletAddress {
+  font-size: v.$textSizeXS;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  margin: 0 0 8px;
+}
+
+.walletForm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid v.$colorLightGrey;
+}
+
+// The saved address is a USDT TRC-20 one, which is no longer paid to.
+.walletOutdated.walletOutdated {
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+.fieldHint.fieldHint {
+  font-size: 14px;
+  color: v.$colorHint;
+  margin: 0;
+}
+
+.formActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.textButton {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.payoutState {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 16px;
+  background: v.$colorLightGrey;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.payoutReady {
+  background: v.$colorBlack;
+  color: v.$colorWhite;
+
+  .payoutStateText {
+    color: v.$colorGrey;
+  }
+}
+
+.payoutPending {
+  background: v.$colorWhite;
+  border: 1px solid v.$colorBlack;
+}
+
+.payoutStateTitle.payoutStateTitle {
+  font-size: v.$textSizeS;
+  font-weight: 600;
+  margin: 0;
+}
+
+.payoutStateText.payoutStateText {
+  font-size: 14px;
+  line-height: 1.5;
+  color: v.$colorHint;
+  margin: 0;
+}
+
+.payoutError.payoutError {
+  font-size: 14px;
+  color: #ff8a8a;
+  margin: 0;
+}
+
+.progress {
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: v.$colorWhite;
+  overflow: hidden;
+}
+
+.progressBar {
+  display: block;
+  height: 100%;
+  background: v.$colorBlack;
+  border-radius: 4px;
+}
+
+.history {
+  margin-top: 24px;
+}
+
+.historyTitle {
+  font-size: v.$textSizeXS;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.inlineLink {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+// ==================== The follower page's name ====================
+
+.section {
+  margin-top: 16px;
+}
+
+.namePanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+
+  @include m.tablet {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+.namePreview.namePreview {
+  margin: 0;
+  font-size: v.$textSizeL;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+
+  @include m.mobile {
+    font-size: v.$textSizeM;
+  }
+}
+
+.nameForm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.savedNote {
+  font-size: 14px;
+  color: v.$colorHint;
+}
+
+// ==================== Tracked links ====================
+
+.panelLead.panelLead {
+  margin: -8px 0 20px;
+  max-width: 64ch;
+  color: v.$colorHint;
+  font-size: v.$textSizeXS;
+  line-height: 1.5;
+}
+
+.linkForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+  max-width: 640px;
+  margin-bottom: 24px;
+
+  @include m.mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// The field's label sits above it; the button lines up with the field, not with the label.
+.linkSubmit.linkSubmit {
+  height: 52px;
+  margin-bottom: 2px;
+}
+
+.linksEmpty.linksEmpty {
+  margin: 0 0 16px;
+  padding: 24px;
+  border: 1px dashed v.$colorGrey;
+  border-radius: 16px;
+  color: v.$colorHint;
+}
+
+.linksTable {
+  width: 100%;
+  margin-bottom: 16px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+
+  th,
+  td {
+    padding: 14px 12px;
+    border-bottom: 1px solid v.$colorLightGrey;
+    text-align: right;
+    vertical-align: middle;
+  }
+
+  th:first-child {
+    padding-left: 0;
+    text-align: left;
+    font-weight: 400;
+  }
+
+  thead th {
+    padding-top: 0;
+    color: v.$colorHint;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  tbody td {
+    font-size: v.$textSizeS;
+    font-weight: 600;
+  }
+
+  @include m.mobile {
+    thead {
+      display: none;
+    }
+
+    tr {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid v.$colorLightGrey;
+    }
+
+    th,
+    td {
+      padding: 0;
+      border: 0;
+      text-align: left;
+    }
+
+    th:first-child,
+    .linkActions {
+      grid-column: 1 / -1;
+    }
+
+    td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      color: v.$colorHint;
+      font-size: 12px;
+      font-weight: 400;
+    }
+  }
+}
+
+.linkName {
+  display: block;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.linkAddress {
+  display: block;
+  color: v.$colorHint;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.linkActions.linkActions {
+  white-space: nowrap;
+
+  > * + * {
+    margin-left: 16px;
+  }
+
+  @include m.mobile {
+    margin-top: 8px;
+  }
+}
+
+.linkCopy.linkCopy {
+  height: 36px;
+  min-width: 0;
+  padding: 0 16px;
+  background: v.$colorBlack;
+  color: v.$colorWhite;
+  font-size: 14px;
+}
+
+.linksOther {
+  th:first-child {
+    color: v.$colorHint;
+  }
+
+  td {
+    color: v.$colorHint;
+  }
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// ==================== Keys from the operator ====================
+
+.keysBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 8px;
+}
+
+.keysSummary.keysSummary {
+  margin: 0;
+  font-weight: 600;
+}
+
+.keysBulk {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.keysList {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.keyRow {
+  display: grid;
+  // A fixed last column, so that rows with and without a copy button line up.
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 96px;
+  gap: 4px 16px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid v.$colorLightGrey;
+
+  @include m.mobile {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.keyValue {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: v.$textSizeXS;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+
+.keyPlan,
+.keyStatus {
+  font-size: 14px;
+  color: v.$colorHint;
+
+  @include m.mobile {
+    grid-column: 1;
+  }
+}
+
+.keyAction {
+  justify-self: end;
+  min-height: 36px;
+
+  @include m.mobile {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+}
+
+.keyUsed .keyValue {
+  color: v.$colorHint;
+}
+
+// A revoked key no longer works: struck out.
+.keyUsed[data-status='revoked'] .keyValue {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+// ==================== The creative kit ====================
+
+.kitRules {
+  list-style: disc;
+  margin: 0 0 24px;
+  padding: 16px 20px 16px 36px;
+  border-left: 3px solid v.$colorBlack;
+  background: v.$colorLightGrey;
+  border-radius: 0 12px 12px 0;
+  font-size: v.$textSizeXS;
+  line-height: 1.5;
+
+  li + li {
+    margin-top: 6px;
+  }
+}
+
+.kitPicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 20px;
+  font-size: v.$textSizeXS;
+
+  select {
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid v.$colorGrey;
+    border-radius: 10px;
+    background: v.$colorWhite;
+    font: inherit;
+  }
+}
+
+.kitTexts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+
+  @include m.tablet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.kitText {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid v.$colorLightGrey;
+  border-radius: 16px;
+  min-width: 0;
+}
+
+.kitTextHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kitTextTitle.kitTextTitle {
+  margin: 0;
+  font-size: v.$textSizeXS;
+  font-weight: 600;
+}
+
+.kitTextBody.kitTextBody {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.kitSubheading.kitSubheading {
+  margin: 32px 0 4px;
+  font-size: v.$textSizeS;
+  font-weight: 600;
+}
+
+.kitPictures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+
+  @include m.tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.kitPicture {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: inherit;
+  text-decoration: none;
+
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    margin-bottom: 6px;
+    border-radius: 12px;
+    background: v.$colorLightGrey;
+  }
+
+  &:hover .kitPictureTitle,
+  &:focus-visible .kitPictureTitle {
+    text-decoration: underline;
+  }
+}
+
+.kitPictureTitle {
+  font-size: v.$textSizeXS;
+  font-weight: 600;
+}
+
+.kitPictureMeta {
+  font-size: 13px;
+  color: v.$colorHint;
+}

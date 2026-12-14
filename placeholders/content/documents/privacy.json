@@ -1,0 +1,36 @@
+{
+  "title": {
+    "en": "Privacy Policy"
+  },
+  "header": [
+    "Version 1.0 | Effective date: 1 January 2026",
+    "Company: Example Company Ltd., 1 Example Street, Example City"
+  ],
+  "appHeader": [
+    "Version 1.0 | Effective date: 1 January 2026",
+    "Company: Example Company Ltd., 1 Example Street, Example City",
+    "Contact: {{support.email}}"
+  ],
+  "items": {
+    "en": [
+      {
+        "term": "About this text",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Stand-in text: the real document is kept outside this repository (see https://github.com/dualityvpn/site/wiki/Texts-Not-in-the-Repository)."
+          }
+        ]
+      },
+      {
+        "term": "Contact",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Questions about this policy: {{support.email}}."
+          }
+        ]
+      }
+    ]
+  }
+}

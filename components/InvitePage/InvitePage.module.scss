@@ -1,0 +1,245 @@
+@use '@/styles/mixins' as m;
+@use '@/styles/variables' as v;
+
+// The follower's page: the site's black and white, one dark ticket that holds the code.
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 72px 20px 96px;
+
+  @include m.mobile {
+    padding: 28px 16px 64px;
+  }
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+
+  @include m.tablet {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.title {
+  margin: 0;
+  font-size: v.$textSizeXXL;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+
+  @include m.largeDesktop {
+    font-size: 52px;
+  }
+
+  @include m.mobile {
+    font-size: 36px;
+  }
+}
+
+// The partner's name sits on its own line, so a long one never splits "recommends".
+.name {
+  display: block;
+}
+
+.offer {
+  margin: 0;
+  max-width: 34ch;
+  font-size: v.$textSizeM;
+  line-height: 1.35;
+
+  @include m.mobile {
+    font-size: v.$textSizeS;
+  }
+}
+
+.stores {
+  display: grid;
+  gap: 10px;
+  max-width: 380px;
+  margin-top: 8px;
+
+  > * {
+    width: 100%;
+  }
+
+  @include m.mobile {
+    max-width: none;
+  }
+}
+
+// The ticket: the code is the one thing on the page with weight, a black stub with two notches.
+.ticket {
+  --notch: 18px;
+  --ground: #{v.$colorWhite};
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 32px 32px 28px;
+  border-radius: 28px;
+  background: v.$colorBlack;
+  color: v.$colorWhite;
+
+  @include m.mobile {
+    padding: 24px 20px 22px;
+    border-radius: 22px;
+  }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin: 0;
+  padding: 6px 14px 6px 10px;
+  border-radius: 999px;
+  background: v.$colorWhite;
+  color: v.$colorBlack;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.badgeIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.ticketLabel {
+  margin: 8px 0 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: v.$textSizeXS;
+}
+
+.codeField.codeField {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: v.$colorWhite;
+  font-family: inherit;
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-overflow: ellipsis;
+
+  @include m.mobile {
+    font-size: 32px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$colorWhite;
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+}
+
+// Below a dashed tear line, with a notch of the page's ground at each end of it.
+.ticketNote {
+  position: relative;
+  margin: 18px 0 0;
+  padding-top: 20px;
+  border-top: 1.5px dashed rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: v.$textSizeXS;
+  line-height: 1.5;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: calc(var(--notch) * -1);
+    width: calc(var(--notch) * 2);
+    height: calc(var(--notch) * 2);
+    border-radius: 50%;
+    background: var(--ground);
+  }
+
+  &::before {
+    left: calc(-32px - var(--notch));
+  }
+
+  &::after {
+    right: calc(-32px - var(--notch));
+  }
+
+  @include m.mobile {
+    &::before {
+      left: calc(-20px - var(--notch));
+    }
+
+    &::after {
+      right: calc(-20px - var(--notch));
+    }
+  }
+}
+
+.trust {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin: 80px 0 0;
+  padding: 0;
+  list-style: none;
+
+  @include m.tablet {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 56px;
+  }
+}
+
+.trustItem {
+  padding-top: 16px;
+  border-top: 2px solid v.$colorBlack;
+}
+
+.trustTitle {
+  margin: 0 0 8px;
+  font-size: v.$textSizeS;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.trustText {
+  margin: 0;
+  color: v.$colorHint;
+  font-size: v.$textSizeXS;
+  line-height: 1.5;
+}
+
+.faq {
+  max-width: 720px;
+  margin-top: 88px;
+
+  @include m.mobile {
+    margin-top: 56px;
+  }
+}
+
+.faqTitle {
+  margin: 0 0 20px;
+  font-size: v.$textSizeL;
+  font-weight: 700;
+
+  @include m.mobile {
+    font-size: v.$textSizeM;
+  }
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

@@ -1,0 +1,30 @@
+@use 'styles/variables';
+
+.link {
+  color: variables.$colorWhite;
+  font-size: variables.$textSizeS;
+  line-height: 28px;
+  text-decoration: none;
+  display: inline-grid;
+  align-items: center;
+  position: relative;
+
+  &:after {
+    content: attr(data-text);
+    grid-area: 1 / 1;
+    font-weight: 700;
+    visibility: hidden;
+    white-space: pre;
+  }
+}
+
+.text {
+  grid-area: 1 / 1;
+  font-weight: 400;
+  transition: font-weight .2s ease;
+}
+
+.link:hover .text,
+.link:focus-visible .text {
+  font-weight: 700;
+}

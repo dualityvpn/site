@@ -1,0 +1,49 @@
+@use 'styles/variables' as v;
+@use 'styles/mixins' as m;
+
+.row {
+  display: flex;
+  gap: 16px;
+  padding: 60px 0;
+  border-bottom: 1px solid v.$colorGrey;
+
+  @include m.mobile {
+    flex-direction: column;
+    padding: 24px 0;
+  }
+}
+
+.term {
+  width: 30%;
+  flex-shrink: 0;
+  font-size: v.$textSizeXL;
+  font-weight: 500;
+
+  @include m.mobile {
+    font-size: v.$textSizeS;
+    width: 100%;
+  }
+}
+
+.desc {
+  flex-grow: 1;
+  color: v.$colorGrey;
+  font-size: v.$textSizeL;
+
+  @include m.mobile {
+    font-size: v.$textSizeXS;
+  }
+}
+
+.textBlock {
+  font-size: v.$textSizeL;
+  margin-bottom: 16px;
+
+  @include m.mobile {
+    font-size: v.$textSizeXS;
+  }
+}
+
+.ulBlock {
+  list-style: disc inside;
+}

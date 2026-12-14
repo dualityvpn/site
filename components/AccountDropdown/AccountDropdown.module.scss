@@ -1,0 +1,88 @@
+@use '@/styles/variables.scss' as variables;
+@use '@/styles/mixins.scss' as mixins;
+
+.wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.trigger {
+  height: 52px;
+  font-size: variables.$textSizeS;
+  margin-left: 36px;
+  position: relative;
+  max-width: 260px;
+  padding-right: 50px;
+  padding-left: 30px;
+
+  @include mixins.mobile {
+    margin-left: 0;
+    height: 48px;
+    max-width: 180px;
+  }
+}
+
+.label {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iconContainer {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: variables.$colorGrey;
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 160px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 6px 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  z-index: 50;
+  will-change: opacity, transform;
+  transform-origin: top right;
+}
+
+.item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: #111;
+  padding: 10px 16px;
+  font-size: 15px;
+  cursor: pointer;
+  background: none;
+  border: none;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  &.logout {
+    color: #f87171;
+
+    &:hover {
+      background: rgba(239, 68, 68, 0.08);
+    }
+  }
+}

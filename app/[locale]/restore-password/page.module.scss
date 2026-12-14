@@ -1,0 +1,22 @@
+@use '@/styles/variables' as v;
+
+.formContainer {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.registerLink {
+  max-width: 540px;
+  font-size: v.$textSizeXS;
+  color: v.$colorGrey;
+  margin-top: 24px;
+  text-align: center;
+}
+
+.link {
+  text-decoration: none;
+  color: v.$colorBlack;
+  &:visited {
+    color: v.$colorBlack;
+  }
+}

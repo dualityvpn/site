@@ -1,0 +1,19 @@
+@use '@/styles/variables' as v;
+
+.legal {
+  h1 {
+    margin-top: 0;
+  }
+}
+
+.meta {
+  color: v.$colorGrey;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.footer {
+  margin-top: 32px;
+  color: v.$colorGrey;
+  font-size: 14px;
+}

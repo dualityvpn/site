@@ -1,0 +1,122 @@
+@use '@/styles/variables.scss' as variables;
+@use '@/styles/mixins.scss' as mixins;
+
+.header {
+  position: fixed;
+  top: 0;
+  z-index: 1001;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 8px 54px;
+  transition: all 0.3s ease;
+  background-color: transparent;
+
+  @include mixins.mobile {
+    padding: 8px 16px;
+    justify-content: space-between;
+  }
+}
+
+.scrolled {
+  backdrop-filter: blur(12px);
+  background-color: rgb(255 255 255 / 70%);
+}
+
+.homeLink {
+  background-color: variables.$colorBlack;
+  color: variables.$colorWhite;
+  border-radius: 14px;
+  width: 44px;
+  height: 38px;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Desktop nav: visible on desktop, hidden on mobile */
+.nav {
+  margin-inline-start: auto;
+  display: flex;
+  gap: 24px;
+
+  @include mixins.hideOnMobile();
+}
+
+.link,
+.activeLink {
+  font-size: variables.$textSizeS;
+  color: variables.$colorBlack;
+  display: flex;
+  align-items: center;
+}
+
+.activeLink { font-weight: 700; }
+
+.login.login {
+  height: 52px;
+  font-size: variables.$textSizeS;
+  margin-inline-start: 36px;
+  position: relative;
+  padding-inline-end: 50px;
+}
+
+.activeLogin {
+  font-weight: 700;
+}
+
+.iconContainer {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: variables.$colorGrey;
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 8px;
+  transform: translateY(-50%);
+}
+
+/* Mobile menu panel (only on mobile) */
+.mobileMenu {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  transform: translateY(-110%);
+  transition: transform 300ms ease;
+  background: rgb(255 255 255 / 92%);
+  backdrop-filter: blur(12px);
+  padding: 84px 24px 24px; /* space for header */
+  z-index: 1001;
+  display: none;
+
+  @include mixins.mobile {
+    display: block;
+  }
+}
+.mobileMenu.open { transform: translateY(0); }
+
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  .login {
+    margin-inline-start: 0;
+    height: 48px;
+  }
+}
+
+/* Overlay (only on mobile) */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 40%);
+  backdrop-filter: blur(2px);
+  z-index: 1000;
+  display: none;
+
+  @include mixins.mobile {
+    display: block;
+  }
+}

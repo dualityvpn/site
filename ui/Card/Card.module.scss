@@ -1,0 +1,25 @@
+@use '@/styles/variables';
+@use '@/styles/mixins';
+
+.card {
+  border-radius: 20px;
+  padding: 50px 25px 40px 40px;
+}
+
+.black {
+  background-color: variables.$colorBlack;
+  color: variables.$colorWhite;
+}
+
+.white {
+  background-color: variables.$colorWhite;
+  border: 1px solid variables.$colorGrey;
+}
+
+.gray {
+  background-color: variables.$colorLightGrey;
+}
+
+.downloadCard {
+  background-color: red;
+}

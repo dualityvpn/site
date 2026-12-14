@@ -1,0 +1,16 @@
+# Example VPN
+
+> Stand-in for the operator's llms.txt, which is kept outside this repository (see https://github.com/dualityvpn/site/wiki/Texts-Not-in-the-Repository).
+
+## Pricing
+
+| Plan | Price |
+|---|---|
+| Basic – Monthly | {{price.basic.month}}/month |
+| Premium – Monthly | {{price.premium.month}}/month |
+
+## Main pages
+
+- Home: {{site.url}}/
+- Pricing: {{site.url}}/pricing
+- Privacy Policy: {{site.url}}/privacy

@@ -1,0 +1,102 @@
+@use '@/styles/variables';
+
+// Shared shell of the Telegram Mini App screens; --tma-* colours come from globals.scss.
+
+.root {
+  min-height: var(--tg-viewport-stable-height, 100vh);
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px 16px 96px;
+  color: var(--tma-text);
+  font-size: variables.$textSizeXS;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  margin: 8px 0 0;
+  font-size: variables.$textSizeM;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.section {
+  margin: 0; // globals.scss gives <section> a bottom margin
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--tma-section);
+  color: var(--tma-text);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: variables.$textSizeXS;
+  font-weight: 600;
+}
+
+.hint {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--tma-hint);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--tma-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.notice {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid currentColor;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.danger {
+  color: var(--tma-danger);
+}
+
+// A one-line text field of a section (the connection link, the code to redeem).
+.field {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--tma-hint);
+  background: var(--tma-bg);
+  color: var(--tma-text);
+  font: inherit;
+  font-size: 13px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+// Doubled class: wins over ui/Button's own (mobile) height and font size.
+.smallButton.smallButton {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
+  white-space: nowrap;
+}

@@ -1,0 +1,73 @@
+@use '@/styles/mixins.scss' as m;
+@use '@/styles/variables.scss' as v;
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+
+  @include m.tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  @include m.mobile {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 16px;
+  padding: 8px; /* subtle inner spacing like the mock */
+  transition: transform 160ms ease, box-shadow 160ms ease;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  .coverImage {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 16px;
+    border: 1px solid v.$colorLightGrey;
+    object-fit: cover;
+    aspect-ratio: 16 / 10;
+  }
+
+  .title {
+    margin-top: 8px;
+    margin-bottom: 0;
+    font-size: v.$textSizeXL;
+    line-height: 1;
+
+    @include m.mobile {
+      font-size: v.$textSizeS;
+      line-height: 1.2;
+    }
+  }
+
+  .text {
+    color: v.$colorGrey;
+    font-size: v.$textSizeM;
+    line-height: 1.2;
+    margin-top: 16px;
+
+    @include m.mobile {
+      font-size: v.$textSizeXS;
+    }
+  }
+
+  span {
+    margin-top: 16px;
+    text-decoration: underline;
+    font-weight: 500;
+    color: v.$colorBlack;
+  }
+}

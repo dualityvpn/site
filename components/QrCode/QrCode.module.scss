@@ -1,0 +1,8 @@
+// Always black on white, whatever the theme: scanners expect dark modules on a light field.
+.qr {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 12px;
+}

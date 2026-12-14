@@ -1,0 +1,41 @@
+@use 'styles/variables' as v;
+@use 'styles/mixins' as m;
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: v.$colorWhite;
+  color: v.$colorBlack;
+  padding: 0 16px;
+}
+
+.code {
+  font-size: 120px;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1;
+  letter-spacing: -2px;
+
+  @include m.mobile {
+    font-size: 80px;
+  }
+}
+
+.text {
+  font-size: v.$textSizeL;
+  color: rgba(v.$colorBlack, 0.6);
+  margin: 16px 0 40px;
+
+  @include m.mobile {
+    font-size: v.$textSizeM;
+  }
+
+}
+
+.button {
+  min-width: 160px;
+}

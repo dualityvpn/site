@@ -1,0 +1,185 @@
+@use "@/styles/variables" as v;
+@use "@/styles/mixins" as m;
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 100%;
+}
+
+.blockTitle {
+  font-size: v.$textSizeM;
+  line-height: 1.1;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.subsTitle {
+  font-size: v.$textSizeM;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.blockSubtitle {
+  color: v.$colorGrey;
+  font-size: v.$textSizeS;
+  margin-bottom: 16px;
+}
+
+.subHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.switch {
+  background: #e1e5ec;
+  border-radius: 9999px;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+}
+
+.switchBtn,
+.switchBtnActive {
+  border: none;
+  background: transparent;
+  padding: 6px 18px;
+  border-radius: 9999px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.switchBtnActive {
+  background: #fff;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.subGrid {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.paymentSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.paymentTitle {
+  font-size: v.$textSizeXS;
+  font-weight: 600;
+}
+
+.paymentMethods {
+  display: flex;
+  gap: 12px;
+
+  @include m.mobile {
+    flex-direction: column;
+  }
+}
+
+.paymentRadioInput {
+  display: none;
+}
+
+.paymentOption,
+.paymentOptionActive {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  border: 2px solid v.$colorGrey;
+  background: v.$colorWhite;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color 0.15s ease;
+  user-select: none;
+  white-space: nowrap;
+
+  &:hover {
+    border-color: v.$colorBlack;
+  }
+
+  @include m.mobile {
+    justify-content: center;
+  }
+
+  img {
+    @include m.mobile {
+      height: 12px;
+    }
+  }
+}
+
+.paymentOptionActive {
+  border-color: v.$colorBlack;
+}
+
+.paymentOptionDisabled {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  border: 2px solid v.$colorGrey;
+  background: v.$colorWhite;
+  font-size: 14px;
+  font-weight: 500;
+  user-select: none;
+  opacity: 0.45;
+  cursor: not-allowed;
+
+  @include m.mobile {
+    justify-content: center;
+  }
+}
+
+.radioCircle {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid v.$colorGrey;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: v.$colorBlack;
+    transition: transform 0.15s ease;
+  }
+}
+
+.paymentOptionActive .radioCircle {
+  border-color: v.$colorBlack;
+
+  &::after {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.subscribeBtn {
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

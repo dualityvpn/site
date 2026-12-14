@@ -1,0 +1,30 @@
+@use 'styles/mixins' as m;
+@use 'styles/variables' as v;
+
+.wrap {
+  max-width: 1332px;
+  margin-inline: auto;
+  margin-top: 80px;
+}
+
+.frame {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px;
+  padding: 24px;
+
+  @include m.tablet {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px;
+  }
+}
+
+.content {
+  color: v.$colorBlack;
+  padding: 24px;
+
+  @include m.tablet {
+    padding: 16px;
+  }
+}

@@ -1,0 +1,62 @@
+@use '@/styles/variables.scss';
+@use '@/styles/mixins' as m;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: variables.$textSizeS;
+
+  @include m.mobile {
+    font-size: variables.$textSizeXS;
+  }
+}
+
+.inputWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid variables.$colorBlack;
+  border-radius: 999px;
+  padding: 14px 18px;
+  background: variables.$colorWhite;
+
+  &:focus-within {
+    outline: 2px solid variables.$colorBlack;
+    outline-offset: 2px;
+  }
+}
+
+.input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  font: inherit;
+  color: variables.$colorBlack;
+  background: transparent;
+  min-width: 0;
+
+  &::placeholder {
+    color: variables.$colorGrey;
+  }
+}
+
+.eye {
+  position: absolute;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  padding: 6px;
+  cursor: pointer;
+  color: #6b7280;
+  &:hover { color: #111; }
+}
+
+.invalid { border-color: #ef4444; }
+.error { color: #dc2626; font-size: 12px; padding-left: 12px; }

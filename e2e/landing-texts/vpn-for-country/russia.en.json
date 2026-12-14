@@ -1,0 +1,37 @@
+{
+  "navLabel": "Test page vpn-for-country/russia",
+  "summary": "Test page vpn-for-country/russia of the smoke tests.",
+  "metaTitle": "Test page vpn-for-country/russia",
+  "metaDescription": "Test page vpn-for-country/russia of the smoke tests.",
+  "h1": "Test page vpn-for-country/russia",
+  "lead": ["A landing page made of test text, with a link to the [download page](/download)."],
+  "sections": [
+    {
+      "heading": "Every kind of block",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A paragraph with a link to the [plans](/pricing)."
+        },
+        {
+          "type": "h3",
+          "text": "A subheading"
+        },
+        {
+          "type": "ul",
+          "items": ["An item", "Another item"]
+        },
+        {
+          "type": "ol",
+          "items": ["A first step", "A second step"]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "A question?",
+      "answer": "An answer with a link to the [locations](/servers)."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+@use '@/styles/variables' as v;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  max-width: 540px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.input {
+  margin-bottom: 8px;
+}
+
+.submitButton {
+  width: 100%;
+  height: 60px;
+  margin-top: 40px;
+}
+
+.formError {
+  color: #dc2626;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.formContainer {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.formNote {
+  max-width: 540px;
+  font-size: v.$textSizeXS;
+  color: v.$colorGrey;
+  margin-top: 24px;
+  text-align: center;
+}
+
+.link.link {
+  color: v.$colorBlack;
+  font-weight: normal;
+  &:visited {
+    color: v.$colorBlack;
+  }
+}
+
+.checkboxFirst {
+  margin-top: 16px;
+}
+
+.checkboxSecond {
+  margin-top: 8px;
+}
