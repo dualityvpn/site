@@ -1,4 +1,4 @@
-// The partner cabinet's creative kit has no stand-in (lib/partners/kit.ts): without the private assets
+// The partner cabinet's creative kit has no stand-in (src/lib/partners/kit.ts): without the private assets
 // the cabinet shows no kit. In CI, when content/partners/kit.en.json is not there, this puts the test kit
 // of e2e/partner-kit.en.json in its place so that the cabinet's tests see one. Elsewhere, and over the
 // real kit, it does nothing.

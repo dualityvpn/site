@@ -5,7 +5,7 @@ import type { Locale } from '@/i18n/locales';
  * hub page at /<kind>. One route per kind renders every page of it. This file holds what is code:
  * the pages, their kind, platform and links. The text is the operator's and is not in this
  * repository: content/landing/<kind>/<slug>.<locale>.json, and content/landing/ui.<locale>.json for
- * the hub pages and the headings around the text, put in place by scripts/fetch.sh from the
+ * the hub pages and the headings around the text, put in place by deps/fetch.sh from the
  * private assets (wiki page Landing-Pages) and read by lib/landing/content.ts. A page whose
  * text is not there is not published: without the assets every landing route answers 404.
  *

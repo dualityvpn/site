@@ -1,7 +1,7 @@
 // Tells the IndexNow search engines (Bing, Yandex, Seznam, Naver) which pages changed, so they
 // crawl them within hours instead of on their next visit. Google does not take IndexNow.
 //
-//   node scripts/indexnow.mjs [--days N | --all]
+//   node .github/scripts/indexnow.mjs [--days N | --all]
 //
 // Reads the live sitemap of SITE_URL and submits the URLs whose lastmod is within the last N days
 // (default 2), or every URL with --all. INDEXNOW_KEY must be the key the site serves at

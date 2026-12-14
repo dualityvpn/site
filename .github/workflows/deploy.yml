@@ -90,8 +90,8 @@ jobs:
       # ASSETS_REPO_URL (https URL of the private assets repository, with a read-only
       # token in it) is passed as a BuildKit secret: it is never stored in an image layer
       # or the build history. The image build clones the real icons,
-      # texts and the product catalogue with it (scripts/fetch.sh --require-real,
-      # downloads.lock) and fails without them. The Dockerfile points
+      # texts and the product catalogue with it (deps/fetch.sh --require-real,
+      # deps/downloads.lock) and fails without them. The Dockerfile points
       # DUALITY_CONFIG_CATALOG at that catalogue for the build and the server; a build or
       # a server that cannot read it stops (CatalogNotFound).
       # The NEXT_PUBLIC_* values are compiled into the bundle, so the build receives
@@ -215,4 +215,4 @@ jobs:
             if curl -fsS "$SITE_URL/indexnow.txt" >/dev/null 2>&1; then break; fi
             sleep 5
           done
-          node scripts/indexnow.mjs --days 2
+          node .github/scripts/indexnow.mjs --days 2

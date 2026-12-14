@@ -10,7 +10,7 @@ import Footer from '@/components/Footer/Footer';
 import { publishedLandingKinds } from '@/lib/landing/content';
 import { isPartnersPublished } from '@/lib/partners/content';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema/BreadcrumbSchema';
-import shared from 'styles/shared.module.scss';
+import shared from '@/styles/shared.module.scss';
 import { headers } from 'next/headers';
 import { Metadata } from 'next';
 import { getAggregateOfferJsonLd, ORGANIZATION_LOGO } from '@/lib/seo/schema';

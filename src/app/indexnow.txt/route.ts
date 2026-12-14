@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 
 /**
  * The IndexNow key file. Search engines that take IndexNow (Bing, Yandex, Seznam, Naver) fetch it
- * to check that a submission of this site's URLs comes from its owner; scripts/indexnow.mjs names
+ * to check that a submission of this site's URLs comes from its owner; .github/scripts/indexnow.mjs names
  * it as keyLocation. 404 until INDEXNOW_KEY is configured.
  */
 export async function GET() {

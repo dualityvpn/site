@@ -14,7 +14,7 @@ const eslintConfig = [
       'playwright-report/**',
       'test-results/**',
       '.assets-cache/**',
-      'placeholders/**',
+      'deps/placeholders/**',
     ],
   },
   { files: ['**/*.{js,mjs,cjs,ts,jsx,tsx}'] },
@@ -44,7 +44,7 @@ const eslintConfig = [
   // asynchronous duality-config in it the production build rendered the landing pages with
   // undefined components (HTTP 500). The locale list comes from i18n/locales.
   {
-    files: ['i18n/request.ts', 'lib/i18n/**/*.ts'],
+    files: ['src/i18n/request.ts', 'src/lib/i18n/**/*.ts'],
     rules: {
       'no-restricted-imports': [
         'error',

@@ -4,7 +4,7 @@ import { fillPlanFigures, fillPrices } from '@/lib/pricing/fillPrices';
 import { type Localized, type SiteDocument, siteDocumentSchema } from '@/lib/types/blocks';
 
 // The policies, the white paper, the partner program terms and llms.txt: the real files from the
-// assets repository, or the stand-ins from placeholders/content/ (lib/content/files.ts). The
+// assets repository, or the stand-ins from deps/placeholders/content/ (lib/content/files.ts). The
 // partner terms have no stand-in (lib/partners/content.ts).
 
 export type SiteDocumentName = 'privacy' | 'terms' | 'bandwidth' | 'white-paper' | 'partner-terms';

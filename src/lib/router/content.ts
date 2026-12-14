@@ -1,5 +1,5 @@
 // The text of /router, how to put Duality VPN on an OpenWrt router: content/router/router.<locale>.json,
-// put in place by scripts/fetch.sh from the private assets (wiki page Router-Guide). The page is
+// put in place by deps/fetch.sh from the private assets (wiki page Router-Guide). The page is
 // shown once the English file is there, and then every locale of the site must have its file. No
 // stand-in: without the files the page answers 404. The commands the text refers to are code
 // (ROUTER_COMMANDS): the installer is public/router.sh. So are the addresses of its links

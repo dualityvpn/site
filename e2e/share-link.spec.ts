@@ -1,4 +1,4 @@
-// A partner's share link, /r/<CODE> (lib/partners/share.ts), and the "Become a partner" button.
+// A partner's share link, /r/<CODE> (src/lib/partners/share.ts), and the "Become a partner" button.
 import { plans, products } from 'duality-config';
 import { z } from 'zod';
 import { expect, test } from './fixtures';
@@ -117,7 +117,7 @@ test('a share link that is no code opens the download page', async ({ page }) =>
 });
 
 test('the partner page leads to the cabinet, where the code is issued', async ({ page }) => {
-  // 404 until its text is in the assets with every term filled in (lib/partners/content.ts).
+  // 404 until its text is in the assets with every term filled in (src/lib/partners/content.ts).
   const response = await page.goto('/en/partners');
   test.skip(response?.status() === 404, 'the partner page is not published in this build');
   await expect(page.getByRole('main').getByRole('link', { name: 'Get my partner code' }).first()).toHaveAttribute(

@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import 'styles/reset.scss';
+import '@/styles/reset.scss';
 import './fonts.scss';
 import './globals.scss';
 import Script from 'next/script';

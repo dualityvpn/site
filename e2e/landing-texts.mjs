@@ -13,11 +13,11 @@ const source = path.join(root, 'e2e/landing-texts');
 
 if (!process.env.CI || fs.existsSync(path.join(target, 'ui.en.json'))) process.exit(0);
 
-// data/landing-pages.ts is TypeScript; its LANDING_LOCALES line is read rather than repeated here.
+// src/data/landing-pages.ts is TypeScript; its LANDING_LOCALES line is read rather than repeated here.
 const declaration = /LANDING_LOCALES = \[([^\]]+)\]/.exec(
-  fs.readFileSync(path.join(root, 'data/landing-pages.ts'), 'utf8'),
+  fs.readFileSync(path.join(root, 'src/data/landing-pages.ts'), 'utf8'),
 );
-if (!declaration) throw new Error('data/landing-pages.ts: LANDING_LOCALES not found');
+if (!declaration) throw new Error('src/data/landing-pages.ts: LANDING_LOCALES not found');
 const locales = [...declaration[1].matchAll(/'([a-z]+)'/g)].map((match) => match[1]);
 
 for (const file of fs.readdirSync(source, { recursive: true })) {

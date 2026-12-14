@@ -27,7 +27,6 @@ coverage
 # Misc
 .DS_Store
 *.pem
-.prettierrc
 eslint.config.mjs
 
 # Docker

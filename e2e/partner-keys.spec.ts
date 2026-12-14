@@ -1,4 +1,4 @@
-// "Your keys" in the partner cabinet (components/PartnerCabinet/KeysPanel): voucher keys an operator gave the
+// "Your keys" in the partner cabinet (src/components/PartnerCabinet/KeysPanel): voucher keys an operator gave the
 // partner, against GET /v1/partner/keys of e2e/mock-api.mjs.
 import { readFile } from 'node:fs/promises';
 import { expect, test } from './fixtures';

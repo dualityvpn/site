@@ -5,9 +5,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
 import { windowsContext } from './fixtures';
-import { LANDING_KINDS, LANDING_LOCALES, LANDING_PAGES, type LandingRef } from '../data/landing-pages';
+import { LANDING_KINDS, LANDING_LOCALES, LANDING_PAGES, type LandingRef } from '../src/data/landing-pages';
 
-// A page is published when its English text is in content/landing (lib/landing/content.ts).
+// A page is published when its English text is in content/landing (src/lib/landing/content.ts).
 const published = ({ kind, slug }: LandingRef) =>
   fs.existsSync(path.join(process.cwd(), 'content/landing', kind, `${slug}.en.json`));
 
@@ -37,7 +37,7 @@ test('the main pages answer 200', async ({ request }) => {
 });
 
 test('the partner page answers 200 or 404, never an error', async ({ request }) => {
-  // 404 until its text is in the assets with every term filled in (lib/partners/content.ts).
+  // 404 until its text is in the assets with every term filled in (src/lib/partners/content.ts).
   expect([200, 404]).toContain((await request.get('/en/partners')).status());
 });
 
@@ -56,7 +56,7 @@ test('without the Windows link the download page does not offer Windows', async 
 });
 
 test('the media kit answers 200 with its text and 404 without it', async ({ request }) => {
-  // Published when its text is in content/creators (lib/creators/content.ts).
+  // Published when its text is in content/creators (src/lib/creators/content.ts).
   const published = fs.existsSync(path.join(process.cwd(), 'content/creators/creators.en.json'));
   expect((await request.get('/en/creators')).status()).toBe(published ? 200 : 404);
 });
