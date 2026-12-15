@@ -30,6 +30,7 @@ test.describe('the session', () => {
       cancel_url: `${SITE}/profile/plans`,
       client_reference_id: BUYER.userId,
       metadata: { userId: BUYER.userId, customer_user_id: BUYER.userId },
+      subscription_data: { metadata: { customer_user_id: BUYER.userId } },
       discounts: [{ coupon: 'example_follower_50' }],
     });
     expect(params).not.toHaveProperty('allow_promotion_codes');
