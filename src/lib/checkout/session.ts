@@ -4,7 +4,8 @@ import type { WebDiscount } from '@/lib/types/discount';
 export type SubscriptionCheckout = {
   /** Stripe price the buyer chose. */
   priceId: string;
-  /** The signed-in account: Adapty's Stripe integration puts the payment on it by `customer_user_id`.
+  /** The signed-in account: Adapty's Stripe integration puts the payment on it by `customer_user_id`,
+   *  read from the session or the subscription; both carry it, so every renewal names the account too.
    *  No e-mail is passed: the buyer types the address for receipts on Stripe's page. */
   buyer: { userId: string };
   /** The follower discount (user-api), or null. */
@@ -30,6 +31,7 @@ export function subscriptionSessionParams({
     cancel_url: `${siteUrl}/profile/plans`,
     client_reference_id: buyer.userId,
     metadata: { userId: buyer.userId, customer_user_id: buyer.userId },
+    subscription_data: { metadata: { customer_user_id: buyer.userId } },
     ...(discount ? { discounts: [{ coupon: discount.couponId }] } : {}),
   };
 }
