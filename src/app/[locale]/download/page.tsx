@@ -8,7 +8,7 @@ import { getDownloadPageJsonLd } from '@/lib/seo/schema';
 import { getPageMetadata } from '@/lib/metadata';
 import { DOWNLOAD_LINKS, TELEGRAM_BOT_URL, WINDOWS_ZIP_SHA256_URL } from '@/lib/config/config';
 import Button from '@/ui/Button/Button';
-import { PLATFORM_LIST_PARAMS, STORE_LINKS } from '@/lib/download/store-links';
+import { PLATFORM_LIST_PARAMS, storeLinks } from '@/lib/download/store-links';
 import { getPostLocales } from '@/lib/blog/getPostBySlug';
 import { Link } from '@/i18n/routing';
 import { isRouterGuidePublished } from '@/lib/router/content';
@@ -22,6 +22,7 @@ export default async function Download() {
   const t = await getTranslations('Download');
   const locale = await getLocale();
   const jsonLd = getDownloadPageJsonLd(locale);
+  const stores = storeLinks('download');
   const hasWindowsPost = getPostLocales(WINDOWS_BETA_POST).some((postLocale) => postLocale === locale);
   return (
     <>
@@ -53,16 +54,19 @@ export default async function Download() {
           </div>
           <div className={styles.downloadButtonCell}>
             <SmartDownloadButton
+              placement="download"
               className={styles.buttonWrapper}
               withRouterGuide={isRouterGuidePublished()}
             />
           </div>
         </div>
         {/* Plain links: every store is reachable without the platform-detecting button */}
-        {STORE_LINKS.length > 0 && (
+        {stores.length > 0 && (
           <ul className={styles.storeLinks}>
-            {STORE_LINKS.map(({ href, label }) => (
-              <li key={label}><a href={href}>{t(label)}</a></li>
+            {stores.map(({ href, label }) => (
+              <li key={label}>
+                <a href={href}>{t(label)}</a>
+              </li>
             ))}
           </ul>
         )}

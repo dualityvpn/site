@@ -38,7 +38,7 @@ export default async function LandingPage({ page, locale }: Props) {
     )
   ).filter((post) => post !== null);
   const tDownload = await getTranslations({ locale: textLocale, namespace: 'Download' });
-  const stores = page.platform ? storeLinksFor(page.platform) : [];
+  const stores = page.platform ? storeLinksFor(page.platform, `${page.kind}-${page.slug}`) : [];
   const hub = ui.hubs[page.kind];
 
   const trail = [
