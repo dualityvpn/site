@@ -7,6 +7,7 @@ import Button from '@/ui/Button/Button';
 import styles from './SmartDownloadButton.module.scss';
 import clsx from 'clsx';
 import { DOWNLOAD_LINKS } from '@/lib/config/config';
+import { googlePlayFrom, type DownloadPlacement } from '@/lib/download/store-links';
 import { detectPlatform, type Platform } from '@/lib/utils/devices';
 import { Link } from '@/i18n/routing';
 
@@ -18,19 +19,20 @@ type DownloadOption = {
 
 // An option exists only when its link is configured (lib/config/config.ts). The macOS DMG
 // has no link yet.
-const DOWNLOAD_OPTIONS: DownloadOption[] = [
-  { id: 'mac-appstore', labelKey: 'macAppStore', href: DOWNLOAD_LINKS.iosAppStore },
-  { id: 'ios', labelKey: 'ios', href: DOWNLOAD_LINKS.iosAppStore },
-  { id: 'google-play', labelKey: 'googlePlay', href: DOWNLOAD_LINKS.googlePlay },
-  { id: 'android', labelKey: 'android', href: DOWNLOAD_LINKS.androidApk },
-  { id: 'windows', labelKey: 'windows', href: DOWNLOAD_LINKS.windows },
-  { id: 'sidequest', labelKey: 'sidequest', href: DOWNLOAD_LINKS.sidequest },
-].filter((option): option is DownloadOption => option.href !== undefined);
+const downloadOptions = (placement: DownloadPlacement): DownloadOption[] =>
+  [
+    { id: 'mac-appstore', labelKey: 'macAppStore', href: DOWNLOAD_LINKS.iosAppStore },
+    { id: 'ios', labelKey: 'ios', href: DOWNLOAD_LINKS.iosAppStore },
+    { id: 'google-play', labelKey: 'googlePlay', href: googlePlayFrom(placement) },
+    { id: 'android', labelKey: 'android', href: DOWNLOAD_LINKS.androidApk },
+    { id: 'windows', labelKey: 'windows', href: DOWNLOAD_LINKS.windows },
+    { id: 'sidequest', labelKey: 'sidequest', href: DOWNLOAD_LINKS.sidequest },
+  ].filter((option): option is DownloadOption => option.href !== undefined);
 
 const DEFAULT_OPTION_ID = 'mac-appstore';
 
 /** The option for the visitor's platform, else the default, else the first one; none when no link is configured. */
-function getPrimaryOption(platform: Platform): DownloadOption | undefined {
+function getPrimaryOption(options: DownloadOption[], platform: Platform): DownloadOption | undefined {
   const platformToOptionId: Record<Platform, string> = {
     macOs: 'mac-appstore',
     windows: 'windows',
@@ -40,20 +42,22 @@ function getPrimaryOption(platform: Platform): DownloadOption | undefined {
   };
 
   const optionId = platformToOptionId[platform];
-  return (
-    DOWNLOAD_OPTIONS.find((o) => o.id === optionId) ??
-    DOWNLOAD_OPTIONS.find((o) => o.id === DEFAULT_OPTION_ID) ??
-    DOWNLOAD_OPTIONS[0]
-  );
+  return options.find((o) => o.id === optionId) ?? options.find((o) => o.id === DEFAULT_OPTION_ID) ?? options[0];
 }
 
 type SmartDownloadButtonProps = {
+  /** The page the button is on: the Google Play link's install referrer names it. */
+  placement: DownloadPlacement;
   className?: string;
   /** Adds the router guide (/router) to the menu; the page decides, since only it can tell whether /router is published. */
   withRouterGuide?: boolean;
 };
 
-export default function SmartDownloadButton({ className, withRouterGuide = false }: SmartDownloadButtonProps) {
+export default function SmartDownloadButton({
+  placement,
+  className,
+  withRouterGuide = false,
+}: SmartDownloadButtonProps) {
   const t = useTranslations('Download');
   const prefersReducedMotion = useReducedMotion();
   const [platform, setPlatform] = useState<Platform>('other');
@@ -75,8 +79,8 @@ export default function SmartDownloadButton({ className, withRouterGuide = false
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const primaryOption = getPrimaryOption(platform);
-  const otherOptions = DOWNLOAD_OPTIONS;
+  const otherOptions = downloadOptions(placement);
+  const primaryOption = getPrimaryOption(otherOptions, platform);
 
   // No download link is configured: no button.
   if (!primaryOption) return null;
