@@ -1,5 +1,5 @@
-# Checks of every push and pull request. Every step blocks: a failing lint, build or smoke test
-# fails the check.
+# Checks of every push and pull request. Every step blocks: a failing lint, build, static check
+# or smoke test fails the check.
 #
 # No secret is used here, so a pull request from a fork runs the whole check: `npm ci` fetches
 # duality-config from its public repository.
@@ -42,6 +42,11 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      # The sitemap's hreflang map: return links, x-default, and no address that 404s or redirects
+      # in the route table. Static, after the build so that the content fetch.sh put in place is listed.
+      - name: hreflang
+        run: npm run test:static
 
   e2e:
     runs-on: ubuntu-latest
