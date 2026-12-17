@@ -50,6 +50,7 @@ const Footer = ({ landingHubs, partners, featuredLanding }: Props) => {
             <FooterLink href={'/download'}>{t('download')}</FooterLink>
             <FooterLink href={'/pricing'}>{t('pricing')}</FooterLink>
             <FooterLink href={'/servers'}>{t('servers')}</FooterLink>
+            <FooterLink href={'/tools/what-is-my-ip'}>{t('whatIsMyIp')}</FooterLink>
             {hasHub('vpn-for') && <FooterLink href={'/vpn-for'}>{t('vpnFor')}</FooterLink>}
             {hasHub('vpn-for-country') && <FooterLink href={'/vpn-for-country'}>{t('vpnForCountry')}</FooterLink>}
             {featuredLanding && <FooterLink href={featuredLanding.path}>{featuredLanding.label}</FooterLink>}

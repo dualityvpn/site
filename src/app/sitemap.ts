@@ -37,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/privacy', priority: 0.8, changefreq: 'weekly' as const },
     { path: '/white-paper', priority: 0.8, changefreq: 'weekly' as const },
     { path: '/press', priority: 0.7, changefreq: 'monthly' as const },
+    { path: '/tools/what-is-my-ip', priority: 0.8, changefreq: 'monthly' as const },
     { path: '/servers', priority: 0.8, changefreq: 'weekly' as const },
     { path: IP_LEAK_TEST_PATH, priority: 0.7, changefreq: 'monthly' as const },
     // The DNS leak test once its service is configured (data/tools.ts)
