@@ -9,6 +9,7 @@ import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import { featuredLanding, publishedLandingKinds } from '@/lib/landing/content';
 import { isPartnersPublished } from '@/lib/partners/content';
+import { isBusinessPublished } from '@/lib/business/content';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema/BreadcrumbSchema';
 import shared from '@/styles/shared.module.scss';
 import { headers } from 'next/headers';
@@ -135,6 +136,7 @@ export default async function LocaleLayout({ children, params }: Props) {
               landingHubs={publishedLandingKinds()}
               featuredLanding={featuredLanding(locale)}
               partners={isPartnersPublished()}
+              business={isBusinessPublished()}
             />
           </PricingProvider>
         </Providers>

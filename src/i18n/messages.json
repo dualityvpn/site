@@ -251,7 +251,8 @@
       "dnsLeakTest": "DNS leak test",
       "press": "Press",
       "telegram": "Open in Telegram",
-      "partners": "Start earning with us"
+      "partners": "Start earning with us",
+      "business": "Your own VPN service"
     },
     "LanguageSelector": {
       "label": "Language"
@@ -1579,7 +1580,8 @@
       "dnsLeakTest": "Test de fugas de DNS",
       "press": "Prensa",
       "telegram": "Abrir en Telegram",
-      "partners": "Empieza a ganar con nosotros"
+      "partners": "Empieza a ganar con nosotros",
+      "business": "Tu propio servicio VPN"
     },
     "LanguageSelector": {
       "label": "Idioma"
@@ -2681,7 +2683,8 @@
       "dnsLeakTest": "Teste de fugas de DNS",
       "press": "Imprensa",
       "telegram": "Abrir no Telegram",
-      "partners": "Comece a ganhar conosco"
+      "partners": "Comece a ganhar conosco",
+      "business": "Seu próprio serviço de VPN"
     },
     "LanguageSelector": {
       "label": "Idioma"
@@ -3781,7 +3784,8 @@
       "dnsLeakTest": "Проверка утечки DNS",
       "press": "Пресса",
       "telegram": "Открыть в Telegram",
-      "partners": "Зарабатывайте с нами"
+      "partners": "Зарабатывайте с нами",
+      "business": "Свой VPN-сервис"
     },
     "LanguageSelector": {
       "label": "Язык"
@@ -4883,7 +4887,8 @@
       "dnsLeakTest": "DNS sızıntı testi",
       "press": "Basın",
       "telegram": "Telegram'da aç",
-      "partners": "Bizimle kazanmaya başlayın"
+      "partners": "Bizimle kazanmaya başlayın",
+      "business": "Kendi VPN hizmetiniz"
     },
     "LanguageSelector": {
       "label": "Dil"
@@ -5985,7 +5990,8 @@
       "dnsLeakTest": "Tes kebocoran DNS",
       "press": "Pers",
       "telegram": "Buka di Telegram",
-      "partners": "Mulai dapatkan penghasilan bersama kami"
+      "partners": "Mulai dapatkan penghasilan bersama kami",
+      "business": "Layanan VPN milik Anda"
     },
     "LanguageSelector": {
       "label": "Bahasa"
@@ -7087,7 +7093,8 @@
       "dnsLeakTest": "اختبار تسرّب DNS",
       "press": "الصحافة",
       "telegram": "افتح في Telegram",
-      "partners": "ابدأ الربح معنا"
+      "partners": "ابدأ الربح معنا",
+      "business": "خدمة VPN خاصة بك"
     },
     "LanguageSelector": {
       "label": "اللغة"
@@ -8189,7 +8196,8 @@
       "dnsLeakTest": "تست نشت DNS",
       "press": "رسانه‌ها",
       "telegram": "باز کردن در Telegram",
-      "partners": "با ما درآمد کسب کنید"
+      "partners": "با ما درآمد کسب کنید",
+      "business": "سرویس VPN خودتان"
     },
     "LanguageSelector": {
       "label": "زبان"
