@@ -9,7 +9,7 @@ import TitleBlurredText from '@/components/TitleBlurredText/TitleBlurredText';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { routing, redirect, permanentRedirect } from '@/i18n/routing';
 import { SITE_URL } from '@/lib/config/config';
-import { ORGANIZATION_LOGO } from '@/lib/seo/schema';
+import { ORGANIZATION_LOGO, faqPageJsonLd } from '@/lib/seo/schema';
 import { buildPageMetadata } from '@/lib/metadata';
 
 type Post = NonNullable<Awaited<ReturnType<typeof getPostBySlug>>>;
@@ -136,6 +136,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
+      {post.faq.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd(post.faq)) }}
+        />
+      )}
       <TitleBlurredText
         text={'duality.vpn'}
         startIndex={1}

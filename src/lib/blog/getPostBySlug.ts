@@ -46,7 +46,7 @@ export async function getPostBySlug(slug: string, locale: string = 'en') {
 
   const fileContent = fillPrices(fs.readFileSync(filePath, 'utf-8'));
   const postLocale = routing.locales.find((l) => l === locale) ?? 'en';
-  const { frontmatter, blocks } = parseArticleMarkdown(fileContent, (url) => localizedHref(url, postLocale));
+  const { frontmatter, blocks, faq } = parseArticleMarkdown(fileContent, (url) => localizedHref(url, postLocale));
 
   return {
     slug,
@@ -60,5 +60,6 @@ export async function getPostBySlug(slug: string, locale: string = 'en') {
     coverImage: frontmatter.coverImage as string | null,
     author: (frontmatter.author as string) || null,
     blocks,
+    faq,
   };
 }

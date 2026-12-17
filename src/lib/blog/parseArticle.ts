@@ -4,18 +4,9 @@ import remarkParse from 'remark-parse';
 import remarkGfm from 'remark-gfm';
 import remarkRehype from 'remark-rehype';
 import rehypeStringify from 'rehype-stringify';
-import type {
-  Root,
-  Heading,
-  RootContent,
-  Paragraph,
-  Image,
-  ImageReference,
-  Text,
-  PhrasingContent,
-  Definition,
-  Nodes,
-} from 'mdast';
+import type { Root, Heading, RootContent, Paragraph, Image, ImageReference, Definition, Nodes } from 'mdast';
+import type { Locale } from '@/i18n/locales';
+import type { FaqEntry } from '@/lib/seo/schema';
 
 export type ArticleBlock =
   | { type: 'intro'; html: string }
@@ -25,7 +16,32 @@ export type ArticleBlock =
 export type ArticleDoc = {
   frontmatter: Record<string, unknown>;
   blocks: ArticleBlock[];
+  /** The questions of the post's FAQ section, as the page shows them; empty when it has none. */
+  faq: FaqEntry[];
 };
+
+/**
+ * The title of a post's FAQ section in each language. The section is an H3 with exactly this text,
+ * each question a paragraph that is only bold text, its answer the paragraphs and lists after it:
+ *
+ *     ### Frequently asked questions
+ *
+ *     **Can the school see that I am using a VPN?**
+ *
+ *     Usually yes. ...
+ */
+export const FAQ_SECTION_TITLES: Record<Locale, string> = {
+  en: 'Frequently asked questions',
+  es: 'Preguntas frecuentes',
+  pt: 'Perguntas frequentes',
+  ru: 'Частые вопросы',
+  tr: 'Sık sorulan sorular',
+  id: 'Pertanyaan yang sering diajukan',
+  ar: 'الأسئلة الشائعة',
+  fa: 'پرسش‌های متداول',
+};
+
+const faqSectionTitles: ReadonlySet<string> = new Set(Object.values(FAQ_SECTION_TITLES));
 
 /** Rewrites the address of every link and link definition in the tree. */
 function rewriteLinks(node: Nodes, href: (url: string) => string): void {
@@ -84,30 +100,33 @@ function extractImageFromParagraph(
   return null;
 }
 
-function extractTextFromHeading(heading: Heading): string {
-  return heading.children
-    .map((child: PhrasingContent) => {
-      if (child.type === 'text') return (child as Text).value;
-      if (child.type === 'inlineCode') return child.value;
-      if ('children' in child) {
-        return extractTextFromPhrasingContent((child as unknown as { children: PhrasingContent[] }).children);
-      }
-      return '';
-    })
-    .join('');
+/** The text a reader sees in a node: its text and inline code, without markup; blocks and list items apart by a space. */
+function nodeText(node: Nodes): string {
+  if (node.type === 'text' || node.type === 'inlineCode') return node.value;
+  if (node.type === 'break') return ' ';
+  if (!('children' in node)) return '';
+  const separator = ['root', 'blockquote', 'list', 'listItem'].includes(node.type) ? ' ' : '';
+  return node.children.map((child: Nodes) => nodeText(child)).join(separator);
 }
 
-function extractTextFromPhrasingContent(children: PhrasingContent[]): string {
-  return children
-    .map((child) => {
-      if (child.type === 'text') return (child as Text).value;
-      if (child.type === 'inlineCode') return child.value;
-      if ('children' in child) {
-        return extractTextFromPhrasingContent((child as unknown as { children: PhrasingContent[] }).children);
-      }
-      return '';
-    })
-    .join('');
+/** A paragraph that is only bold text: an FAQ question. */
+function questionText(node: RootContent): string | null {
+  if (!isParagraph(node) || node.children.length !== 1) return null;
+  const [only] = node.children;
+  return only.type === 'strong' ? nodeText(only) : null;
+}
+
+/** The question and answer pairs of an FAQ section's body; a question without an answer is left out. */
+function faqEntries(body: RootContent[]): FaqEntry[] {
+  const pairs: { question: string; answer: RootContent[] }[] = [];
+  for (const node of body) {
+    const question = questionText(node);
+    if (question !== null) pairs.push({ question, answer: [] });
+    else pairs.at(-1)?.answer.push(node);
+  }
+  return pairs
+    .filter((pair) => pair.answer.length > 0)
+    .map((pair) => ({ question: pair.question.trim(), answer: pair.answer.map(nodeText).join(' ').trim() }));
 }
 
 function renderNodesToHtml(nodes: RootContent[]): string {
@@ -152,6 +171,7 @@ export function parseArticleMarkdown(
   const defs = buildDefinitionMap(tree);
 
   const blocks: ArticleBlock[] = [];
+  let faq: FaqEntry[] = [];
 
   // Work on a copy of children WITHOUT definition nodes so the index math is simple.
   const children = tree.children.filter((n) => !isDefinition(n)) as RootContent[];
@@ -181,7 +201,7 @@ export function parseArticleMarkdown(
 
     if (isHeading(node) && node.depth === 3) {
       // Section: H3 + following paragraphs until next H3 or image
-      const title = extractTextFromHeading(node);
+      const title = nodeText(node);
       currentIndex++;
 
       const bodyNodes = takeWhile((n) => {
@@ -193,6 +213,7 @@ export function parseArticleMarkdown(
 
       const html = bodyNodes.length > 0 ? renderNodesToHtml(bodyNodes) : '';
       blocks.push({ type: 'section', title, html });
+      if (faqSectionTitles.has(title.trim())) faq = faqEntries(bodyNodes);
       continue;
     }
 
@@ -214,5 +235,5 @@ export function parseArticleMarkdown(
     currentIndex++;
   }
 
-  return { frontmatter, blocks };
+  return { frontmatter, blocks, faq };
 }
