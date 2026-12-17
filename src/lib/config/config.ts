@@ -61,8 +61,9 @@ export function appOneLink(params: Record<string, string>, desktop: string | und
   return url.toString();
 }
 
+// The Google Play link carries the page it is on in its install referrer: googlePlayFrom() in
+// lib/download/store-links.ts.
 export const DOWNLOAD_LINKS = {
-  googlePlay: googlePlayLink('website'),
   androidApk: publicEnv.NEXT_PUBLIC_ANDROID_APK_URL,
   /** The Windows app (beta): a zip to unpack, no installer. */
   windows: publicEnv.NEXT_PUBLIC_WINDOWS_ZIP_URL,

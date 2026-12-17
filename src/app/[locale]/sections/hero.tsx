@@ -52,7 +52,10 @@ const HeroSection = ({ withRouterGuide }: HeroSectionProps) => {
             {t('taglineLine2')}
           </p>
           <div className={styles.downloadButton}>
-            <SmartDownloadButton withRouterGuide={withRouterGuide} />
+            <SmartDownloadButton
+              placement="home"
+              withRouterGuide={withRouterGuide}
+            />
           </div>
           <div className={styles.devices}>
             <p className={styles.text}>{t('availableLabel')}</p>
@@ -81,7 +84,10 @@ const HeroSection = ({ withRouterGuide }: HeroSectionProps) => {
               {t('taglineLine2')}
             </p>
             <div className={styles.downloadButton}>
-              <SmartDownloadButton withRouterGuide={withRouterGuide} />
+              <SmartDownloadButton
+                placement="home"
+                withRouterGuide={withRouterGuide}
+              />
             </div>
             <div className={styles.devices}>
               <p className={styles.text}>{t('availableLabel')}</p>
