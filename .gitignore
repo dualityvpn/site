@@ -104,6 +104,6 @@ public/robots.txt
 # The text of the server locations page (/servers): not in this repository, put in place by
 # deps/fetch.sh. There is no stand-in: without the assets repository the page shows the bare list.
 /content/servers/
-# The free tools' explanations and FAQ (/tools/what-is-my-ip): not in this repository, put in place by
+# The free tools' explanations and FAQ (/tools/what-is-my-ip, /tools/dns-leak-test): not in this repository, put in place by
 # deps/fetch.sh. There are no stand-ins: without the assets repository the tool shows without them.
 /content/tools/

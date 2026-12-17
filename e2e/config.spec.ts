@@ -89,7 +89,7 @@ test('apple-app-site-association is built from the environment', async ({ reques
   expect(body.webcredentials.apps).toEqual([env.APPLE_APP_ID]);
 });
 
-test('the DNS leak test lists the resolvers its service saw, and the IP leak test links to it', async ({ page }) => {
+test('the DNS leak test lists the resolvers its service saw, and the other tools link to it', async ({ page }) => {
   const api = env.NEXT_PUBLIC_DNS_LEAK_API_URL;
   const id = '0123456789abcdef';
   await page.route(`${api}/v1/tests`, (route) =>
@@ -109,10 +109,17 @@ test('the DNS leak test lists the resolvers its service saw, and the IP leak tes
   await expect(main.getByText('198.51.100.7')).toBeVisible();
   await expect(main.getByText('Example Net · AS64500 · Germany')).toBeVisible();
   await expect(main.getByRole('link', { name: 'IP leak test' })).toHaveAttribute('href', '/en/tools/ip-leak-test');
+  await expect(main.getByRole('link', { name: 'What is my IP address?' })).toHaveAttribute(
+    'href',
+    '/en/tools/what-is-my-ip',
+  );
 
   await page.goto('/en/tools/ip-leak-test');
   await expect(page.locator('main').getByRole('link', { name: 'DNS leak test' })).toHaveAttribute(
     'href',
     '/en/tools/dns-leak-test',
   );
+
+  await page.goto('/en/tools/what-is-my-ip');
+  await expect(page.locator('main a[href="/en/tools/dns-leak-test"]')).toHaveCount(1);
 });

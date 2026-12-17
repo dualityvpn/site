@@ -11,7 +11,7 @@ import { readContentJson } from '@/lib/content/json';
 import { blockSchema, faqEntrySchema, text } from '@/lib/landing/content';
 
 /** The tools whose text is in the private assets, by their path under /tools. */
-export type ToolSlug = 'what-is-my-ip';
+export type ToolSlug = 'what-is-my-ip' | 'dns-leak-test';
 
 const toolContentSchema = z.object({
   /** Sections under the tool, each a heading and its blocks (`[text](/path)` links to the site). */

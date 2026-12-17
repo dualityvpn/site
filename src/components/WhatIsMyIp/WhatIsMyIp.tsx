@@ -3,12 +3,11 @@ import { getTranslations } from 'next-intl/server';
 import type { Locale } from '@/i18n/locales';
 import { Link } from '@/i18n/routing';
 import type { ToolContent } from '@/lib/tools/content';
+import { DNS_LEAK_TEST_ENABLED, DNS_LEAK_TEST_PATH, IP_LEAK_TEST_PATH } from '@/data/tools';
 import { reverseDns } from '@/lib/tools/reverse-dns';
 import type { IpFamily } from '@/lib/types/ip';
 import { parseAcceptLanguage, parseUserAgent, type UserAgentPart } from '@/lib/utils/user-agent';
-import FaqItem from '@/components/FaqItem/FaqItem';
-import LandingBlock from '@/components/LandingPage/LandingBlock';
-import LandingText from '@/components/LandingPage/LandingText';
+import ToolText from '@/components/ToolText/ToolText';
 import IpAddresses from './IpAddresses';
 import BrowserSettings from './BrowserSettings';
 // The layout, type and blocks of /partners, as on /router.
@@ -26,7 +25,6 @@ type Props = {
   acceptLanguage: string | null;
   /** The explanations and the FAQ from the private assets; null without them. */
   content: ToolContent | null;
-  ipLeakTestPath: string;
 };
 
 /** The flag emoji of a two-letter country code: its two regional indicator symbols. */
@@ -44,17 +42,9 @@ async function ReverseDnsNames({ ip }: { ip: string }) {
  * /tools/what-is-my-ip: the visitor's public address, rendered on the server from the request,
  * what the site can tell about it and about the browser, then the operator's explanations and FAQ.
  */
-export default async function WhatIsMyIp({
-  locale,
-  ip,
-  family,
-  country,
-  userAgent,
-  acceptLanguage,
-  content,
-  ipLeakTestPath,
-}: Props) {
+export default async function WhatIsMyIp({ locale, ip, family, country, userAgent, acceptLanguage, content }: Props) {
   const t = await getTranslations('WhatIsMyIp');
+  const dnsLeakTest = await getTranslations('DnsLeakTest');
   const agent = userAgent ? parseUserAgent(userAgent) : null;
   const languages = acceptLanguage ? parseAcceptLanguage(acceptLanguage) : [];
   const countryName = country ? new Intl.DisplayNames([locale], { type: 'region' }).of(country) : undefined;
@@ -69,7 +59,7 @@ export default async function WhatIsMyIp({
           <IpAddresses
             serverIp={ip}
             serverFamily={family}
-            ipLeakTestPath={ipLeakTestPath}
+            ipLeakTestPath={IP_LEAK_TEST_PATH}
           />
 
           {ip && family && (
@@ -125,50 +115,32 @@ export default async function WhatIsMyIp({
 
       <section className={styles.block}>
         <h2 className={shared.heading}>{t('moreHeading')}</h2>
-        <Link
-          href={ipLeakTestPath}
-          className={styles.toolLink}
-        >
-          <strong>{t('ipLeakTest')}</strong>
-          <span>{t('ipLeakTestText')}</span>
-        </Link>
+        <div className={styles.toolLinks}>
+          <Link
+            href={IP_LEAK_TEST_PATH}
+            className={styles.toolLink}
+          >
+            <strong>{t('ipLeakTest')}</strong>
+            <span>{t('ipLeakTestText')}</span>
+          </Link>
+          {DNS_LEAK_TEST_ENABLED && (
+            <Link
+              href={DNS_LEAK_TEST_PATH}
+              className={styles.toolLink}
+            >
+              <strong>{dnsLeakTest('title')}</strong>
+              <span>{t('dnsLeakTestText')}</span>
+            </Link>
+          )}
+        </div>
       </section>
 
-      {content?.sections.map((section) => (
-        <section
-          key={section.heading}
-          className={`${styles.block} ${styles.prose}`}
-        >
-          <h2 className={shared.heading}>{section.heading}</h2>
-          {section.blocks.map((block, i) => (
-            <LandingBlock
-              key={i}
-              block={block}
-              locale={locale}
-            />
-          ))}
-        </section>
-      ))}
-
       {content && (
-        <section className={styles.block}>
-          <h2 className={shared.heading}>{content.faqHeading}</h2>
-          <div className={shared.faq}>
-            {content.faq.map((entry) => (
-              <FaqItem
-                key={entry.question}
-                title={entry.question}
-              >
-                <p>
-                  <LandingText
-                    text={entry.answer}
-                    locale={locale}
-                  />
-                </p>
-              </FaqItem>
-            ))}
-          </div>
-        </section>
+        <ToolText
+          content={content}
+          locale={locale}
+          classNames={{ section: styles.block, prose: styles.prose, heading: shared.heading, faq: shared.faq }}
+        />
       )}
 
       <p className={styles.privacy}>{t('privacy')}</p>

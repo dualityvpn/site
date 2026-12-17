@@ -8,7 +8,7 @@ import TitleBlurredText from '@/components/TitleBlurredText/TitleBlurredText';
 import LanguageSelector from '@/components/LanguageSelector/LanguageSelector';
 import { useLocale, useTranslations } from 'next-intl';
 import { TELEGRAM_BOT_URL } from '@/lib/config/config';
-import { DNS_LEAK_TEST_ENABLED, DNS_LEAK_TEST_PATH, IP_LEAK_TEST_PATH } from '@/data/tools';
+import { DNS_LEAK_TEST_ENABLED, DNS_LEAK_TEST_PATH, IP_LEAK_TEST_PATH, WHAT_IS_MY_IP_PATH } from '@/data/tools';
 import type { LandingKind } from '@/data/landing-pages';
 import type { LandingLink } from '@/lib/landing/content';
 import { canonicalLocale } from '@/i18n/page-text-locales';
@@ -50,7 +50,7 @@ const Footer = ({ landingHubs, partners, featuredLanding }: Props) => {
             <FooterLink href={'/download'}>{t('download')}</FooterLink>
             <FooterLink href={'/pricing'}>{t('pricing')}</FooterLink>
             <FooterLink href={'/servers'}>{t('servers')}</FooterLink>
-            <FooterLink href={'/tools/what-is-my-ip'}>{t('whatIsMyIp')}</FooterLink>
+            <FooterLink href={WHAT_IS_MY_IP_PATH}>{t('whatIsMyIp')}</FooterLink>
             {hasHub('vpn-for') && <FooterLink href={'/vpn-for'}>{t('vpnFor')}</FooterLink>}
             {hasHub('vpn-for-country') && <FooterLink href={'/vpn-for-country'}>{t('vpnForCountry')}</FooterLink>}
             {featuredLanding && <FooterLink href={featuredLanding.path}>{featuredLanding.label}</FooterLink>}

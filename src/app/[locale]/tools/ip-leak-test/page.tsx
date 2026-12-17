@@ -2,7 +2,7 @@ import IpLeakTestClient from './IpLeakTestClient';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { canonicalUrl } from '@/lib/seo/urls';
 import { getPageMetadata } from '@/lib/metadata';
-import { toolSchema } from '@/lib/seo/tool-schema';
+import { faqPageJsonLd, webApplicationJsonLd } from '@/lib/seo/schema';
 import { IP_LEAK_FAQ_TOPICS, IP_LEAK_TEST_PATH } from '@/data/tools';
 
 export const generateMetadata = () => getPageMetadata('ipLeakTest');
@@ -14,7 +14,10 @@ export default async function IpLeakTestPage() {
     question: t(`${topic}Question`),
     answer: t(`${topic}Answer`),
   }));
-  const schema = toolSchema(pageUrl, { name: t('toolName'), description: t('toolDescription') }, faq);
+  const schema = [
+    webApplicationJsonLd(pageUrl, { name: t('toolName'), description: t('toolDescription') }),
+    faqPageJsonLd(faq),
+  ];
 
   return (
     <>
