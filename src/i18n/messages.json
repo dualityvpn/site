@@ -653,323 +653,106 @@
       }
     },
     "ServerPage": {
-      "metaTitle": "VPN {forCountry} — Connect to a {country} server | Duality VPN",
-      "metaDescription": "Use a {country} VPN server with Duality VPN to make your internet traffic appear to come {fromCountry}. No browsing-history logs, EU-jurisdiction provider, available on iOS, Android and macOS.",
-      "ogTitle": "VPN {forCountry} | Duality VPN",
-      "ogDescription": "Connect to a {country} VPN server with Duality VPN.",
-      "locations": "Server locations",
-      "countryVpn": "{country} VPN",
-      "title": "VPN {forCountry}",
-      "intro": "Connect to a {country} ({iso2}) exit server with duality.vpn — your internet traffic appears to come {fromCountry} while staying inside an encrypted tunnel.",
-      "reasonsHeading": "What a {country} VPN server is good for",
-      "reasonPrivacy": "Keeping your traffic private from the network you are connected to right now",
-      "reasonWifi": "Securing browsing on untrusted Wi-Fi while keeping a {country} IP",
-      "connectHeading": "How to connect to a {country} server",
-      "connectDownload": "<link>Download duality.vpn</link> for {windows, select, yes {iOS, Android, macOS, or Windows (beta)} other {iOS, Android, or macOS}}.",
-      "connectSignIn": "Sign in (or create a free account) and open the app.",
-      "connectChoose": "Tap the location selector and choose <strong>{country}</strong>.",
-      "connectDone": "Tap connect. Your traffic now exits via {country}.",
-      "faqHeading": "Frequently asked questions",
-      "serverQuestion": "Does Duality VPN have a server {inCountry}?",
-      "serverAnswer": "Open the app and look for {country} in the location selector. The list of locations changes over time, so if {country} isn't there yet, check back later. Some locations require a paid plan.",
-      "legalQuestion": "Is using a {country} VPN legal?",
-      "legalAnswer": "In most countries it is legal to use a VPN. Local laws vary, so check the rules where you live. Some online services also limit VPN use in their terms of service. duality.vpn is operated under Romanian law and the EU GDPR.",
-      "accessQuestion": "What changes when I connect through a {country} server?",
-      "accessAnswer": "Connecting through a {country} server makes your traffic appear to come {fromCountry}: websites and apps see an IP address {inCountry} instead of your own. The connection between your device and the server stays encrypted.",
-      "allLocations": "← All server locations",
-      "seePricing": "See pricing",
       "countries": {
         "romania": {
-          "name": "Romania",
-          "in": "in Romania",
-          "from": "from Romania",
-          "for": "for Romania",
-          "notableFor": [
-            "headquarters jurisdiction",
-            "EU privacy law",
-            "GDPR coverage"
-          ]
+          "name": "Romania"
         },
         "germany": {
-          "name": "Germany",
-          "in": "in Germany",
-          "from": "from Germany",
-          "for": "for Germany",
-          "notableFor": [
-            "high-speed European routing",
-            "streaming",
-            "gaming"
-          ]
+          "name": "Germany"
         },
         "netherlands": {
-          "name": "Netherlands",
-          "in": "in Netherlands",
-          "from": "from Netherlands",
-          "for": "for Netherlands",
-          "notableFor": [
-            "low-latency European exit"
-          ]
+          "name": "Netherlands"
         },
         "united-kingdom": {
-          "name": "United Kingdom",
-          "in": "in United Kingdom",
-          "from": "from United Kingdom",
-          "for": "for United Kingdom",
-          "notableFor": []
+          "name": "United Kingdom"
         },
         "france": {
-          "name": "France",
-          "in": "in France",
-          "from": "from France",
-          "for": "for France",
-          "notableFor": [
-            "EU coverage"
-          ]
+          "name": "France"
         },
         "switzerland": {
-          "name": "Switzerland",
-          "in": "in Switzerland",
-          "from": "from Switzerland",
-          "for": "for Switzerland",
-          "notableFor": [
-            "neutral jurisdiction",
-            "strong privacy law"
-          ]
+          "name": "Switzerland"
         },
         "sweden": {
-          "name": "Sweden",
-          "in": "in Sweden",
-          "from": "from Sweden",
-          "for": "for Sweden",
-          "notableFor": [
-            "Nordic routing",
-            "reliable infrastructure"
-          ]
+          "name": "Sweden"
         },
         "norway": {
-          "name": "Norway",
-          "in": "in Norway",
-          "from": "from Norway",
-          "for": "for Norway",
-          "notableFor": [
-            "Nordic routing"
-          ]
+          "name": "Norway"
         },
         "finland": {
-          "name": "Finland",
-          "in": "in Finland",
-          "from": "from Finland",
-          "for": "for Finland",
-          "notableFor": [
-            "Nordic routing"
-          ]
+          "name": "Finland"
         },
         "denmark": {
-          "name": "Denmark",
-          "in": "in Denmark",
-          "from": "from Denmark",
-          "for": "for Denmark",
-          "notableFor": [
-            "Nordic routing"
-          ]
+          "name": "Denmark"
         },
         "spain": {
-          "name": "Spain",
-          "in": "in Spain",
-          "from": "from Spain",
-          "for": "for Spain",
-          "notableFor": [
-            "EU exit"
-          ]
+          "name": "Spain"
         },
         "italy": {
-          "name": "Italy",
-          "in": "in Italy",
-          "from": "from Italy",
-          "for": "for Italy",
-          "notableFor": [
-            "EU exit"
-          ]
+          "name": "Italy"
         },
         "poland": {
-          "name": "Poland",
-          "in": "in Poland",
-          "from": "from Poland",
-          "for": "for Poland",
-          "notableFor": [
-            "Central European routing"
-          ]
+          "name": "Poland"
         },
         "czech-republic": {
-          "name": "Czech Republic",
-          "in": "in Czech Republic",
-          "from": "from Czech Republic",
-          "for": "for Czech Republic",
-          "notableFor": [
-            "Central European routing"
-          ]
+          "name": "Czech Republic"
         },
         "ireland": {
-          "name": "Ireland",
-          "in": "in Ireland",
-          "from": "from Ireland",
-          "for": "for Ireland",
-          "notableFor": [
-            "EU exit",
-            "low-latency to UK"
-          ]
+          "name": "Ireland"
         },
         "united-states": {
-          "name": "United States",
-          "in": "in United States",
-          "from": "from United States",
-          "for": "for United States",
-          "notableFor": [
-            "North American routing"
-          ]
+          "name": "United States"
         },
         "canada": {
-          "name": "Canada",
-          "in": "in Canada",
-          "from": "from Canada",
-          "for": "for Canada",
-          "notableFor": [
-            "North American routing"
-          ]
+          "name": "Canada"
         },
         "mexico": {
-          "name": "Mexico",
-          "in": "in Mexico",
-          "from": "from Mexico",
-          "for": "for Mexico",
-          "notableFor": [
-            "North American routing"
-          ]
+          "name": "Mexico"
         },
         "brazil": {
-          "name": "Brazil",
-          "in": "in Brazil",
-          "from": "from Brazil",
-          "for": "for Brazil",
-          "notableFor": [
-            "South American routing"
-          ]
+          "name": "Brazil"
         },
         "argentina": {
-          "name": "Argentina",
-          "in": "in Argentina",
-          "from": "from Argentina",
-          "for": "for Argentina",
-          "notableFor": [
-            "South American routing"
-          ]
+          "name": "Argentina"
         },
         "chile": {
-          "name": "Chile",
-          "in": "in Chile",
-          "from": "from Chile",
-          "for": "for Chile",
-          "notableFor": [
-            "South American routing"
-          ]
+          "name": "Chile"
         },
         "japan": {
-          "name": "Japan",
-          "in": "in Japan",
-          "from": "from Japan",
-          "for": "for Japan",
-          "notableFor": [
-            "gaming low-latency"
-          ]
+          "name": "Japan"
         },
         "singapore": {
-          "name": "Singapore",
-          "in": "in Singapore",
-          "from": "from Singapore",
-          "for": "for Singapore",
-          "notableFor": [
-            "Asia-Pacific exit",
-            "low-latency hub"
-          ]
+          "name": "Singapore"
         },
         "south-korea": {
-          "name": "South Korea",
-          "in": "in South Korea",
-          "from": "from South Korea",
-          "for": "for South Korea",
-          "notableFor": [
-            "East Asia routing"
-          ]
+          "name": "South Korea"
         },
         "hong-kong": {
-          "name": "Hong Kong",
-          "in": "in Hong Kong",
-          "from": "from Hong Kong",
-          "for": "for Hong Kong",
-          "notableFor": [
-            "East Asia routing"
-          ]
+          "name": "Hong Kong"
         },
         "india": {
-          "name": "India",
-          "in": "in India",
-          "from": "from India",
-          "for": "for India",
-          "notableFor": [
-            "South Asia routing"
-          ]
+          "name": "India"
         },
         "australia": {
-          "name": "Australia",
-          "in": "in Australia",
-          "from": "from Australia",
-          "for": "for Australia",
-          "notableFor": [
-            "Oceania routing"
-          ]
+          "name": "Australia"
         },
         "united-arab-emirates": {
-          "name": "United Arab Emirates",
-          "in": "in United Arab Emirates",
-          "from": "from United Arab Emirates",
-          "for": "for United Arab Emirates",
-          "notableFor": [
-            "Middle East exit"
-          ]
+          "name": "United Arab Emirates"
         },
         "turkey": {
-          "name": "Turkey",
-          "in": "in Turkey",
-          "from": "from Turkey",
-          "for": "for Turkey",
-          "notableFor": [
-            "Eurasia bridge routing"
-          ]
+          "name": "Turkey"
         },
         "south-africa": {
-          "name": "South Africa",
-          "in": "in South Africa",
-          "from": "from South Africa",
-          "for": "for South Africa",
-          "notableFor": [
-            "African routing"
-          ]
+          "name": "South Africa"
         },
         "lithuania": {
-          "name": "Lithuania",
-          "in": "in Lithuania",
-          "from": "from Lithuania",
-          "for": "for Lithuania",
-          "notableFor": [
-            "Baltic and Northern European routing"
-          ]
+          "name": "Lithuania"
         }
       },
       "index": {
         "metaTitle": "VPN Server Locations — Choose Your Exit Country | Duality VPN",
         "metaDescription": "The countries where Duality VPN runs servers. Choose an exit location to control which country your traffic appears to originate from.",
         "title": "VPN Server Locations",
-        "intro": "Duality VPN runs servers in {count} countries. Pick the one your VPN connection exits from: your internet traffic appears to originate from that location. Tap a country below for setup notes and use cases.",
+        "intro": "Duality VPN runs servers in {count} countries. Pick the one your VPN connection exits from: your internet traffic appears to originate from that location.",
         "listName": "Duality VPN server locations",
         "regions": {
           "Europe": "Europe",
@@ -979,6 +762,12 @@
           "Oceania": "Oceania",
           "Africa": "Africa",
           "Middle East": "Middle East"
+        },
+        "columns": {
+          "country": "Country",
+          "region": "Region",
+          "closestFor": "Closest for",
+          "useFor": "What it is useful for"
         }
       }
     },
@@ -2106,323 +1895,106 @@
       }
     },
     "ServerPage": {
-      "metaTitle": "VPN {forCountry} — Conéctate a un servidor {inCountry} | Duality VPN",
-      "metaDescription": "Usa un servidor VPN {inCountry} con Duality VPN para que tu tráfico de internet parezca venir {fromCountry}. Sin registro de tu historial de navegación, proveedor bajo jurisdicción de la UE, disponible en iOS, Android y macOS.",
-      "ogTitle": "VPN {forCountry} | Duality VPN",
-      "ogDescription": "Conéctate a un servidor VPN {inCountry} con Duality VPN.",
-      "locations": "Ubicaciones de servidores",
-      "countryVpn": "VPN {forCountry}",
-      "title": "VPN {forCountry}",
-      "intro": "Conéctate a un servidor de salida {inCountry} ({iso2}) con duality.vpn: tu tráfico de internet parece venir {fromCountry} y viaja siempre dentro de un túnel cifrado.",
-      "reasonsHeading": "Para qué sirve un servidor VPN {inCountry}",
-      "reasonPrivacy": "Mantener tu tráfico privado frente a la red a la que estás conectado ahora",
-      "reasonWifi": "Navegar con seguridad en redes Wi-Fi poco fiables con una IP {fromCountry}",
-      "connectHeading": "Cómo conectarte a un servidor {inCountry}",
-      "connectDownload": "<link>Descarga duality.vpn</link> para {windows, select, yes {iOS, Android, macOS o Windows (beta)} other {iOS, Android o macOS}}.",
-      "connectSignIn": "Inicia sesión (o crea una cuenta gratis) y abre la app.",
-      "connectChoose": "Toca el selector de ubicación y elige <strong>{country}</strong>.",
-      "connectDone": "Toca conectar. Tu tráfico ya sale por el servidor {inCountry}.",
-      "faqHeading": "Preguntas frecuentes",
-      "serverQuestion": "¿Duality VPN tiene servidor {inCountry}?",
-      "serverAnswer": "Abre la app y busca {country} en el selector de ubicación. La lista de ubicaciones cambia con el tiempo; si {country} todavía no aparece, vuelve a mirar más adelante. Algunas ubicaciones requieren un plan de pago.",
-      "legalQuestion": "¿Es legal usar una VPN con servidor {inCountry}?",
-      "legalAnswer": "En la mayoría de los países usar una VPN es legal. Las leyes locales varían, así que consulta las normas del lugar donde vives. Algunos servicios en línea también limitan el uso de VPN en sus condiciones de servicio. duality.vpn opera bajo la ley rumana y el RGPD de la UE.",
-      "accessQuestion": "¿Qué cambia al conectarme a un servidor {inCountry}?",
-      "accessAnswer": "Al conectarte a través de un servidor {inCountry}, tu tráfico parece venir {fromCountry}: los sitios y las apps ven una dirección IP de ese país en lugar de la tuya. La conexión entre tu dispositivo y el servidor sigue cifrada.",
-      "allLocations": "← Todas las ubicaciones",
-      "seePricing": "Ver precios",
       "countries": {
         "romania": {
-          "name": "Rumanía",
-          "in": "en Rumanía",
-          "from": "de Rumanía",
-          "for": "para Rumanía",
-          "notableFor": [
-            "jurisdicción de nuestra sede",
-            "leyes de privacidad de la UE",
-            "protección del RGPD"
-          ]
+          "name": "Rumanía"
         },
         "germany": {
-          "name": "Alemania",
-          "in": "en Alemania",
-          "from": "de Alemania",
-          "for": "para Alemania",
-          "notableFor": [
-            "enrutamiento rápido dentro de Europa",
-            "streaming",
-            "juegos online"
-          ]
+          "name": "Alemania"
         },
         "netherlands": {
-          "name": "Países Bajos",
-          "in": "en los Países Bajos",
-          "from": "de los Países Bajos",
-          "for": "para los Países Bajos",
-          "notableFor": [
-            "salida europea con baja latencia"
-          ]
+          "name": "Países Bajos"
         },
         "united-kingdom": {
-          "name": "Reino Unido",
-          "in": "en el Reino Unido",
-          "from": "del Reino Unido",
-          "for": "para el Reino Unido",
-          "notableFor": []
+          "name": "Reino Unido"
         },
         "france": {
-          "name": "Francia",
-          "in": "en Francia",
-          "from": "de Francia",
-          "for": "para Francia",
-          "notableFor": [
-            "acceso a servicios de la UE"
-          ]
+          "name": "Francia"
         },
         "switzerland": {
-          "name": "Suiza",
-          "in": "en Suiza",
-          "from": "de Suiza",
-          "for": "para Suiza",
-          "notableFor": [
-            "jurisdicción neutral",
-            "leyes de privacidad estrictas"
-          ]
+          "name": "Suiza"
         },
         "sweden": {
-          "name": "Suecia",
-          "in": "en Suecia",
-          "from": "de Suecia",
-          "for": "para Suecia",
-          "notableFor": [
-            "enrutamiento por los países nórdicos",
-            "infraestructura fiable"
-          ]
+          "name": "Suecia"
         },
         "norway": {
-          "name": "Noruega",
-          "in": "en Noruega",
-          "from": "de Noruega",
-          "for": "para Noruega",
-          "notableFor": [
-            "enrutamiento por los países nórdicos"
-          ]
+          "name": "Noruega"
         },
         "finland": {
-          "name": "Finlandia",
-          "in": "en Finlandia",
-          "from": "de Finlandia",
-          "for": "para Finlandia",
-          "notableFor": [
-            "enrutamiento por los países nórdicos"
-          ]
+          "name": "Finlandia"
         },
         "denmark": {
-          "name": "Dinamarca",
-          "in": "en Dinamarca",
-          "from": "de Dinamarca",
-          "for": "para Dinamarca",
-          "notableFor": [
-            "enrutamiento por los países nórdicos"
-          ]
+          "name": "Dinamarca"
         },
         "spain": {
-          "name": "España",
-          "in": "en España",
-          "from": "de España",
-          "for": "para España",
-          "notableFor": [
-            "salida dentro de la UE"
-          ]
+          "name": "España"
         },
         "italy": {
-          "name": "Italia",
-          "in": "en Italia",
-          "from": "de Italia",
-          "for": "para Italia",
-          "notableFor": [
-            "salida dentro de la UE"
-          ]
+          "name": "Italia"
         },
         "poland": {
-          "name": "Polonia",
-          "in": "en Polonia",
-          "from": "de Polonia",
-          "for": "para Polonia",
-          "notableFor": [
-            "enrutamiento por Europa Central"
-          ]
+          "name": "Polonia"
         },
         "czech-republic": {
-          "name": "Chequia",
-          "in": "en Chequia",
-          "from": "de Chequia",
-          "for": "para Chequia",
-          "notableFor": [
-            "enrutamiento por Europa Central"
-          ]
+          "name": "Chequia"
         },
         "ireland": {
-          "name": "Irlanda",
-          "in": "en Irlanda",
-          "from": "de Irlanda",
-          "for": "para Irlanda",
-          "notableFor": [
-            "salida dentro de la UE",
-            "baja latencia hacia el Reino Unido"
-          ]
+          "name": "Irlanda"
         },
         "united-states": {
-          "name": "Estados Unidos",
-          "in": "en Estados Unidos",
-          "from": "de Estados Unidos",
-          "for": "para Estados Unidos",
-          "notableFor": [
-            "enrutamiento por Norteamérica"
-          ]
+          "name": "Estados Unidos"
         },
         "canada": {
-          "name": "Canadá",
-          "in": "en Canadá",
-          "from": "de Canadá",
-          "for": "para Canadá",
-          "notableFor": [
-            "enrutamiento por Norteamérica"
-          ]
+          "name": "Canadá"
         },
         "mexico": {
-          "name": "México",
-          "in": "en México",
-          "from": "de México",
-          "for": "para México",
-          "notableFor": [
-            "enrutamiento por Norteamérica"
-          ]
+          "name": "México"
         },
         "brazil": {
-          "name": "Brasil",
-          "in": "en Brasil",
-          "from": "de Brasil",
-          "for": "para Brasil",
-          "notableFor": [
-            "enrutamiento por Sudamérica"
-          ]
+          "name": "Brasil"
         },
         "argentina": {
-          "name": "Argentina",
-          "in": "en Argentina",
-          "from": "de Argentina",
-          "for": "para Argentina",
-          "notableFor": [
-            "enrutamiento por Sudamérica"
-          ]
+          "name": "Argentina"
         },
         "chile": {
-          "name": "Chile",
-          "in": "en Chile",
-          "from": "de Chile",
-          "for": "para Chile",
-          "notableFor": [
-            "enrutamiento por Sudamérica"
-          ]
+          "name": "Chile"
         },
         "japan": {
-          "name": "Japón",
-          "in": "en Japón",
-          "from": "de Japón",
-          "for": "para Japón",
-          "notableFor": [
-            "baja latencia para juegos"
-          ]
+          "name": "Japón"
         },
         "singapore": {
-          "name": "Singapur",
-          "in": "en Singapur",
-          "from": "de Singapur",
-          "for": "para Singapur",
-          "notableFor": [
-            "salida en Asia-Pacífico",
-            "nodo de baja latencia"
-          ]
+          "name": "Singapur"
         },
         "south-korea": {
-          "name": "Corea del Sur",
-          "in": "en Corea del Sur",
-          "from": "de Corea del Sur",
-          "for": "para Corea del Sur",
-          "notableFor": [
-            "enrutamiento por Asia Oriental"
-          ]
+          "name": "Corea del Sur"
         },
         "hong-kong": {
-          "name": "Hong Kong",
-          "in": "en Hong Kong",
-          "from": "de Hong Kong",
-          "for": "para Hong Kong",
-          "notableFor": [
-            "enrutamiento por Asia Oriental"
-          ]
+          "name": "Hong Kong"
         },
         "india": {
-          "name": "India",
-          "in": "en India",
-          "from": "de India",
-          "for": "para India",
-          "notableFor": [
-            "enrutamiento por el sur de Asia"
-          ]
+          "name": "India"
         },
         "australia": {
-          "name": "Australia",
-          "in": "en Australia",
-          "from": "de Australia",
-          "for": "para Australia",
-          "notableFor": [
-            "enrutamiento por Oceanía"
-          ]
+          "name": "Australia"
         },
         "united-arab-emirates": {
-          "name": "Emiratos Árabes Unidos",
-          "in": "en los Emiratos Árabes Unidos",
-          "from": "de los Emiratos Árabes Unidos",
-          "for": "para los Emiratos Árabes Unidos",
-          "notableFor": [
-            "salida en Oriente Medio"
-          ]
+          "name": "Emiratos Árabes Unidos"
         },
         "turkey": {
-          "name": "Turquía",
-          "in": "en Turquía",
-          "from": "de Turquía",
-          "for": "para Turquía",
-          "notableFor": [
-            "enrutamiento entre Europa y Asia"
-          ]
+          "name": "Turquía"
         },
         "south-africa": {
-          "name": "Sudáfrica",
-          "in": "en Sudáfrica",
-          "from": "de Sudáfrica",
-          "for": "para Sudáfrica",
-          "notableFor": [
-            "enrutamiento por África"
-          ]
+          "name": "Sudáfrica"
         },
         "lithuania": {
-          "name": "Lituania",
-          "in": "en Lituania",
-          "from": "de Lituania",
-          "for": "para Lituania",
-          "notableFor": [
-            "enrutamiento por el Báltico y el norte de Europa"
-          ]
+          "name": "Lituania"
         }
       },
       "index": {
         "metaTitle": "Ubicaciones de servidores VPN: elige tu país de salida | Duality VPN",
         "metaDescription": "Los países donde Duality VPN tiene servidores. Elige un país de salida: los sitios verán tu tráfico como si viniera de allí.",
         "title": "Ubicaciones de servidores VPN",
-        "intro": "Duality VPN tiene servidores en {count} países. Elige el país por el que sale tu conexión: los sitios verán tu tráfico como si viniera de allí. Toca un país para ver cómo conectarte y para qué sirve.",
+        "intro": "Duality VPN tiene servidores en {count} países. Elige el país por el que sale tu conexión: los sitios verán tu tráfico como si viniera de allí.",
         "listName": "Ubicaciones de servidores de Duality VPN",
         "regions": {
           "Europe": "Europa",
@@ -2432,6 +2004,12 @@
           "Oceania": "Oceanía",
           "Africa": "África",
           "Middle East": "Oriente Medio"
+        },
+        "columns": {
+          "country": "País",
+          "region": "Región",
+          "closestFor": "Más cerca de",
+          "useFor": "Para qué sirve"
         }
       }
     },
@@ -3333,323 +2911,106 @@
       }
     },
     "ServerPage": {
-      "metaTitle": "VPN {forCountry} — Liga-te a um servidor {inCountry} | Duality VPN",
-      "metaDescription": "Usa um servidor VPN {inCountry} com a Duality VPN para que o teu tráfego pareça vir {fromCountry}. Sem registo do teu histórico de navegação, fornecedor sob jurisdição da UE, disponível para iOS, Android e macOS.",
-      "ogTitle": "VPN {forCountry} | Duality VPN",
-      "ogDescription": "Liga-te a um servidor VPN {inCountry} com a Duality VPN.",
-      "locations": "Localizações dos servidores",
-      "countryVpn": "VPN {forCountry}",
-      "title": "VPN {forCountry}",
-      "intro": "Liga-te a um servidor de saída {inCountry} ({iso2}) com a duality.vpn: o teu tráfego parece vir {fromCountry} e segue sempre dentro de um túnel encriptado.",
-      "reasonsHeading": "Para que serve um servidor VPN {inCountry}",
-      "reasonPrivacy": "Manter o teu tráfego privado perante a rede a que estás ligado agora",
-      "reasonWifi": "Navegar em segurança em redes Wi-Fi pouco fiáveis com um IP {fromCountry}",
-      "connectHeading": "Como ligar-te a um servidor {inCountry}",
-      "connectDownload": "<link>Transfere a duality.vpn</link> para {windows, select, yes {iOS, Android, macOS ou Windows (beta)} other {iOS, Android ou macOS}}.",
-      "connectSignIn": "Inicia sessão (ou cria uma conta grátis) e abre a app.",
-      "connectChoose": "Toca no seletor de localização e escolhe <strong>{country}</strong>.",
-      "connectDone": "Toca em ligar. O teu tráfego passa a sair pelo servidor {inCountry}.",
-      "faqHeading": "Perguntas frequentes",
-      "serverQuestion": "A Duality VPN tem servidor {inCountry}?",
-      "serverAnswer": "Abre a app e procura {country} no seletor de localização. A lista de localizações muda com o tempo; se {country} ainda não aparecer, volta a ver mais tarde. Algumas localizações exigem um plano pago.",
-      "legalQuestion": "É legal usar uma VPN com servidor {inCountry}?",
-      "legalAnswer": "Na maioria dos países, usar uma VPN é legal. As leis locais variam, por isso confirma as regras do sítio onde vives. Alguns serviços online também limitam o uso de VPN nos seus termos de serviço. A duality.vpn opera ao abrigo da lei romena e do RGPD da UE.",
-      "accessQuestion": "O que muda quando me ligo a um servidor {inCountry}?",
-      "accessAnswer": "Ao ligares-te através de um servidor {inCountry}, o teu tráfego parece vir {fromCountry}: os sites e as apps veem um endereço IP desse país em vez do teu. A ligação entre o teu dispositivo e o servidor continua cifrada.",
-      "allLocations": "← Todas as localizações",
-      "seePricing": "Ver preços",
       "countries": {
         "romania": {
-          "name": "Roménia",
-          "in": "na Roménia",
-          "from": "da Roménia",
-          "for": "para a Roménia",
-          "notableFor": [
-            "jurisdição da nossa sede",
-            "leis de privacidade da UE",
-            "proteção do RGPD"
-          ]
+          "name": "Roménia"
         },
         "germany": {
-          "name": "Alemanha",
-          "in": "na Alemanha",
-          "from": "da Alemanha",
-          "for": "para a Alemanha",
-          "notableFor": [
-            "routing rápido dentro da Europa",
-            "streaming",
-            "jogos online"
-          ]
+          "name": "Alemanha"
         },
         "netherlands": {
-          "name": "Países Baixos",
-          "in": "nos Países Baixos",
-          "from": "dos Países Baixos",
-          "for": "para os Países Baixos",
-          "notableFor": [
-            "saída europeia com baixa latência"
-          ]
+          "name": "Países Baixos"
         },
         "united-kingdom": {
-          "name": "Reino Unido",
-          "in": "no Reino Unido",
-          "from": "do Reino Unido",
-          "for": "para o Reino Unido",
-          "notableFor": []
+          "name": "Reino Unido"
         },
         "france": {
-          "name": "França",
-          "in": "na França",
-          "from": "da França",
-          "for": "para a França",
-          "notableFor": [
-            "acesso a serviços da UE"
-          ]
+          "name": "França"
         },
         "switzerland": {
-          "name": "Suíça",
-          "in": "na Suíça",
-          "from": "da Suíça",
-          "for": "para a Suíça",
-          "notableFor": [
-            "jurisdição neutra",
-            "leis de privacidade rigorosas"
-          ]
+          "name": "Suíça"
         },
         "sweden": {
-          "name": "Suécia",
-          "in": "na Suécia",
-          "from": "da Suécia",
-          "for": "para a Suécia",
-          "notableFor": [
-            "routing pelos países nórdicos",
-            "infraestrutura fiável"
-          ]
+          "name": "Suécia"
         },
         "norway": {
-          "name": "Noruega",
-          "in": "na Noruega",
-          "from": "da Noruega",
-          "for": "para a Noruega",
-          "notableFor": [
-            "routing pelos países nórdicos"
-          ]
+          "name": "Noruega"
         },
         "finland": {
-          "name": "Finlândia",
-          "in": "na Finlândia",
-          "from": "da Finlândia",
-          "for": "para a Finlândia",
-          "notableFor": [
-            "routing pelos países nórdicos"
-          ]
+          "name": "Finlândia"
         },
         "denmark": {
-          "name": "Dinamarca",
-          "in": "na Dinamarca",
-          "from": "da Dinamarca",
-          "for": "para a Dinamarca",
-          "notableFor": [
-            "routing pelos países nórdicos"
-          ]
+          "name": "Dinamarca"
         },
         "spain": {
-          "name": "Espanha",
-          "in": "na Espanha",
-          "from": "da Espanha",
-          "for": "para a Espanha",
-          "notableFor": [
-            "saída dentro da UE"
-          ]
+          "name": "Espanha"
         },
         "italy": {
-          "name": "Itália",
-          "in": "na Itália",
-          "from": "da Itália",
-          "for": "para a Itália",
-          "notableFor": [
-            "saída dentro da UE"
-          ]
+          "name": "Itália"
         },
         "poland": {
-          "name": "Polónia",
-          "in": "na Polónia",
-          "from": "da Polónia",
-          "for": "para a Polónia",
-          "notableFor": [
-            "routing pela Europa Central"
-          ]
+          "name": "Polónia"
         },
         "czech-republic": {
-          "name": "Chéquia",
-          "in": "na Chéquia",
-          "from": "da Chéquia",
-          "for": "para a Chéquia",
-          "notableFor": [
-            "routing pela Europa Central"
-          ]
+          "name": "Chéquia"
         },
         "ireland": {
-          "name": "Irlanda",
-          "in": "na Irlanda",
-          "from": "da Irlanda",
-          "for": "para a Irlanda",
-          "notableFor": [
-            "saída dentro da UE",
-            "baixa latência para o Reino Unido"
-          ]
+          "name": "Irlanda"
         },
         "united-states": {
-          "name": "Estados Unidos",
-          "in": "nos Estados Unidos",
-          "from": "dos Estados Unidos",
-          "for": "para os Estados Unidos",
-          "notableFor": [
-            "routing pela América do Norte"
-          ]
+          "name": "Estados Unidos"
         },
         "canada": {
-          "name": "Canadá",
-          "in": "no Canadá",
-          "from": "do Canadá",
-          "for": "para o Canadá",
-          "notableFor": [
-            "routing pela América do Norte"
-          ]
+          "name": "Canadá"
         },
         "mexico": {
-          "name": "México",
-          "in": "no México",
-          "from": "do México",
-          "for": "para o México",
-          "notableFor": [
-            "routing pela América do Norte"
-          ]
+          "name": "México"
         },
         "brazil": {
-          "name": "Brasil",
-          "in": "no Brasil",
-          "from": "do Brasil",
-          "for": "para o Brasil",
-          "notableFor": [
-            "routing pela América do Sul"
-          ]
+          "name": "Brasil"
         },
         "argentina": {
-          "name": "Argentina",
-          "in": "na Argentina",
-          "from": "da Argentina",
-          "for": "para a Argentina",
-          "notableFor": [
-            "routing pela América do Sul"
-          ]
+          "name": "Argentina"
         },
         "chile": {
-          "name": "Chile",
-          "in": "no Chile",
-          "from": "do Chile",
-          "for": "para o Chile",
-          "notableFor": [
-            "routing pela América do Sul"
-          ]
+          "name": "Chile"
         },
         "japan": {
-          "name": "Japão",
-          "in": "no Japão",
-          "from": "do Japão",
-          "for": "para o Japão",
-          "notableFor": [
-            "baixa latência para jogos"
-          ]
+          "name": "Japão"
         },
         "singapore": {
-          "name": "Singapura",
-          "in": "em Singapura",
-          "from": "de Singapura",
-          "for": "para Singapura",
-          "notableFor": [
-            "saída na Ásia-Pacífico",
-            "nó de baixa latência"
-          ]
+          "name": "Singapura"
         },
         "south-korea": {
-          "name": "Coreia do Sul",
-          "in": "na Coreia do Sul",
-          "from": "da Coreia do Sul",
-          "for": "para a Coreia do Sul",
-          "notableFor": [
-            "routing pela Ásia Oriental"
-          ]
+          "name": "Coreia do Sul"
         },
         "hong-kong": {
-          "name": "Hong Kong",
-          "in": "em Hong Kong",
-          "from": "de Hong Kong",
-          "for": "para Hong Kong",
-          "notableFor": [
-            "routing pela Ásia Oriental"
-          ]
+          "name": "Hong Kong"
         },
         "india": {
-          "name": "Índia",
-          "in": "na Índia",
-          "from": "da Índia",
-          "for": "para a Índia",
-          "notableFor": [
-            "routing pelo Sul da Ásia"
-          ]
+          "name": "Índia"
         },
         "australia": {
-          "name": "Austrália",
-          "in": "na Austrália",
-          "from": "da Austrália",
-          "for": "para a Austrália",
-          "notableFor": [
-            "routing pela Oceânia"
-          ]
+          "name": "Austrália"
         },
         "united-arab-emirates": {
-          "name": "Emirados Árabes Unidos",
-          "in": "nos Emirados Árabes Unidos",
-          "from": "dos Emirados Árabes Unidos",
-          "for": "para os Emirados Árabes Unidos",
-          "notableFor": [
-            "saída no Médio Oriente"
-          ]
+          "name": "Emirados Árabes Unidos"
         },
         "turkey": {
-          "name": "Turquia",
-          "in": "na Turquia",
-          "from": "da Turquia",
-          "for": "para a Turquia",
-          "notableFor": [
-            "routing entre a Europa e a Ásia"
-          ]
+          "name": "Turquia"
         },
         "south-africa": {
-          "name": "África do Sul",
-          "in": "na África do Sul",
-          "from": "da África do Sul",
-          "for": "para a África do Sul",
-          "notableFor": [
-            "routing por África"
-          ]
+          "name": "África do Sul"
         },
         "lithuania": {
-          "name": "Lituânia",
-          "in": "na Lituânia",
-          "from": "da Lituânia",
-          "for": "para a Lituânia",
-          "notableFor": [
-            "routing pelo Báltico e pelo Norte da Europa"
-          ]
+          "name": "Lituânia"
         }
       },
       "index": {
         "metaTitle": "Localizações de servidores VPN: escolhe o país de saída | Duality VPN",
         "metaDescription": "Os países onde a Duality VPN tem servidores. Escolhe um país de saída: os sites veem o teu tráfego como se viesse de lá.",
         "title": "Localizações de servidores VPN",
-        "intro": "A Duality VPN tem servidores em {count} países. Escolhe o país por onde sai a tua ligação: os sites veem o teu tráfego como se viesse de lá. Toca num país para ver como ligar e para que serve.",
+        "intro": "A Duality VPN tem servidores em {count} países. Escolhe o país por onde sai a tua ligação: os sites veem o teu tráfego como se viesse de lá.",
         "listName": "Localizações de servidores da Duality VPN",
         "regions": {
           "Europe": "Europa",
@@ -3659,6 +3020,12 @@
           "Oceania": "Oceânia",
           "Africa": "África",
           "Middle East": "Médio Oriente"
+        },
+        "columns": {
+          "country": "País",
+          "region": "Região",
+          "closestFor": "Mais perto de",
+          "useFor": "Para que serve"
         }
       }
     },
@@ -4558,323 +3925,106 @@
       }
     },
     "ServerPage": {
-      "metaTitle": "ВПН {forCountry} — подключение к серверу {inCountry} | Duality VPN",
-      "metaDescription": "Подключитесь к VPN-серверу {inCountry} через Duality VPN, и для сайтов ваш трафик будет выглядеть так, будто он идёт {fromCountry}. Историю посещений не записываем, компания работает в юрисдикции ЕС, приложения для iOS, Android и macOS.",
-      "ogTitle": "ВПН {forCountry} | Duality VPN",
-      "ogDescription": "Подключитесь к VPN-серверу {inCountry} через Duality VPN.",
-      "locations": "Локации серверов",
-      "countryVpn": "ВПН {forCountry}",
-      "title": "ВПН {forCountry}",
-      "intro": "Подключитесь к серверу {inCountry} ({iso2}) через duality.vpn: для сайтов ваш трафик будет выглядеть так, будто он идёт {fromCountry}, а сам он остаётся внутри зашифрованного туннеля.",
-      "reasonsHeading": "Зачем нужен сервер {inCountry}",
-      "reasonPrivacy": "Приватность трафика в сети, к которой вы сейчас подключены",
-      "reasonWifi": "Защита в ненадёжных Wi-Fi-сетях, при этом у вас остаётся IP-адрес {fromCountry}",
-      "connectHeading": "Как подключиться к серверу {inCountry}",
-      "connectDownload": "<link>Скачайте duality.vpn</link> для {windows, select, yes {iOS, Android, macOS или Windows (бета)} other {iOS, Android или macOS}}.",
-      "connectSignIn": "Войдите в аккаунт (или создайте бесплатный) и откройте приложение.",
-      "connectChoose": "Откройте выбор локации и нажмите на пункт <strong>{country}</strong>.",
-      "connectDone": "Нажмите «Подключиться». Теперь ваш трафик идёт через сервер {inCountry}.",
-      "faqHeading": "Частые вопросы",
-      "serverQuestion": "Есть ли у Duality VPN сервер {inCountry}?",
-      "serverAnswer": "Откройте приложение и поищите пункт «{country}» в выборе локации. Список локаций со временем меняется: если этого пункта пока нет, загляните позже. Некоторые локации доступны только на платном тарифе.",
-      "legalQuestion": "Законно ли пользоваться VPN-сервером {inCountry}?",
-      "legalAnswer": "В большинстве стран пользоваться VPN законно, но законы везде разные, поэтому уточните правила там, где вы живёте. Некоторые онлайн-сервисы также ограничивают использование VPN в своих условиях. duality.vpn работает по законам Румынии и в рамках GDPR.",
-      "accessQuestion": "Что меняется при подключении к серверу {inCountry}?",
-      "accessAnswer": "Через сервер {inCountry} ваш трафик выглядит так, будто он идёт {fromCountry}: сайты и приложения видят IP-адрес этой страны, а не ваш. Соединение между устройством и сервером остаётся зашифрованным.",
-      "allLocations": "← Все локации серверов",
-      "seePricing": "Тарифы",
       "countries": {
         "romania": {
-          "name": "Румыния",
-          "in": "в Румынии",
-          "from": "из Румынии",
-          "for": "для Румынии",
-          "notableFor": [
-            "юрисдикция, где зарегистрирована компания",
-            "законы ЕС о защите данных",
-            "защита по GDPR"
-          ]
+          "name": "Румыния"
         },
         "germany": {
-          "name": "Германия",
-          "in": "в Германии",
-          "from": "из Германии",
-          "for": "для Германии",
-          "notableFor": [
-            "быстрая маршрутизация по Европе",
-            "стриминг",
-            "онлайн-игры"
-          ]
+          "name": "Германия"
         },
         "netherlands": {
-          "name": "Нидерланды",
-          "in": "в Нидерландах",
-          "from": "из Нидерландов",
-          "for": "для Нидерландов",
-          "notableFor": [
-            "выход в Европе с низкой задержкой"
-          ]
+          "name": "Нидерланды"
         },
         "united-kingdom": {
-          "name": "Великобритания",
-          "in": "в Великобритании",
-          "from": "из Великобритании",
-          "for": "для Великобритании",
-          "notableFor": []
+          "name": "Великобритания"
         },
         "france": {
-          "name": "Франция",
-          "in": "во Франции",
-          "from": "из Франции",
-          "for": "для Франции",
-          "notableFor": [
-            "доступ к сервисам ЕС"
-          ]
+          "name": "Франция"
         },
         "switzerland": {
-          "name": "Швейцария",
-          "in": "в Швейцарии",
-          "from": "из Швейцарии",
-          "for": "для Швейцарии",
-          "notableFor": [
-            "нейтральная юрисдикция",
-            "строгие законы о защите данных"
-          ]
+          "name": "Швейцария"
         },
         "sweden": {
-          "name": "Швеция",
-          "in": "в Швеции",
-          "from": "из Швеции",
-          "for": "для Швеции",
-          "notableFor": [
-            "маршрутизация через Скандинавию",
-            "надёжная инфраструктура"
-          ]
+          "name": "Швеция"
         },
         "norway": {
-          "name": "Норвегия",
-          "in": "в Норвегии",
-          "from": "из Норвегии",
-          "for": "для Норвегии",
-          "notableFor": [
-            "маршрутизация через Скандинавию"
-          ]
+          "name": "Норвегия"
         },
         "finland": {
-          "name": "Финляндия",
-          "in": "в Финляндии",
-          "from": "из Финляндии",
-          "for": "для Финляндии",
-          "notableFor": [
-            "маршрутизация через Скандинавию"
-          ]
+          "name": "Финляндия"
         },
         "denmark": {
-          "name": "Дания",
-          "in": "в Дании",
-          "from": "из Дании",
-          "for": "для Дании",
-          "notableFor": [
-            "маршрутизация через Скандинавию"
-          ]
+          "name": "Дания"
         },
         "spain": {
-          "name": "Испания",
-          "in": "в Испании",
-          "from": "из Испании",
-          "for": "для Испании",
-          "notableFor": [
-            "выход в ЕС"
-          ]
+          "name": "Испания"
         },
         "italy": {
-          "name": "Италия",
-          "in": "в Италии",
-          "from": "из Италии",
-          "for": "для Италии",
-          "notableFor": [
-            "выход в ЕС"
-          ]
+          "name": "Италия"
         },
         "poland": {
-          "name": "Польша",
-          "in": "в Польше",
-          "from": "из Польши",
-          "for": "для Польши",
-          "notableFor": [
-            "маршрутизация через Центральную Европу"
-          ]
+          "name": "Польша"
         },
         "czech-republic": {
-          "name": "Чехия",
-          "in": "в Чехии",
-          "from": "из Чехии",
-          "for": "для Чехии",
-          "notableFor": [
-            "маршрутизация через Центральную Европу"
-          ]
+          "name": "Чехия"
         },
         "ireland": {
-          "name": "Ирландия",
-          "in": "в Ирландии",
-          "from": "из Ирландии",
-          "for": "для Ирландии",
-          "notableFor": [
-            "выход в ЕС",
-            "низкая задержка до Великобритании"
-          ]
+          "name": "Ирландия"
         },
         "united-states": {
-          "name": "США",
-          "in": "в США",
-          "from": "из США",
-          "for": "для США",
-          "notableFor": [
-            "маршрутизация по Северной Америке"
-          ]
+          "name": "США"
         },
         "canada": {
-          "name": "Канада",
-          "in": "в Канаде",
-          "from": "из Канады",
-          "for": "для Канады",
-          "notableFor": [
-            "маршрутизация по Северной Америке"
-          ]
+          "name": "Канада"
         },
         "mexico": {
-          "name": "Мексика",
-          "in": "в Мексике",
-          "from": "из Мексики",
-          "for": "для Мексики",
-          "notableFor": [
-            "маршрутизация по Северной Америке"
-          ]
+          "name": "Мексика"
         },
         "brazil": {
-          "name": "Бразилия",
-          "in": "в Бразилии",
-          "from": "из Бразилии",
-          "for": "для Бразилии",
-          "notableFor": [
-            "маршрутизация по Южной Америке"
-          ]
+          "name": "Бразилия"
         },
         "argentina": {
-          "name": "Аргентина",
-          "in": "в Аргентине",
-          "from": "из Аргентины",
-          "for": "для Аргентины",
-          "notableFor": [
-            "маршрутизация по Южной Америке"
-          ]
+          "name": "Аргентина"
         },
         "chile": {
-          "name": "Чили",
-          "in": "в Чили",
-          "from": "из Чили",
-          "for": "для Чили",
-          "notableFor": [
-            "маршрутизация по Южной Америке"
-          ]
+          "name": "Чили"
         },
         "japan": {
-          "name": "Япония",
-          "in": "в Японии",
-          "from": "из Японии",
-          "for": "для Японии",
-          "notableFor": [
-            "низкая задержка в играх"
-          ]
+          "name": "Япония"
         },
         "singapore": {
-          "name": "Сингапур",
-          "in": "в Сингапуре",
-          "from": "из Сингапура",
-          "for": "для Сингапура",
-          "notableFor": [
-            "выход в Азиатско-Тихоокеанском регионе",
-            "узел с низкой задержкой"
-          ]
+          "name": "Сингапур"
         },
         "south-korea": {
-          "name": "Южная Корея",
-          "in": "в Южной Корее",
-          "from": "из Южной Кореи",
-          "for": "для Южной Кореи",
-          "notableFor": [
-            "маршрутизация по Восточной Азии"
-          ]
+          "name": "Южная Корея"
         },
         "hong-kong": {
-          "name": "Гонконг",
-          "in": "в Гонконге",
-          "from": "из Гонконга",
-          "for": "для Гонконга",
-          "notableFor": [
-            "маршрутизация по Восточной Азии"
-          ]
+          "name": "Гонконг"
         },
         "india": {
-          "name": "Индия",
-          "in": "в Индии",
-          "from": "из Индии",
-          "for": "для Индии",
-          "notableFor": [
-            "маршрутизация по Южной Азии"
-          ]
+          "name": "Индия"
         },
         "australia": {
-          "name": "Австралия",
-          "in": "в Австралии",
-          "from": "из Австралии",
-          "for": "для Австралии",
-          "notableFor": [
-            "маршрутизация по Океании"
-          ]
+          "name": "Австралия"
         },
         "united-arab-emirates": {
-          "name": "ОАЭ",
-          "in": "в ОАЭ",
-          "from": "из ОАЭ",
-          "for": "для ОАЭ",
-          "notableFor": [
-            "выход на Ближнем Востоке"
-          ]
+          "name": "ОАЭ"
         },
         "turkey": {
-          "name": "Турция",
-          "in": "в Турции",
-          "from": "из Турции",
-          "for": "для Турции",
-          "notableFor": [
-            "маршрутизация между Европой и Азией"
-          ]
+          "name": "Турция"
         },
         "south-africa": {
-          "name": "ЮАР",
-          "in": "в ЮАР",
-          "from": "из ЮАР",
-          "for": "для ЮАР",
-          "notableFor": [
-            "маршрутизация по Африке"
-          ]
+          "name": "ЮАР"
         },
         "lithuania": {
-          "name": "Литва",
-          "in": "в Литве",
-          "from": "из Литвы",
-          "for": "для Литвы",
-          "notableFor": [
-            "маршруты через Балтию и Северную Европу"
-          ]
+          "name": "Литва"
         }
       },
       "index": {
         "metaTitle": "Серверы VPN: выберите страну выхода | Duality VPN",
         "metaDescription": "Страны, в которых у Duality VPN есть серверы. Выберите страну выхода: сайты будут видеть ваш трафик как идущий из неё.",
         "title": "Серверы VPN по странам",
-        "intro": "Стран с серверами Duality VPN: {count}. Выберите ту, через которую пойдёт ваше соединение: сайты будут видеть ваш трафик как идущий из неё. Нажмите на страну, чтобы посмотреть, как подключиться и для чего она подходит.",
+        "intro": "Стран с серверами Duality VPN: {count}. Выберите ту, через которую пойдёт ваше соединение: сайты будут видеть ваш трафик как идущий из неё.",
         "listName": "Серверы Duality VPN по странам",
         "regions": {
           "Europe": "Европа",
@@ -4884,6 +4034,12 @@
           "Oceania": "Океания",
           "Africa": "Африка",
           "Middle East": "Ближний Восток"
+        },
+        "columns": {
+          "country": "Страна",
+          "region": "Регион",
+          "closestFor": "Ближе всего для",
+          "useFor": "Для чего подходит"
         }
       }
     },
@@ -5785,323 +4941,106 @@
       }
     },
     "ServerPage": {
-      "metaTitle": "{forCountry} VPN — {country} sunucusuna bağlanın | Duality VPN",
-      "metaDescription": "Duality VPN ile {country} VPN sunucusu kullanın; internet trafiğiniz {fromCountry} geliyormuş gibi görünür. Tarama geçmişi kaydı yok, AB yargı yetkisindeki sağlayıcı; iOS, Android ve macOS'ta kullanılabilir.",
-      "ogTitle": "{forCountry} VPN | Duality VPN",
-      "ogDescription": "Duality VPN ile {country} VPN sunucusuna bağlanın.",
-      "locations": "Sunucu konumları",
-      "countryVpn": "{country} VPN",
-      "title": "{forCountry} VPN",
-      "intro": "duality.vpn ile {country} ({iso2}) çıkış sunucusuna bağlanın: internet trafiğiniz şifreli bir tünelin içinde kalırken {fromCountry} geliyormuş gibi görünür.",
-      "reasonsHeading": "{country} VPN sunucusu ne işe yarar",
-      "reasonPrivacy": "Trafiğinizi şu an bağlı olduğunuz ağdan gizli tutma",
-      "reasonWifi": "{country} IP adresini korurken güvenilmeyen Wi-Fi ağlarında güvenli gezinme",
-      "connectHeading": "{country} sunucusuna nasıl bağlanılır",
-      "connectDownload": "{windows, select, yes {iOS, Android, macOS veya Windows (beta)} other {iOS, Android veya macOS}} için <link>duality.vpn'i indirin</link>.",
-      "connectSignIn": "Giriş yapın (veya ücretsiz bir hesap oluşturun) ve uygulamayı açın.",
-      "connectChoose": "Konum seçiciye dokunun ve <strong>{country}</strong> seçeneğini seçin.",
-      "connectDone": "Bağlan'a dokunun. Trafiğiniz artık {country} üzerinden çıkıyor.",
-      "faqHeading": "Sık sorulan sorular",
-      "serverQuestion": "Duality VPN'in {inCountry} sunucusu var mı?",
-      "serverAnswer": "Uygulamayı açın ve konum seçicide {country} konumunu arayın. Konum listesi zamanla değişir; {country} henüz listede yoksa daha sonra tekrar bakın. Bazı konumlar ücretli plan gerektirir.",
-      "legalQuestion": "{country} VPN kullanmak yasal mı?",
-      "legalAnswer": "Çoğu ülkede VPN kullanmak yasaldır. Yerel yasalar farklılık gösterir, bu yüzden yaşadığınız yerdeki kuralları kontrol edin. Bazı çevrimiçi hizmetler de kullanım koşullarında VPN kullanımını sınırlar. duality.vpn, Romanya yasaları ve AB GDPR'ı kapsamında işletilmektedir.",
-      "accessQuestion": "{country} sunucusuna bağlanınca ne değişir?",
-      "accessAnswer": "{country} sunucusu üzerinden bağlandığınızda trafiğiniz {fromCountry} geliyormuş gibi görünür: siteler ve uygulamalar sizin IP adresiniz yerine bu ülkeye ait bir IP adresi görür. Cihazınızla sunucu arasındaki bağlantı şifreli kalır.",
-      "allLocations": "← Tüm sunucu konumları",
-      "seePricing": "Fiyatları gör",
       "countries": {
         "romania": {
-          "name": "Romanya",
-          "in": "Romanya'da",
-          "from": "Romanya'dan",
-          "for": "Romanya için",
-          "notableFor": [
-            "merkezimizin bulunduğu yargı bölgesi",
-            "AB gizlilik hukuku",
-            "GDPR kapsamı"
-          ]
+          "name": "Romanya"
         },
         "germany": {
-          "name": "Almanya",
-          "in": "Almanya'da",
-          "from": "Almanya'dan",
-          "for": "Almanya için",
-          "notableFor": [
-            "yüksek hızlı Avrupa yönlendirmesi",
-            "yayın akışı",
-            "oyun"
-          ]
+          "name": "Almanya"
         },
         "netherlands": {
-          "name": "Hollanda",
-          "in": "Hollanda'da",
-          "from": "Hollanda'dan",
-          "for": "Hollanda için",
-          "notableFor": [
-            "düşük gecikmeli Avrupa çıkışı"
-          ]
+          "name": "Hollanda"
         },
         "united-kingdom": {
-          "name": "Birleşik Krallık",
-          "in": "Birleşik Krallık'ta",
-          "from": "Birleşik Krallık'tan",
-          "for": "Birleşik Krallık için",
-          "notableFor": []
+          "name": "Birleşik Krallık"
         },
         "france": {
-          "name": "Fransa",
-          "in": "Fransa'da",
-          "from": "Fransa'dan",
-          "for": "Fransa için",
-          "notableFor": [
-            "AB kapsamı"
-          ]
+          "name": "Fransa"
         },
         "switzerland": {
-          "name": "İsviçre",
-          "in": "İsviçre'de",
-          "from": "İsviçre'den",
-          "for": "İsviçre için",
-          "notableFor": [
-            "tarafsız yargı bölgesi",
-            "güçlü gizlilik hukuku"
-          ]
+          "name": "İsviçre"
         },
         "sweden": {
-          "name": "İsveç",
-          "in": "İsveç'te",
-          "from": "İsveç'ten",
-          "for": "İsveç için",
-          "notableFor": [
-            "İskandinav yönlendirmesi",
-            "güvenilir altyapı"
-          ]
+          "name": "İsveç"
         },
         "norway": {
-          "name": "Norveç",
-          "in": "Norveç'te",
-          "from": "Norveç'ten",
-          "for": "Norveç için",
-          "notableFor": [
-            "İskandinav yönlendirmesi"
-          ]
+          "name": "Norveç"
         },
         "finland": {
-          "name": "Finlandiya",
-          "in": "Finlandiya'da",
-          "from": "Finlandiya'dan",
-          "for": "Finlandiya için",
-          "notableFor": [
-            "İskandinav yönlendirmesi"
-          ]
+          "name": "Finlandiya"
         },
         "denmark": {
-          "name": "Danimarka",
-          "in": "Danimarka'da",
-          "from": "Danimarka'dan",
-          "for": "Danimarka için",
-          "notableFor": [
-            "İskandinav yönlendirmesi"
-          ]
+          "name": "Danimarka"
         },
         "spain": {
-          "name": "İspanya",
-          "in": "İspanya'da",
-          "from": "İspanya'dan",
-          "for": "İspanya için",
-          "notableFor": [
-            "AB çıkışı"
-          ]
+          "name": "İspanya"
         },
         "italy": {
-          "name": "İtalya",
-          "in": "İtalya'da",
-          "from": "İtalya'dan",
-          "for": "İtalya için",
-          "notableFor": [
-            "AB çıkışı"
-          ]
+          "name": "İtalya"
         },
         "poland": {
-          "name": "Polonya",
-          "in": "Polonya'da",
-          "from": "Polonya'dan",
-          "for": "Polonya için",
-          "notableFor": [
-            "Orta Avrupa yönlendirmesi"
-          ]
+          "name": "Polonya"
         },
         "czech-republic": {
-          "name": "Çekya",
-          "in": "Çekya'da",
-          "from": "Çekya'dan",
-          "for": "Çekya için",
-          "notableFor": [
-            "Orta Avrupa yönlendirmesi"
-          ]
+          "name": "Çekya"
         },
         "ireland": {
-          "name": "İrlanda",
-          "in": "İrlanda'da",
-          "from": "İrlanda'dan",
-          "for": "İrlanda için",
-          "notableFor": [
-            "AB çıkışı",
-            "Birleşik Krallık'a düşük gecikme"
-          ]
+          "name": "İrlanda"
         },
         "united-states": {
-          "name": "Amerika Birleşik Devletleri",
-          "in": "Amerika Birleşik Devletleri'nde",
-          "from": "Amerika Birleşik Devletleri'nden",
-          "for": "Amerika Birleşik Devletleri için",
-          "notableFor": [
-            "Kuzey Amerika yönlendirmesi"
-          ]
+          "name": "Amerika Birleşik Devletleri"
         },
         "canada": {
-          "name": "Kanada",
-          "in": "Kanada'da",
-          "from": "Kanada'dan",
-          "for": "Kanada için",
-          "notableFor": [
-            "Kuzey Amerika yönlendirmesi"
-          ]
+          "name": "Kanada"
         },
         "mexico": {
-          "name": "Meksika",
-          "in": "Meksika'da",
-          "from": "Meksika'dan",
-          "for": "Meksika için",
-          "notableFor": [
-            "Kuzey Amerika yönlendirmesi"
-          ]
+          "name": "Meksika"
         },
         "brazil": {
-          "name": "Brezilya",
-          "in": "Brezilya'da",
-          "from": "Brezilya'dan",
-          "for": "Brezilya için",
-          "notableFor": [
-            "Güney Amerika yönlendirmesi"
-          ]
+          "name": "Brezilya"
         },
         "argentina": {
-          "name": "Arjantin",
-          "in": "Arjantin'de",
-          "from": "Arjantin'den",
-          "for": "Arjantin için",
-          "notableFor": [
-            "Güney Amerika yönlendirmesi"
-          ]
+          "name": "Arjantin"
         },
         "chile": {
-          "name": "Şili",
-          "in": "Şili'de",
-          "from": "Şili'den",
-          "for": "Şili için",
-          "notableFor": [
-            "Güney Amerika yönlendirmesi"
-          ]
+          "name": "Şili"
         },
         "japan": {
-          "name": "Japonya",
-          "in": "Japonya'da",
-          "from": "Japonya'dan",
-          "for": "Japonya için",
-          "notableFor": [
-            "düşük gecikmeli oyun"
-          ]
+          "name": "Japonya"
         },
         "singapore": {
-          "name": "Singapur",
-          "in": "Singapur'da",
-          "from": "Singapur'dan",
-          "for": "Singapur için",
-          "notableFor": [
-            "Asya-Pasifik çıkışı",
-            "düşük gecikmeli merkez"
-          ]
+          "name": "Singapur"
         },
         "south-korea": {
-          "name": "Güney Kore",
-          "in": "Güney Kore'de",
-          "from": "Güney Kore'den",
-          "for": "Güney Kore için",
-          "notableFor": [
-            "Doğu Asya yönlendirmesi"
-          ]
+          "name": "Güney Kore"
         },
         "hong-kong": {
-          "name": "Hong Kong",
-          "in": "Hong Kong'da",
-          "from": "Hong Kong'dan",
-          "for": "Hong Kong için",
-          "notableFor": [
-            "Doğu Asya yönlendirmesi"
-          ]
+          "name": "Hong Kong"
         },
         "india": {
-          "name": "Hindistan",
-          "in": "Hindistan'da",
-          "from": "Hindistan'dan",
-          "for": "Hindistan için",
-          "notableFor": [
-            "Güney Asya yönlendirmesi"
-          ]
+          "name": "Hindistan"
         },
         "australia": {
-          "name": "Avustralya",
-          "in": "Avustralya'da",
-          "from": "Avustralya'dan",
-          "for": "Avustralya için",
-          "notableFor": [
-            "Okyanusya yönlendirmesi"
-          ]
+          "name": "Avustralya"
         },
         "united-arab-emirates": {
-          "name": "Birleşik Arap Emirlikleri",
-          "in": "Birleşik Arap Emirlikleri'nde",
-          "from": "Birleşik Arap Emirlikleri'nden",
-          "for": "Birleşik Arap Emirlikleri için",
-          "notableFor": [
-            "Orta Doğu çıkışı"
-          ]
+          "name": "Birleşik Arap Emirlikleri"
         },
         "turkey": {
-          "name": "Türkiye",
-          "in": "Türkiye'de",
-          "from": "Türkiye'den",
-          "for": "Türkiye için",
-          "notableFor": [
-            "Avrasya köprü yönlendirmesi"
-          ]
+          "name": "Türkiye"
         },
         "south-africa": {
-          "name": "Güney Afrika",
-          "in": "Güney Afrika'da",
-          "from": "Güney Afrika'dan",
-          "for": "Güney Afrika için",
-          "notableFor": [
-            "Afrika yönlendirmesi"
-          ]
+          "name": "Güney Afrika"
         },
         "lithuania": {
-          "name": "Litvanya",
-          "in": "Litvanya'da",
-          "from": "Litvanya'dan",
-          "for": "Litvanya için",
-          "notableFor": [
-            "Baltık ve Kuzey Avrupa yönlendirmesi"
-          ]
+          "name": "Litvanya"
         }
       },
       "index": {
         "metaTitle": "VPN sunucu konumları: çıkış ülkenizi seçin | Duality VPN",
         "metaDescription": "Duality VPN'in sunucularının bulunduğu ülkeler. Bir çıkış ülkesi seçin: siteler trafiğinizi o ülkeden geliyormuş gibi görür.",
         "title": "VPN sunucu konumları",
-        "intro": "Duality VPN'in {count} ülkede sunucusu var. Bağlantınızın çıkacağı ülkeyi seçin: siteler trafiğinizi o ülkeden geliyormuş gibi görür. Nasıl bağlanacağınızı ve ne işe yaradığını görmek için bir ülkeye dokunun.",
+        "intro": "Duality VPN'in {count} ülkede sunucusu var. Bağlantınızın çıkacağı ülkeyi seçin: siteler trafiğinizi o ülkeden geliyormuş gibi görür.",
         "listName": "Duality VPN sunucu konumları",
         "regions": {
           "Europe": "Avrupa",
@@ -6111,6 +5050,12 @@
           "Oceania": "Okyanusya",
           "Africa": "Afrika",
           "Middle East": "Orta Doğu"
+        },
+        "columns": {
+          "country": "Ülke",
+          "region": "Bölge",
+          "closestFor": "En yakın olduğu yerler",
+          "useFor": "Ne işe yarar"
         }
       }
     },
@@ -7012,323 +5957,106 @@
       }
     },
     "ServerPage": {
-      "metaTitle": "VPN {forCountry} — Sambungkan ke server {country} | Duality VPN",
-      "metaDescription": "Gunakan server VPN {country} dengan Duality VPN agar trafik internet Anda tampak berasal {fromCountry}. Tanpa log riwayat penjelajahan, penyedia di yurisdiksi UE, tersedia di iOS, Android, dan macOS.",
-      "ogTitle": "VPN {forCountry} | Duality VPN",
-      "ogDescription": "Sambungkan ke server VPN {country} dengan Duality VPN.",
-      "locations": "Lokasi server",
-      "countryVpn": "VPN {country}",
-      "title": "VPN {forCountry}",
-      "intro": "Sambungkan ke server keluar {country} ({iso2}) dengan duality.vpn — trafik internet Anda tampak berasal {fromCountry} dan tetap berada di dalam terowongan terenkripsi.",
-      "reasonsHeading": "Kegunaan server VPN {country}",
-      "reasonPrivacy": "Menjaga trafik Anda tetap privat dari jaringan yang sedang Anda pakai",
-      "reasonWifi": "Mengamankan penjelajahan di Wi-Fi yang tidak tepercaya sambil tetap memakai IP {country}",
-      "connectHeading": "Cara menyambung ke server {country}",
-      "connectDownload": "<link>Unduh duality.vpn</link> untuk {windows, select, yes {iOS, Android, macOS, atau Windows (beta)} other {iOS, Android, atau macOS}}.",
-      "connectSignIn": "Masuk (atau buat akun gratis) dan buka aplikasinya.",
-      "connectChoose": "Ketuk pemilih lokasi dan pilih <strong>{country}</strong>.",
-      "connectDone": "Ketuk sambungkan. Trafik Anda kini keluar melalui {country}.",
-      "faqHeading": "Pertanyaan yang sering diajukan",
-      "serverQuestion": "Apakah Duality VPN punya server {inCountry}?",
-      "serverAnswer": "Buka aplikasi dan cari {country} di pemilih lokasi. Daftar lokasi berubah dari waktu ke waktu, jadi jika {country} belum ada, periksa lagi nanti. Beberapa lokasi memerlukan paket berbayar.",
-      "legalQuestion": "Apakah memakai VPN {country} legal?",
-      "legalAnswer": "Di sebagian besar negara, memakai VPN itu legal. Hukum setempat berbeda-beda, jadi periksa aturan di tempat Anda tinggal. Beberapa layanan online juga membatasi penggunaan VPN dalam ketentuan layanannya. duality.vpn dioperasikan berdasarkan hukum Rumania dan GDPR UE.",
-      "accessQuestion": "Apa yang berubah saat saya terhubung ke server {country}?",
-      "accessAnswer": "Menyambung melalui server {country} membuat trafik Anda tampak berasal {fromCountry}: situs dan aplikasi melihat alamat IP negara itu, bukan alamat IP Anda. Koneksi antara perangkat Anda dan server tetap terenkripsi.",
-      "allLocations": "← Semua lokasi server",
-      "seePricing": "Lihat harga",
       "countries": {
         "romania": {
-          "name": "Rumania",
-          "in": "di Rumania",
-          "from": "dari Rumania",
-          "for": "untuk Rumania",
-          "notableFor": [
-            "yurisdiksi kantor pusat",
-            "hukum privasi UE",
-            "cakupan GDPR"
-          ]
+          "name": "Rumania"
         },
         "germany": {
-          "name": "Jerman",
-          "in": "di Jerman",
-          "from": "dari Jerman",
-          "for": "untuk Jerman",
-          "notableFor": [
-            "routing Eropa berkecepatan tinggi",
-            "streaming",
-            "gaming"
-          ]
+          "name": "Jerman"
         },
         "netherlands": {
-          "name": "Belanda",
-          "in": "di Belanda",
-          "from": "dari Belanda",
-          "for": "untuk Belanda",
-          "notableFor": [
-            "titik keluar Eropa berlatensi rendah"
-          ]
+          "name": "Belanda"
         },
         "united-kingdom": {
-          "name": "Inggris Raya",
-          "in": "di Inggris Raya",
-          "from": "dari Inggris Raya",
-          "for": "untuk Inggris Raya",
-          "notableFor": []
+          "name": "Inggris Raya"
         },
         "france": {
-          "name": "Prancis",
-          "in": "di Prancis",
-          "from": "dari Prancis",
-          "for": "untuk Prancis",
-          "notableFor": [
-            "cakupan UE"
-          ]
+          "name": "Prancis"
         },
         "switzerland": {
-          "name": "Swiss",
-          "in": "di Swiss",
-          "from": "dari Swiss",
-          "for": "untuk Swiss",
-          "notableFor": [
-            "yurisdiksi netral",
-            "hukum privasi yang kuat"
-          ]
+          "name": "Swiss"
         },
         "sweden": {
-          "name": "Swedia",
-          "in": "di Swedia",
-          "from": "dari Swedia",
-          "for": "untuk Swedia",
-          "notableFor": [
-            "routing Nordik",
-            "infrastruktur andal"
-          ]
+          "name": "Swedia"
         },
         "norway": {
-          "name": "Norwegia",
-          "in": "di Norwegia",
-          "from": "dari Norwegia",
-          "for": "untuk Norwegia",
-          "notableFor": [
-            "routing Nordik"
-          ]
+          "name": "Norwegia"
         },
         "finland": {
-          "name": "Finlandia",
-          "in": "di Finlandia",
-          "from": "dari Finlandia",
-          "for": "untuk Finlandia",
-          "notableFor": [
-            "routing Nordik"
-          ]
+          "name": "Finlandia"
         },
         "denmark": {
-          "name": "Denmark",
-          "in": "di Denmark",
-          "from": "dari Denmark",
-          "for": "untuk Denmark",
-          "notableFor": [
-            "routing Nordik"
-          ]
+          "name": "Denmark"
         },
         "spain": {
-          "name": "Spanyol",
-          "in": "di Spanyol",
-          "from": "dari Spanyol",
-          "for": "untuk Spanyol",
-          "notableFor": [
-            "titik keluar UE"
-          ]
+          "name": "Spanyol"
         },
         "italy": {
-          "name": "Italia",
-          "in": "di Italia",
-          "from": "dari Italia",
-          "for": "untuk Italia",
-          "notableFor": [
-            "titik keluar UE"
-          ]
+          "name": "Italia"
         },
         "poland": {
-          "name": "Polandia",
-          "in": "di Polandia",
-          "from": "dari Polandia",
-          "for": "untuk Polandia",
-          "notableFor": [
-            "routing Eropa Tengah"
-          ]
+          "name": "Polandia"
         },
         "czech-republic": {
-          "name": "Republik Ceko",
-          "in": "di Republik Ceko",
-          "from": "dari Republik Ceko",
-          "for": "untuk Republik Ceko",
-          "notableFor": [
-            "routing Eropa Tengah"
-          ]
+          "name": "Republik Ceko"
         },
         "ireland": {
-          "name": "Irlandia",
-          "in": "di Irlandia",
-          "from": "dari Irlandia",
-          "for": "untuk Irlandia",
-          "notableFor": [
-            "titik keluar UE",
-            "latensi rendah ke Inggris Raya"
-          ]
+          "name": "Irlandia"
         },
         "united-states": {
-          "name": "Amerika Serikat",
-          "in": "di Amerika Serikat",
-          "from": "dari Amerika Serikat",
-          "for": "untuk Amerika Serikat",
-          "notableFor": [
-            "routing Amerika Utara"
-          ]
+          "name": "Amerika Serikat"
         },
         "canada": {
-          "name": "Kanada",
-          "in": "di Kanada",
-          "from": "dari Kanada",
-          "for": "untuk Kanada",
-          "notableFor": [
-            "routing Amerika Utara"
-          ]
+          "name": "Kanada"
         },
         "mexico": {
-          "name": "Meksiko",
-          "in": "di Meksiko",
-          "from": "dari Meksiko",
-          "for": "untuk Meksiko",
-          "notableFor": [
-            "routing Amerika Utara"
-          ]
+          "name": "Meksiko"
         },
         "brazil": {
-          "name": "Brasil",
-          "in": "di Brasil",
-          "from": "dari Brasil",
-          "for": "untuk Brasil",
-          "notableFor": [
-            "routing Amerika Selatan"
-          ]
+          "name": "Brasil"
         },
         "argentina": {
-          "name": "Argentina",
-          "in": "di Argentina",
-          "from": "dari Argentina",
-          "for": "untuk Argentina",
-          "notableFor": [
-            "routing Amerika Selatan"
-          ]
+          "name": "Argentina"
         },
         "chile": {
-          "name": "Cile",
-          "in": "di Cile",
-          "from": "dari Cile",
-          "for": "untuk Cile",
-          "notableFor": [
-            "routing Amerika Selatan"
-          ]
+          "name": "Cile"
         },
         "japan": {
-          "name": "Jepang",
-          "in": "di Jepang",
-          "from": "dari Jepang",
-          "for": "untuk Jepang",
-          "notableFor": [
-            "gaming berlatensi rendah"
-          ]
+          "name": "Jepang"
         },
         "singapore": {
-          "name": "Singapura",
-          "in": "di Singapura",
-          "from": "dari Singapura",
-          "for": "untuk Singapura",
-          "notableFor": [
-            "titik keluar Asia-Pasifik",
-            "hub berlatensi rendah"
-          ]
+          "name": "Singapura"
         },
         "south-korea": {
-          "name": "Korea Selatan",
-          "in": "di Korea Selatan",
-          "from": "dari Korea Selatan",
-          "for": "untuk Korea Selatan",
-          "notableFor": [
-            "routing Asia Timur"
-          ]
+          "name": "Korea Selatan"
         },
         "hong-kong": {
-          "name": "Hong Kong",
-          "in": "di Hong Kong",
-          "from": "dari Hong Kong",
-          "for": "untuk Hong Kong",
-          "notableFor": [
-            "routing Asia Timur"
-          ]
+          "name": "Hong Kong"
         },
         "india": {
-          "name": "India",
-          "in": "di India",
-          "from": "dari India",
-          "for": "untuk India",
-          "notableFor": [
-            "routing Asia Selatan"
-          ]
+          "name": "India"
         },
         "australia": {
-          "name": "Australia",
-          "in": "di Australia",
-          "from": "dari Australia",
-          "for": "untuk Australia",
-          "notableFor": [
-            "routing Oseania"
-          ]
+          "name": "Australia"
         },
         "united-arab-emirates": {
-          "name": "Uni Emirat Arab",
-          "in": "di Uni Emirat Arab",
-          "from": "dari Uni Emirat Arab",
-          "for": "untuk Uni Emirat Arab",
-          "notableFor": [
-            "titik keluar Timur Tengah"
-          ]
+          "name": "Uni Emirat Arab"
         },
         "turkey": {
-          "name": "Turki",
-          "in": "di Turki",
-          "from": "dari Turki",
-          "for": "untuk Turki",
-          "notableFor": [
-            "routing penghubung Eurasia"
-          ]
+          "name": "Turki"
         },
         "south-africa": {
-          "name": "Afrika Selatan",
-          "in": "di Afrika Selatan",
-          "from": "dari Afrika Selatan",
-          "for": "untuk Afrika Selatan",
-          "notableFor": [
-            "routing Afrika"
-          ]
+          "name": "Afrika Selatan"
         },
         "lithuania": {
-          "name": "Lituania",
-          "in": "di Lituania",
-          "from": "dari Lituania",
-          "for": "untuk Lituania",
-          "notableFor": [
-            "routing Baltik dan Eropa Utara"
-          ]
+          "name": "Lituania"
         }
       },
       "index": {
         "metaTitle": "Lokasi server VPN: pilih negara keluar Anda | Duality VPN",
         "metaDescription": "Negara tempat Duality VPN memiliki server. Pilih negara keluar: situs akan melihat trafik Anda seolah berasal dari negara itu.",
         "title": "Lokasi server VPN",
-        "intro": "Duality VPN memiliki server di {count} negara. Pilih negara tempat koneksi Anda keluar: situs akan melihat trafik Anda seolah berasal dari negara itu. Ketuk salah satu negara untuk melihat cara menyambung dan kegunaannya.",
+        "intro": "Duality VPN memiliki server di {count} negara. Pilih negara tempat koneksi Anda keluar: situs akan melihat trafik Anda seolah berasal dari negara itu.",
         "listName": "Lokasi server Duality VPN",
         "regions": {
           "Europe": "Eropa",
@@ -7338,6 +6066,12 @@
           "Oceania": "Oseania",
           "Africa": "Afrika",
           "Middle East": "Timur Tengah"
+        },
+        "columns": {
+          "country": "Negara",
+          "region": "Wilayah",
+          "closestFor": "Paling dekat untuk",
+          "useFor": "Kegunaannya"
         }
       }
     },
@@ -8239,323 +6973,106 @@
       }
     },
     "ServerPage": {
-      "metaTitle": "VPN {forCountry} — اتصل بخادم في {country} | Duality VPN",
-      "metaDescription": "استخدم خادم VPN في {country} مع Duality VPN لتبدو حركة بياناتك قادمة {fromCountry}. لا نسجّل سجل التصفح، مزوّد يخضع لقوانين الاتحاد الأوروبي، متاح على iOS و Android و macOS.",
-      "ogTitle": "VPN {forCountry} | Duality VPN",
-      "ogDescription": "اتصل بخادم VPN في {country} مع Duality VPN.",
-      "locations": "مواقع الخوادم",
-      "countryVpn": "VPN {country}",
-      "title": "VPN {forCountry}",
-      "intro": "اتصل بخادم خروج في {country} ({iso2}) عبر duality.vpn، فتبدو حركة بياناتك قادمة {fromCountry} وهي باقية داخل نفق مشفّر.",
-      "reasonsHeading": "فيمَ يفيدك خادم VPN في {country}",
-      "reasonPrivacy": "إبقاء حركة بياناتك خاصة عن الشبكة التي تتصل بها الآن",
-      "reasonWifi": "تصفّح آمن على شبكات Wi-Fi غير الموثوقة مع عنوان IP من {country}",
-      "connectHeading": "طريقة الاتصال بخادم في {country}",
-      "connectDownload": "<link>نزّل duality.vpn</link> لنظام {windows, select, yes {iOS أو Android أو macOS أو Windows (تجريبي)} other {iOS أو Android أو macOS}}.",
-      "connectSignIn": "سجّل الدخول (أو أنشئ حسابًا مجانيًا) وافتح التطبيق.",
-      "connectChoose": "اضغط على قائمة المواقع واختر <strong>{country}</strong>.",
-      "connectDone": "اضغط زر الاتصال. حركة بياناتك تخرج الآن عبر {country}.",
-      "faqHeading": "الأسئلة الشائعة",
-      "serverQuestion": "هل لدى Duality VPN خادم {inCountry}؟",
-      "serverAnswer": "افتح التطبيق وابحث عن {country} في قائمة المواقع. قائمة المواقع تتغير مع الوقت، فإذا لم تجد {country} الآن، عد لاحقًا. بعض المواقع تتطلب خطة مدفوعة.",
-      "legalQuestion": "هل استخدام VPN {country} قانوني؟",
-      "legalAnswer": "استخدام VPN قانوني في معظم الدول. تختلف القوانين المحلية، لذا تحقّق من القواعد في مكان إقامتك. كما تقيّد بعض الخدمات الإلكترونية استخدام VPN في شروط خدمتها. تعمل duality.vpn وفق القانون الروماني واللائحة العامة لحماية البيانات (GDPR) في الاتحاد الأوروبي.",
-      "accessQuestion": "ما الذي يتغير عند الاتصال عبر خادم في {country}؟",
-      "accessAnswer": "الاتصال عبر خادم في {country} يجعل حركة بياناتك تبدو قادمة {fromCountry}: ترى المواقع والتطبيقات عنوان IP من ذلك البلد بدلًا من عنوانك. ويبقى الاتصال بين جهازك والخادم مشفّرًا.",
-      "allLocations": "→ كل مواقع الخوادم",
-      "seePricing": "اعرض الأسعار",
       "countries": {
         "romania": {
-          "name": "رومانيا",
-          "in": "في رومانيا",
-          "from": "من رومانيا",
-          "for": "لرومانيا",
-          "notableFor": [
-            "الدولة التي يتبع مقرّنا قوانينها",
-            "قانون الخصوصية الأوروبي",
-            "حماية GDPR"
-          ]
+          "name": "رومانيا"
         },
         "germany": {
-          "name": "ألمانيا",
-          "in": "في ألمانيا",
-          "from": "من ألمانيا",
-          "for": "لألمانيا",
-          "notableFor": [
-            "توجيه أوروبي عالي السرعة",
-            "البث",
-            "الألعاب"
-          ]
+          "name": "ألمانيا"
         },
         "netherlands": {
-          "name": "هولندا",
-          "in": "في هولندا",
-          "from": "من هولندا",
-          "for": "لهولندا",
-          "notableFor": [
-            "نقطة خروج أوروبية بزمن استجابة منخفض"
-          ]
+          "name": "هولندا"
         },
         "united-kingdom": {
-          "name": "المملكة المتحدة",
-          "in": "في المملكة المتحدة",
-          "from": "من المملكة المتحدة",
-          "for": "للمملكة المتحدة",
-          "notableFor": []
+          "name": "المملكة المتحدة"
         },
         "france": {
-          "name": "فرنسا",
-          "in": "في فرنسا",
-          "from": "من فرنسا",
-          "for": "لفرنسا",
-          "notableFor": [
-            "تغطية الاتحاد الأوروبي"
-          ]
+          "name": "فرنسا"
         },
         "switzerland": {
-          "name": "سويسرا",
-          "in": "في سويسرا",
-          "from": "من سويسرا",
-          "for": "لسويسرا",
-          "notableFor": [
-            "ولاية قضائية محايدة",
-            "قانون خصوصية قوي"
-          ]
+          "name": "سويسرا"
         },
         "sweden": {
-          "name": "السويد",
-          "in": "في السويد",
-          "from": "من السويد",
-          "for": "للسويد",
-          "notableFor": [
-            "توجيه عبر شمال أوروبا",
-            "بنية تحتية موثوقة"
-          ]
+          "name": "السويد"
         },
         "norway": {
-          "name": "النرويج",
-          "in": "في النرويج",
-          "from": "من النرويج",
-          "for": "للنرويج",
-          "notableFor": [
-            "توجيه عبر شمال أوروبا"
-          ]
+          "name": "النرويج"
         },
         "finland": {
-          "name": "فنلندا",
-          "in": "في فنلندا",
-          "from": "من فنلندا",
-          "for": "لفنلندا",
-          "notableFor": [
-            "توجيه عبر شمال أوروبا"
-          ]
+          "name": "فنلندا"
         },
         "denmark": {
-          "name": "الدنمارك",
-          "in": "في الدنمارك",
-          "from": "من الدنمارك",
-          "for": "للدنمارك",
-          "notableFor": [
-            "توجيه عبر شمال أوروبا"
-          ]
+          "name": "الدنمارك"
         },
         "spain": {
-          "name": "إسبانيا",
-          "in": "في إسبانيا",
-          "from": "من إسبانيا",
-          "for": "لإسبانيا",
-          "notableFor": [
-            "نقطة خروج في الاتحاد الأوروبي"
-          ]
+          "name": "إسبانيا"
         },
         "italy": {
-          "name": "إيطاليا",
-          "in": "في إيطاليا",
-          "from": "من إيطاليا",
-          "for": "لإيطاليا",
-          "notableFor": [
-            "نقطة خروج في الاتحاد الأوروبي"
-          ]
+          "name": "إيطاليا"
         },
         "poland": {
-          "name": "بولندا",
-          "in": "في بولندا",
-          "from": "من بولندا",
-          "for": "لبولندا",
-          "notableFor": [
-            "توجيه عبر وسط أوروبا"
-          ]
+          "name": "بولندا"
         },
         "czech-republic": {
-          "name": "التشيك",
-          "in": "في التشيك",
-          "from": "من التشيك",
-          "for": "للتشيك",
-          "notableFor": [
-            "توجيه عبر وسط أوروبا"
-          ]
+          "name": "التشيك"
         },
         "ireland": {
-          "name": "أيرلندا",
-          "in": "في أيرلندا",
-          "from": "من أيرلندا",
-          "for": "لأيرلندا",
-          "notableFor": [
-            "نقطة خروج في الاتحاد الأوروبي",
-            "زمن استجابة منخفض إلى المملكة المتحدة"
-          ]
+          "name": "أيرلندا"
         },
         "united-states": {
-          "name": "الولايات المتحدة",
-          "in": "في الولايات المتحدة",
-          "from": "من الولايات المتحدة",
-          "for": "للولايات المتحدة",
-          "notableFor": [
-            "توجيه عبر أمريكا الشمالية"
-          ]
+          "name": "الولايات المتحدة"
         },
         "canada": {
-          "name": "كندا",
-          "in": "في كندا",
-          "from": "من كندا",
-          "for": "لكندا",
-          "notableFor": [
-            "توجيه عبر أمريكا الشمالية"
-          ]
+          "name": "كندا"
         },
         "mexico": {
-          "name": "المكسيك",
-          "in": "في المكسيك",
-          "from": "من المكسيك",
-          "for": "للمكسيك",
-          "notableFor": [
-            "توجيه عبر أمريكا الشمالية"
-          ]
+          "name": "المكسيك"
         },
         "brazil": {
-          "name": "البرازيل",
-          "in": "في البرازيل",
-          "from": "من البرازيل",
-          "for": "للبرازيل",
-          "notableFor": [
-            "توجيه عبر أمريكا الجنوبية"
-          ]
+          "name": "البرازيل"
         },
         "argentina": {
-          "name": "الأرجنتين",
-          "in": "في الأرجنتين",
-          "from": "من الأرجنتين",
-          "for": "للأرجنتين",
-          "notableFor": [
-            "توجيه عبر أمريكا الجنوبية"
-          ]
+          "name": "الأرجنتين"
         },
         "chile": {
-          "name": "تشيلي",
-          "in": "في تشيلي",
-          "from": "من تشيلي",
-          "for": "لتشيلي",
-          "notableFor": [
-            "توجيه عبر أمريكا الجنوبية"
-          ]
+          "name": "تشيلي"
         },
         "japan": {
-          "name": "اليابان",
-          "in": "في اليابان",
-          "from": "من اليابان",
-          "for": "لليابان",
-          "notableFor": [
-            "ألعاب بزمن استجابة منخفض"
-          ]
+          "name": "اليابان"
         },
         "singapore": {
-          "name": "سنغافورة",
-          "in": "في سنغافورة",
-          "from": "من سنغافورة",
-          "for": "لسنغافورة",
-          "notableFor": [
-            "نقطة خروج في آسيا والمحيط الهادئ",
-            "مركز بزمن استجابة منخفض"
-          ]
+          "name": "سنغافورة"
         },
         "south-korea": {
-          "name": "كوريا الجنوبية",
-          "in": "في كوريا الجنوبية",
-          "from": "من كوريا الجنوبية",
-          "for": "لكوريا الجنوبية",
-          "notableFor": [
-            "توجيه عبر شرق آسيا"
-          ]
+          "name": "كوريا الجنوبية"
         },
         "hong-kong": {
-          "name": "هونغ كونغ",
-          "in": "في هونغ كونغ",
-          "from": "من هونغ كونغ",
-          "for": "لهونغ كونغ",
-          "notableFor": [
-            "توجيه عبر شرق آسيا"
-          ]
+          "name": "هونغ كونغ"
         },
         "india": {
-          "name": "الهند",
-          "in": "في الهند",
-          "from": "من الهند",
-          "for": "للهند",
-          "notableFor": [
-            "توجيه عبر جنوب آسيا"
-          ]
+          "name": "الهند"
         },
         "australia": {
-          "name": "أستراليا",
-          "in": "في أستراليا",
-          "from": "من أستراليا",
-          "for": "لأستراليا",
-          "notableFor": [
-            "توجيه عبر أوقيانوسيا"
-          ]
+          "name": "أستراليا"
         },
         "united-arab-emirates": {
-          "name": "الإمارات العربية المتحدة",
-          "in": "في الإمارات العربية المتحدة",
-          "from": "من الإمارات العربية المتحدة",
-          "for": "للإمارات العربية المتحدة",
-          "notableFor": [
-            "نقطة خروج في الشرق الأوسط"
-          ]
+          "name": "الإمارات العربية المتحدة"
         },
         "turkey": {
-          "name": "تركيا",
-          "in": "في تركيا",
-          "from": "من تركيا",
-          "for": "لتركيا",
-          "notableFor": [
-            "توجيه بين أوروبا وآسيا"
-          ]
+          "name": "تركيا"
         },
         "south-africa": {
-          "name": "جنوب أفريقيا",
-          "in": "في جنوب أفريقيا",
-          "from": "من جنوب أفريقيا",
-          "for": "لجنوب أفريقيا",
-          "notableFor": [
-            "توجيه عبر أفريقيا"
-          ]
+          "name": "جنوب أفريقيا"
         },
         "lithuania": {
-          "name": "ليتوانيا",
-          "in": "في ليتوانيا",
-          "from": "من ليتوانيا",
-          "for": "لليتوانيا",
-          "notableFor": [
-            "توجيه عبر دول البلطيق وشمال أوروبا"
-          ]
+          "name": "ليتوانيا"
         }
       },
       "index": {
         "metaTitle": "مواقع خوادم VPN: اختر بلد الخروج | Duality VPN",
         "metaDescription": "البلدان التي تملك فيها Duality VPN خوادم. اختر بلد الخروج: ستظهر حركة بياناتك للمواقع كأنها قادمة منه.",
         "title": "مواقع خوادم VPN",
-        "intro": "تعمل خوادم Duality VPN في {count} بلدان. اختر البلد الذي يخرج منه اتصالك: ستظهر حركة بياناتك للمواقع كأنها قادمة منه. اضغط على بلد لمعرفة طريقة الاتصال واستخداماته.",
+        "intro": "تعمل خوادم Duality VPN في {count} بلدان. اختر البلد الذي يخرج منه اتصالك: ستظهر حركة بياناتك للمواقع كأنها قادمة منه.",
         "listName": "مواقع خوادم Duality VPN",
         "regions": {
           "Europe": "أوروبا",
@@ -8565,6 +7082,12 @@
           "Oceania": "أوقيانوسيا",
           "Africa": "أفريقيا",
           "Middle East": "الشرق الأوسط"
+        },
+        "columns": {
+          "country": "البلد",
+          "region": "المنطقة",
+          "closestFor": "الأقرب إلى",
+          "useFor": "فيمَ يفيد"
         }
       }
     },
@@ -9466,323 +7989,106 @@
       }
     },
     "ServerPage": {
-      "metaTitle": "VPN {forCountry} — اتصال به سرور {country} | Duality VPN",
-      "metaDescription": "با سرور VPN {country} در Duality VPN، ترافیک اینترنت شما طوری دیده می‌شود که انگار {fromCountry} می‌آید. بدون ثبت تاریخچه مرور، ارائه‌دهنده تحت قوانین اتحادیه اروپا، در دسترس برای iOS، Android و macOS.",
-      "ogTitle": "VPN {forCountry} | Duality VPN",
-      "ogDescription": "با Duality VPN به سرور VPN {country} وصل شوید.",
-      "locations": "موقعیت سرورها",
-      "countryVpn": "VPN {country}",
-      "title": "VPN {forCountry}",
-      "intro": "با duality.vpn به سرور خروجی {country} ({iso2}) وصل شوید: ترافیک اینترنت شما طوری دیده می‌شود که انگار {fromCountry} می‌آید و در تمام این مدت داخل یک تونل رمزگذاری‌شده می‌ماند.",
-      "reasonsHeading": "کاربردهای سرور VPN {country}",
-      "reasonPrivacy": "خصوصی ماندن ترافیک شما از دید شبکه‌ای که اکنون به آن وصل هستید",
-      "reasonWifi": "مرور امن در شبکه‌های Wi-Fi نامطمئن، با IP {country}",
-      "connectHeading": "نحوه اتصال به سرور {country}",
-      "connectDownload": "<link>duality.vpn را دانلود کنید</link>؛ برای {windows, select, yes {iOS، Android، macOS و Windows (بتا)} other {iOS، Android و macOS}} در دسترس است.",
-      "connectSignIn": "وارد حساب شوید (یا یک حساب رایگان بسازید) و برنامه را باز کنید.",
-      "connectChoose": "روی انتخاب موقعیت بزنید و <strong>{country}</strong> را انتخاب کنید.",
-      "connectDone": "روی دکمه اتصال بزنید. حالا ترافیک شما از {country} خارج می‌شود.",
-      "faqHeading": "پرسش‌های متداول",
-      "serverQuestion": "آیا Duality VPN {inCountry} سرور دارد؟",
-      "serverAnswer": "برنامه را باز کنید و در فهرست موقعیت‌ها دنبال {country} بگردید. فهرست موقعیت‌ها به‌مرور تغییر می‌کند؛ اگر {country} هنوز در آن نیست، بعداً دوباره سر بزنید. برخی موقعیت‌ها فقط با پلن پولی در دسترس‌اند.",
-      "legalQuestion": "آیا استفاده از VPN {country} قانونی است؟",
-      "legalAnswer": "در بیشتر کشورها استفاده از وی‌پی‌ان قانونی است. قوانین محلی متفاوت است، پس قوانین محل زندگی خود را بررسی کنید. برخی سرویس‌های آنلاین هم در شرایط خود، کار با وی‌پی‌ان را محدود می‌کنند. duality.vpn تحت قوانین رومانی و GDPR اتحادیه اروپا فعالیت می‌کند.",
-      "accessQuestion": "سرور {country} به چه کاری می‌آید؟",
-      "accessAnswer": "وقتی از طریق سرور {country} وصل می‌شوید، ترافیک شما طوری دیده می‌شود که انگار {fromCountry} می‌آید. سایت‌ها و برنامه‌ها به‌جای IP شما، یک IP از همان کشور می‌بینند. اتصال بین دستگاه شما و سرور رمزگذاری‌شده می‌ماند.",
-      "allLocations": "→ همه موقعیت‌های سرور",
-      "seePricing": "مشاهده قیمت‌ها",
       "countries": {
         "romania": {
-          "name": "رومانی",
-          "in": "در رومانی",
-          "from": "از رومانی",
-          "for": "رومانی",
-          "notableFor": [
-            "محل استقرار و حوزه قضایی شرکت",
-            "قوانین حریم خصوصی اتحادیه اروپا",
-            "تحت پوشش GDPR"
-          ]
+          "name": "رومانی"
         },
         "germany": {
-          "name": "آلمان",
-          "in": "در آلمان",
-          "from": "از آلمان",
-          "for": "آلمان",
-          "notableFor": [
-            "مسیریابی پرسرعت در اروپا",
-            "پخش آنلاین",
-            "بازی آنلاین"
-          ]
+          "name": "آلمان"
         },
         "netherlands": {
-          "name": "هلند",
-          "in": "در هلند",
-          "from": "از هلند",
-          "for": "هلند",
-          "notableFor": [
-            "خروجی اروپایی با تأخیر کم"
-          ]
+          "name": "هلند"
         },
         "united-kingdom": {
-          "name": "بریتانیا",
-          "in": "در بریتانیا",
-          "from": "از بریتانیا",
-          "for": "بریتانیا",
-          "notableFor": []
+          "name": "بریتانیا"
         },
         "france": {
-          "name": "فرانسه",
-          "in": "در فرانسه",
-          "from": "از فرانسه",
-          "for": "فرانسه",
-          "notableFor": [
-            "پوشش اتحادیه اروپا"
-          ]
+          "name": "فرانسه"
         },
         "switzerland": {
-          "name": "سوئیس",
-          "in": "در سوئیس",
-          "from": "از سوئیس",
-          "for": "سوئیس",
-          "notableFor": [
-            "حوزه قضایی بی‌طرف",
-            "قوانین سخت‌گیرانه حریم خصوصی"
-          ]
+          "name": "سوئیس"
         },
         "sweden": {
-          "name": "سوئد",
-          "in": "در سوئد",
-          "from": "از سوئد",
-          "for": "سوئد",
-          "notableFor": [
-            "مسیریابی در کشورهای شمال اروپا",
-            "زیرساخت قابل اعتماد"
-          ]
+          "name": "سوئد"
         },
         "norway": {
-          "name": "نروژ",
-          "in": "در نروژ",
-          "from": "از نروژ",
-          "for": "نروژ",
-          "notableFor": [
-            "مسیریابی در کشورهای شمال اروپا"
-          ]
+          "name": "نروژ"
         },
         "finland": {
-          "name": "فنلاند",
-          "in": "در فنلاند",
-          "from": "از فنلاند",
-          "for": "فنلاند",
-          "notableFor": [
-            "مسیریابی در کشورهای شمال اروپا"
-          ]
+          "name": "فنلاند"
         },
         "denmark": {
-          "name": "دانمارک",
-          "in": "در دانمارک",
-          "from": "از دانمارک",
-          "for": "دانمارک",
-          "notableFor": [
-            "مسیریابی در کشورهای شمال اروپا"
-          ]
+          "name": "دانمارک"
         },
         "spain": {
-          "name": "اسپانیا",
-          "in": "در اسپانیا",
-          "from": "از اسپانیا",
-          "for": "اسپانیا",
-          "notableFor": [
-            "خروجی در اتحادیه اروپا"
-          ]
+          "name": "اسپانیا"
         },
         "italy": {
-          "name": "ایتالیا",
-          "in": "در ایتالیا",
-          "from": "از ایتالیا",
-          "for": "ایتالیا",
-          "notableFor": [
-            "خروجی در اتحادیه اروپا"
-          ]
+          "name": "ایتالیا"
         },
         "poland": {
-          "name": "لهستان",
-          "in": "در لهستان",
-          "from": "از لهستان",
-          "for": "لهستان",
-          "notableFor": [
-            "مسیریابی در اروپای مرکزی"
-          ]
+          "name": "لهستان"
         },
         "czech-republic": {
-          "name": "جمهوری چک",
-          "in": "در جمهوری چک",
-          "from": "از جمهوری چک",
-          "for": "جمهوری چک",
-          "notableFor": [
-            "مسیریابی در اروپای مرکزی"
-          ]
+          "name": "جمهوری چک"
         },
         "ireland": {
-          "name": "ایرلند",
-          "in": "در ایرلند",
-          "from": "از ایرلند",
-          "for": "ایرلند",
-          "notableFor": [
-            "خروجی در اتحادیه اروپا",
-            "تأخیر کم تا بریتانیا"
-          ]
+          "name": "ایرلند"
         },
         "united-states": {
-          "name": "آمریکا",
-          "in": "در آمریکا",
-          "from": "از آمریکا",
-          "for": "آمریکا",
-          "notableFor": [
-            "مسیریابی در آمریکای شمالی"
-          ]
+          "name": "آمریکا"
         },
         "canada": {
-          "name": "کانادا",
-          "in": "در کانادا",
-          "from": "از کانادا",
-          "for": "کانادا",
-          "notableFor": [
-            "مسیریابی در آمریکای شمالی"
-          ]
+          "name": "کانادا"
         },
         "mexico": {
-          "name": "مکزیک",
-          "in": "در مکزیک",
-          "from": "از مکزیک",
-          "for": "مکزیک",
-          "notableFor": [
-            "مسیریابی در آمریکای شمالی"
-          ]
+          "name": "مکزیک"
         },
         "brazil": {
-          "name": "برزیل",
-          "in": "در برزیل",
-          "from": "از برزیل",
-          "for": "برزیل",
-          "notableFor": [
-            "مسیریابی در آمریکای جنوبی"
-          ]
+          "name": "برزیل"
         },
         "argentina": {
-          "name": "آرژانتین",
-          "in": "در آرژانتین",
-          "from": "از آرژانتین",
-          "for": "آرژانتین",
-          "notableFor": [
-            "مسیریابی در آمریکای جنوبی"
-          ]
+          "name": "آرژانتین"
         },
         "chile": {
-          "name": "شیلی",
-          "in": "در شیلی",
-          "from": "از شیلی",
-          "for": "شیلی",
-          "notableFor": [
-            "مسیریابی در آمریکای جنوبی"
-          ]
+          "name": "شیلی"
         },
         "japan": {
-          "name": "ژاپن",
-          "in": "در ژاپن",
-          "from": "از ژاپن",
-          "for": "ژاپن",
-          "notableFor": [
-            "تأخیر کم برای بازی آنلاین"
-          ]
+          "name": "ژاپن"
         },
         "singapore": {
-          "name": "سنگاپور",
-          "in": "در سنگاپور",
-          "from": "از سنگاپور",
-          "for": "سنگاپور",
-          "notableFor": [
-            "خروجی آسیا و اقیانوسیه",
-            "مرکز ارتباطی با تأخیر کم"
-          ]
+          "name": "سنگاپور"
         },
         "south-korea": {
-          "name": "کره جنوبی",
-          "in": "در کره جنوبی",
-          "from": "از کره جنوبی",
-          "for": "کره جنوبی",
-          "notableFor": [
-            "مسیریابی در شرق آسیا"
-          ]
+          "name": "کره جنوبی"
         },
         "hong-kong": {
-          "name": "هنگ‌کنگ",
-          "in": "در هنگ‌کنگ",
-          "from": "از هنگ‌کنگ",
-          "for": "هنگ‌کنگ",
-          "notableFor": [
-            "مسیریابی در شرق آسیا"
-          ]
+          "name": "هنگ‌کنگ"
         },
         "india": {
-          "name": "هند",
-          "in": "در هند",
-          "from": "از هند",
-          "for": "هند",
-          "notableFor": [
-            "مسیریابی در جنوب آسیا"
-          ]
+          "name": "هند"
         },
         "australia": {
-          "name": "استرالیا",
-          "in": "در استرالیا",
-          "from": "از استرالیا",
-          "for": "استرالیا",
-          "notableFor": [
-            "مسیریابی در اقیانوسیه"
-          ]
+          "name": "استرالیا"
         },
         "united-arab-emirates": {
-          "name": "امارات متحده عربی",
-          "in": "در امارات متحده عربی",
-          "from": "از امارات متحده عربی",
-          "for": "امارات",
-          "notableFor": [
-            "خروجی خاورمیانه"
-          ]
+          "name": "امارات متحده عربی"
         },
         "turkey": {
-          "name": "ترکیه",
-          "in": "در ترکیه",
-          "from": "از ترکیه",
-          "for": "ترکیه",
-          "notableFor": [
-            "مسیریابی میان اروپا و آسیا"
-          ]
+          "name": "ترکیه"
         },
         "south-africa": {
-          "name": "آفریقای جنوبی",
-          "in": "در آفریقای جنوبی",
-          "from": "از آفریقای جنوبی",
-          "for": "آفریقای جنوبی",
-          "notableFor": [
-            "مسیریابی در آفریقا"
-          ]
+          "name": "آفریقای جنوبی"
         },
         "lithuania": {
-          "name": "لیتوانی",
-          "in": "در لیتوانی",
-          "from": "از لیتوانی",
-          "for": "لیتوانی",
-          "notableFor": [
-            "مسیریابی در منطقه بالتیک و شمال اروپا"
-          ]
+          "name": "لیتوانی"
         }
       },
       "index": {
         "metaTitle": "موقعیت سرورهای VPN — کشور خروج را انتخاب کنید | Duality VPN",
         "metaDescription": "کشورهایی که Duality VPN در آن‌ها سرور دارد. موقعیت خروج را انتخاب کنید تا مشخص کنید ترافیک شما از کدام کشور به نظر برسد.",
         "title": "موقعیت سرورهای VPN",
-        "intro": "Duality VPN در {count} کشور سرور دارد. کشوری را انتخاب کنید که اتصال وی‌پی‌ان شما از آن خارج شود: ترافیک اینترنت شما طوری دیده می‌شود که انگار از همان‌جا می‌آید. برای دیدن نکته‌های راه‌اندازی و کاربردها، روی یکی از کشورهای زیر بزنید.",
+        "intro": "Duality VPN در {count} کشور سرور دارد. کشوری را انتخاب کنید که اتصال وی‌پی‌ان شما از آن خارج شود: ترافیک اینترنت شما طوری دیده می‌شود که انگار از همان‌جا می‌آید.",
         "listName": "موقعیت سرورهای Duality VPN",
         "regions": {
           "Europe": "اروپا",
@@ -9792,6 +8098,12 @@
           "Oceania": "اقیانوسیه",
           "Africa": "آفریقا",
           "Middle East": "خاورمیانه"
+        },
+        "columns": {
+          "country": "کشور",
+          "region": "منطقه",
+          "closestFor": "نزدیک‌ترین برای",
+          "useFor": "به چه کار می‌آید"
         }
       }
     },

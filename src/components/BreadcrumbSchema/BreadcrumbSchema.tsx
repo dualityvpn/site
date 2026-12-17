@@ -12,9 +12,9 @@ interface BreadcrumbSchemaProps {
   pathname: string;
 }
 
-// Pages that publish their own BreadcrumbList, with localised names: /servers/<country>, the
-// landing pages and their hubs (data/landing-pages.ts).
-const OWN_BREADCRUMBS = /^\/(servers\/[^/]+|(vpn-for|not-working|vpn-for-country)(\/[^/]+)?)$/;
+// Pages that publish their own BreadcrumbList, with localised names: /servers, the landing pages
+// and their hubs (data/landing-pages.ts).
+const OWN_BREADCRUMBS = /^\/(servers|(vpn-for|not-working|vpn-for-country)(\/[^/]+)?)$/;
 
 // The names of the path segments: keys of Nav, or of Breadcrumbs, in i18n/messages.json.
 const NAV_SEGMENTS = ['download', 'pricing', 'routing', 'blog'] as const;

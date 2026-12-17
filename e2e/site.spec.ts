@@ -172,6 +172,22 @@ test('login sends the e-mail lowercased and does not check the password length',
   expect((await request).postDataJSON()).toEqual({ username: 'user@example.com', password: 'short' });
 });
 
+test('a former page of one server country goes to its row of /servers', async ({ request }) => {
+  const cases = {
+    '/ru/servers/singapore': '/ru/servers#singapore',
+    '/servers/germany': '/en/servers#germany',
+    '/fa/servers/germany/': '/fa/servers#germany',
+    '/en/servers/hong-kong': '/en/servers',
+  };
+  for (const [from, to] of Object.entries(cases)) {
+    const response = await request.get(from, { maxRedirects: 0 });
+    expect(response.status(), from).toBe(308);
+    const location = new URL(response.headers().location, 'http://site.test');
+    expect(`${location.pathname}${location.hash}`, from).toBe(to);
+  }
+  expect((await request.get('/en/servers/atlantis', { maxRedirects: 0 })).status()).toBe(404);
+});
+
 test('a section without its own page goes to its first page', async ({ request }) => {
   const cases = {
     '/tools': '/en/tools/ip-leak-test',

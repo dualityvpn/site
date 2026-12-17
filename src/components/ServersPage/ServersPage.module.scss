@@ -1,0 +1,45 @@
+@use '@/styles/mixins.scss' as m;
+@use '@/styles/variables.scss' as v;
+
+// The table of the server countries: scrolled sideways on a narrow screen rather than squeezed.
+.tableWrap {
+  margin: 32px 0 0;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: v.$textSizeXS;
+  line-height: 1.5;
+
+  th,
+  td {
+    padding: 12px 16px 12px 0;
+    border-bottom: 1px solid v.$colorGrey;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  thead th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  tbody th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  // The row a former country page leads to (/servers#<slug>).
+  tr:target {
+    background: v.$colorLightGrey;
+  }
+}
+
+// With the columns of the text, a phone scrolls the table instead of squeezing it.
+.withText {
+  @include m.mobile {
+    min-width: 640px;
+  }
+}

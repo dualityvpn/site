@@ -3,7 +3,6 @@ import { defaultLocale, locales, type Locale } from '@/i18n/locales';
 import { pageTextLocales } from '@/i18n/page-text-locales';
 import { getAllPosts } from '@/lib/blog/getAllPosts';
 import { getPostLocales } from '@/lib/blog/getPostBySlug';
-import { SERVER_LOCATIONS } from '@/data/server-locations';
 import { landingPageLocales, landingPath } from '@/data/landing-pages';
 import { landingUpdated, publishedLandingKinds, publishedLandingPages } from '@/lib/landing/content';
 import { isPartnersPublished, isPartnerTermsPublished } from '@/lib/partners/content';
@@ -77,19 +76,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }),
   );
 
-  // /servers/[country] under every locale
-  const serverEntries = locales.flatMap((locale) =>
-    SERVER_LOCATIONS.map((loc) => {
-      const path = `/servers/${loc.slug}`;
-      return {
-        url: localizedUrl(locale, path),
-        changeFrequency: 'monthly' as const,
-        priority: 0.6,
-        alternates: alternates(path, locales),
-      };
-    }),
-  );
-
   // The landing pages whose text is in place, under the languages they are written in
   const landingEntries = publishedLandingPages().flatMap((page) => {
     const path = landingPath(page);
@@ -106,5 +92,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  return [...staticEntries, ...blogEntries, ...serverEntries, ...landingEntries];
+  return [...staticEntries, ...blogEntries, ...landingEntries];
 }
