@@ -528,7 +528,7 @@
         "description": "A free plan, Basic and Premium. Paid monthly, both cost less than the monthly plans of NordVPN, Surfshark, Proton VPN and Mullvad. Cancel any time."
       },
       "ipLeakTest": {
-        "title": "Free IP Leak Test — Check Your Public IP, Country, and WebRTC Exposure | Duality VPN",
+        "title": "Free IP Leak Test: Check Your IP and WebRTC | Duality VPN",
         "description": "Free IP leak test. Check what IP address, country, and WebRTC information your browser is leaking — useful when you want to verify a VPN is actually masking your IP. No signup, and we do not store the results.",
         "social": {
           "title": "Free IP Leak Test — Duality VPN",
@@ -1981,7 +1981,7 @@
         "description": "Plan gratuito, Basic y Premium. Al mes, ambos cuestan menos que los planes mensuales de NordVPN, Surfshark, Proton VPN y Mullvad. Cancela cuando quieras."
       },
       "ipLeakTest": {
-        "title": "Test de fugas de IP gratis: comprueba tu IP pública, tu país y WebRTC | Duality VPN",
+        "title": "Test de fugas de IP: comprueba tu IP y WebRTC | Duality VPN",
         "description": "Test de fugas de IP gratuito. Comprueba qué dirección IP, qué país y qué datos de WebRTC deja ver tu navegador; sirve para confirmar que tu VPN de verdad oculta tu IP. Sin registro, y no guardamos los resultados.",
         "social": {
           "title": "Test de fugas de IP gratis — Duality VPN",
@@ -3208,7 +3208,7 @@
         "description": "Plano gratuito, Basic e Premium. No mensal, os dois custam menos que os planos mensais de NordVPN, Surfshark, Proton VPN e Mullvad. Cancele quando quiser."
       },
       "ipLeakTest": {
-        "title": "Teste de fugas de IP grátis: verifica o teu IP público, o país e o WebRTC | Duality VPN",
+        "title": "Teste de fugas de IP: verifica o teu IP e o WebRTC",
         "description": "Teste de fugas de IP gratuito. Vê que endereço IP, que país e que dados do WebRTC o teu navegador deixa escapar; útil para confirmar que a VPN esconde mesmo o teu IP. Sem registo, e não guardamos os resultados.",
         "social": {
           "title": "Teste de fugas de IP grátis — Duality VPN",
@@ -4433,7 +4433,7 @@
         "description": "Бесплатный тариф, Basic и Premium. Помесячно оба дешевле месячных тарифов NordVPN, Surfshark, Proton VPN и Mullvad. Отменить можно в любой момент."
       },
       "ipLeakTest": {
-        "title": "Бесплатная проверка утечки IP: ваш публичный IP, страна и WebRTC | Duality VPN",
+        "title": "Проверка утечки IP и WebRTC онлайн | Duality VPN",
         "description": "Бесплатная проверка утечки IP. Посмотрите, какой IP-адрес, какую страну и какие данные WebRTC выдаёт ваш браузер, — так можно убедиться, что VPN действительно скрывает ваш IP. Без регистрации, результаты мы не храним.",
         "social": {
           "title": "Бесплатная проверка утечки IP — Duality VPN",
@@ -5660,7 +5660,7 @@
         "description": "Ücretsiz plan, Basic ve Premium. Aylık ödemede ikisi de NordVPN, Surfshark, Proton VPN ve Mullvad'ın aylık planlarından ucuz. İstediğiniz zaman iptal edin."
       },
       "ipLeakTest": {
-        "title": "Ücretsiz IP sızıntı testi: genel IP'nizi, ülkenizi ve WebRTC'yi kontrol edin | Duality VPN",
+        "title": "IP sızıntı testi: IP adresinizi ve WebRTC'yi kontrol edin",
         "description": "Ücretsiz IP sızıntı testi. Tarayıcınızın hangi IP adresini, hangi ülkeyi ve hangi WebRTC bilgilerini sızdırdığını görün; VPN'inizin IP'nizi gerçekten gizleyip gizlemediğini anlamak için işe yarar. Kayıt gerekmez ve sonuçları saklamayız.",
         "social": {
           "title": "Ücretsiz IP sızıntı testi — Duality VPN",
@@ -6887,7 +6887,7 @@
         "description": "Paket gratis, Basic, dan Premium. Jika dibayar bulanan, keduanya lebih murah dari paket bulanan NordVPN, Surfshark, Proton VPN, dan Mullvad. Batalkan kapan saja."
       },
       "ipLeakTest": {
-        "title": "Tes kebocoran IP gratis: cek IP publik, negara, dan WebRTC Anda | Duality VPN",
+        "title": "Tes kebocoran IP: cek IP dan WebRTC Anda | Duality VPN",
         "description": "Tes kebocoran IP gratis. Lihat alamat IP, negara, dan informasi WebRTC apa yang dibocorkan browser Anda; berguna untuk memastikan VPN benar-benar menyembunyikan IP Anda. Tanpa daftar, dan kami tidak menyimpan hasilnya.",
         "social": {
           "title": "Tes kebocoran IP gratis — Duality VPN",
@@ -8114,7 +8114,7 @@
         "description": "خطة مجانية وBasic وPremium. بالدفع الشهري، كلتاهما أرخص من الخطط الشهرية لدى NordVPN وSurfshark وProton VPN وMullvad. ألغِ متى شئت."
       },
       "ipLeakTest": {
-        "title": "اختبار تسرّب IP مجاني: افحص عنوان IP العام والبلد وWebRTC | Duality VPN",
+        "title": "اختبار تسرّب IP وWebRTC مجانًا | Duality VPN",
         "description": "اختبار مجاني لتسرّب IP. اعرف أي عنوان IP وأي بلد وأي معلومات WebRTC يكشفها متصفحك، وهو مفيد لتتأكد أن الـVPN يخفي عنوانك فعلًا. لا حاجة إلى التسجيل، ولا نحفظ النتائج.",
         "social": {
           "title": "اختبار تسرّب IP مجاني — Duality VPN",
@@ -9341,7 +9341,7 @@
         "description": "طرح رایگان، Basic و Premium. در پرداخت ماهانه هر دو از طرح‌های ماهانه NordVPN، Surfshark، Proton VPN و Mullvad ارزان‌ترند. هر وقت خواستید لغو کنید."
       },
       "ipLeakTest": {
-        "title": "تست رایگان نشت IP: IP عمومی، کشور و WebRTC خود را بررسی کنید | Duality VPN",
+        "title": "تست رایگان نشت IP و WebRTC | Duality VPN",
         "description": "تست رایگان نشت IP. ببینید مرورگرتان کدام نشانی IP، کدام کشور و چه اطلاعاتی از WebRTC را لو می‌دهد؛ برای اطمینان از اینکه VPN واقعاً IP شما را پنهان می‌کند به کار می‌آید. بدون ثبت‌نام، و نتایج را ذخیره نمی‌کنیم.",
         "social": {
           "title": "تست رایگان نشت IP — Duality VPN",
