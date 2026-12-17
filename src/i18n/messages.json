@@ -1239,6 +1239,27 @@
       "delivered": "Message delivered",
       "notConfigured": "Delivery is not configured",
       "failed": "Failed to send"
+    },
+    "LandingStatus": {
+      "heading": "Reported blocks and outages",
+      "note": "From news reports and network monitors. A block may not affect every network in a country.",
+      "lastChecked": "Last checked: <time>{date}</time>",
+      "worldwide": "Worldwide",
+      "since": "since <time>{date}</time>",
+      "period": "<start>{from}</start> – <end>{to}</end>",
+      "sources": "Sources:",
+      "kind": {
+        "block": "Block",
+        "partial-block": "Partial block",
+        "throttling": "Slowdown",
+        "outage": "Service outage",
+        "store-removal": "Removal from app stores"
+      },
+      "state": {
+        "ongoing": "Ongoing",
+        "lifted": "Ended",
+        "unknown": "Status unclear"
+      }
     }
   },
   "es": {
@@ -2255,6 +2276,27 @@
       "delivered": "Mensaje enviado",
       "notConfigured": "El envío no está configurado",
       "failed": "No se pudo enviar"
+    },
+    "LandingStatus": {
+      "heading": "Bloqueos y caídas registrados",
+      "note": "Según noticias y observatorios de redes. Un bloqueo puede no afectar a todas las redes de un país.",
+      "lastChecked": "Última comprobación: <time>{date}</time>",
+      "worldwide": "En todo el mundo",
+      "since": "desde <time>{date}</time>",
+      "period": "<start>{from}</start> – <end>{to}</end>",
+      "sources": "Fuentes:",
+      "kind": {
+        "block": "Bloqueo",
+        "partial-block": "Bloqueo parcial",
+        "throttling": "Ralentización",
+        "outage": "Caída del servicio",
+        "store-removal": "Retirada de las tiendas de apps"
+      },
+      "state": {
+        "ongoing": "En curso",
+        "lifted": "Terminado",
+        "unknown": "Estado sin confirmar"
+      }
     }
   },
   "pt": {
@@ -3271,6 +3313,27 @@
       "delivered": "Mensagem enviada",
       "notConfigured": "O envio não está configurado",
       "failed": "Não foi possível enviar"
+    },
+    "LandingStatus": {
+      "heading": "Bloqueios e quedas registrados",
+      "note": "Com base em notícias e em monitores de rede. Um bloqueio pode não atingir todas as redes de um país.",
+      "lastChecked": "Última verificação: <time>{date}</time>",
+      "worldwide": "No mundo todo",
+      "since": "desde <time>{date}</time>",
+      "period": "<start>{from}</start> – <end>{to}</end>",
+      "sources": "Fontes:",
+      "kind": {
+        "block": "Bloqueio",
+        "partial-block": "Bloqueio parcial",
+        "throttling": "Redução de velocidade",
+        "outage": "Queda do serviço",
+        "store-removal": "Remoção das lojas de apps"
+      },
+      "state": {
+        "ongoing": "Em andamento",
+        "lifted": "Encerrado",
+        "unknown": "Situação não confirmada"
+      }
     }
   },
   "ru": {
@@ -4285,6 +4348,27 @@
       "delivered": "Сообщение отправлено",
       "notConfigured": "Отправка не настроена",
       "failed": "Не удалось отправить"
+    },
+    "LandingStatus": {
+      "heading": "Блокировки и сбои: что известно",
+      "note": "По сообщениям СМИ и сервисов мониторинга сети. Блокировка может действовать не во всех сетях страны.",
+      "lastChecked": "Последняя проверка: <time>{date}</time>",
+      "worldwide": "Во всём мире",
+      "since": "начало: <time>{date}</time>",
+      "period": "<start>{from}</start> — <end>{to}</end>",
+      "sources": "Источники:",
+      "kind": {
+        "block": "Блокировка",
+        "partial-block": "Частичная блокировка",
+        "throttling": "Замедление",
+        "outage": "Сбой сервиса",
+        "store-removal": "Удаление из магазинов приложений"
+      },
+      "state": {
+        "ongoing": "Действует",
+        "lifted": "Завершено",
+        "unknown": "Статус не подтверждён"
+      }
     }
   },
   "tr": {
@@ -5301,6 +5385,27 @@
       "delivered": "Mesaj gönderildi",
       "notConfigured": "Gönderim yapılandırılmamış",
       "failed": "Gönderilemedi"
+    },
+    "LandingStatus": {
+      "heading": "Bildirilen erişim engelleri ve kesintiler",
+      "note": "Haberlere ve ağ izleme kuruluşlarının raporlarına dayanır. Bir engel, ülkedeki her ağda geçerli olmayabilir.",
+      "lastChecked": "Son kontrol: <time>{date}</time>",
+      "worldwide": "Tüm dünyada",
+      "since": "başlangıç: <time>{date}</time>",
+      "period": "<start>{from}</start> – <end>{to}</end>",
+      "sources": "Kaynaklar:",
+      "kind": {
+        "block": "Erişim engeli",
+        "partial-block": "Kısmi erişim engeli",
+        "throttling": "Yavaşlatma",
+        "outage": "Hizmet kesintisi",
+        "store-removal": "Uygulama mağazalarından kaldırılma"
+      },
+      "state": {
+        "ongoing": "Sürüyor",
+        "lifted": "Sona erdi",
+        "unknown": "Durum belirsiz"
+      }
     }
   },
   "id": {
@@ -6317,6 +6422,27 @@
       "delivered": "Pesan terkirim",
       "notConfigured": "Pengiriman belum diatur",
       "failed": "Gagal mengirim"
+    },
+    "LandingStatus": {
+      "heading": "Laporan pemblokiran dan gangguan",
+      "note": "Berdasarkan berita dan laporan pemantau jaringan. Pemblokiran belum tentu berlaku di semua jaringan di suatu negara.",
+      "lastChecked": "Terakhir diperiksa: <time>{date}</time>",
+      "worldwide": "Seluruh dunia",
+      "since": "sejak <time>{date}</time>",
+      "period": "<start>{from}</start> – <end>{to}</end>",
+      "sources": "Sumber:",
+      "kind": {
+        "block": "Pemblokiran",
+        "partial-block": "Pemblokiran sebagian",
+        "throttling": "Pelambatan",
+        "outage": "Gangguan layanan",
+        "store-removal": "Penghapusan dari toko aplikasi"
+      },
+      "state": {
+        "ongoing": "Masih berlangsung",
+        "lifted": "Sudah berakhir",
+        "unknown": "Status belum pasti"
+      }
     }
   },
   "ar": {
@@ -7333,6 +7459,27 @@
       "delivered": "أُرسلت الرسالة",
       "notConfigured": "الإرسال غير مُعدّ",
       "failed": "تعذّر الإرسال"
+    },
+    "LandingStatus": {
+      "heading": "حالات الحجب والانقطاع المُبلَّغ عنها",
+      "note": "استنادًا إلى تقارير إخبارية ومراصد الشبكات. قد لا يشمل الحجب جميع الشبكات في البلد.",
+      "lastChecked": "آخر تحقق: <time>{date}</time>",
+      "worldwide": "حول العالم",
+      "since": "منذ <time>{date}</time>",
+      "period": "<start>{from}</start> – <end>{to}</end>",
+      "sources": "المصادر:",
+      "kind": {
+        "block": "حجب",
+        "partial-block": "حجب جزئي",
+        "throttling": "إبطاء",
+        "outage": "انقطاع الخدمة",
+        "store-removal": "إزالة من متاجر التطبيقات"
+      },
+      "state": {
+        "ongoing": "مستمر",
+        "lifted": "انتهى",
+        "unknown": "الوضع غير مؤكد"
+      }
     }
   },
   "fa": {
@@ -8349,6 +8496,27 @@
       "delivered": "پیام فرستاده شد",
       "notConfigured": "ارسال پیکربندی نشده است",
       "failed": "ارسال ناموفق بود"
+    },
+    "LandingStatus": {
+      "heading": "گزارش‌های مسدودسازی و قطعی",
+      "note": "بر پایهٔ گزارش‌های خبری و نهادهای پایش شبکه. ممکن است مسدودسازی همهٔ شبکه‌های یک کشور را در بر نگیرد.",
+      "lastChecked": "آخرین بررسی: <time>{date}</time>",
+      "worldwide": "در سراسر جهان",
+      "since": "از <time>{date}</time>",
+      "period": "<start>{from}</start> – <end>{to}</end>",
+      "sources": "منابع:",
+      "kind": {
+        "block": "مسدودسازی",
+        "partial-block": "مسدودسازی جزئی",
+        "throttling": "کندسازی",
+        "outage": "قطعی سرویس",
+        "store-removal": "حذف از فروشگاه‌های اپلیکیشن"
+      },
+      "state": {
+        "ongoing": "ادامه دارد",
+        "lifted": "پایان یافته",
+        "unknown": "وضعیت نامشخص"
+      }
     }
   }
 }

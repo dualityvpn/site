@@ -5,9 +5,11 @@ import { landingPath, type LandingPage as LandingPageEntry } from '@/data/landin
 import { getLandingContent, getLandingUi, isLandingPublished, landingTextLocale } from '@/lib/landing/content';
 import { blogPostLocale, getPostBySlug } from '@/lib/blog/getPostBySlug';
 import { storeLinksFor } from '@/lib/download/store-links';
-import { breadcrumbJsonLd, faqPageJsonLd } from '@/lib/seo/schema';
+import { getLandingStatus, landingModified } from '@/lib/landing/status';
+import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from '@/lib/seo/schema';
 import ButtonLink from '@/ui/Button/ButtonLink';
 import LandingBlock from './LandingBlock';
+import LandingStatus from './LandingStatus';
 import LandingText from './LandingText';
 import NextSteps from './NextSteps';
 import styles from './LandingPage.module.scss';
@@ -40,6 +42,7 @@ export default async function LandingPage({ page, locale }: Props) {
   const tDownload = await getTranslations({ locale: textLocale, namespace: 'Download' });
   const stores = page.platform ? storeLinksFor(page.platform, `${page.kind}-${page.slug}`) : [];
   const hub = ui.hubs[page.kind];
+  const status = getLandingStatus(page);
 
   const trail = [
     { name: ui.home, path: '/' },
@@ -73,6 +76,13 @@ export default async function LandingPage({ page, locale }: Props) {
             />
           </p>
         ))}
+
+        {status && (
+          <LandingStatus
+            status={status}
+            locale={textLocale}
+          />
+        )}
 
         {stores.length > 0 && (
           <section className={styles.stores}>
@@ -164,6 +174,19 @@ export default async function LandingPage({ page, locale }: Props) {
           currentPath={landingPath(page)}
         />
       </article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            webPageJsonLd(locale, landingPath(page), {
+              name: content.h1,
+              description: content.metaDescription,
+              inLanguage: textLocale,
+              dateModified: landingModified(content.updated, status),
+            }),
+          ),
+        }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(locale, trail)) }}
