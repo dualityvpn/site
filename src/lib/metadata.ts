@@ -2,8 +2,8 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { SITE_URL } from '@/lib/config/config';
 import { ogLocales, type Locale } from '@/i18n/locales';
-import { pageTextLocales } from '@/i18n/page-text-locales';
-import { canonicalLocale, getRequestPagePath, localizedUrl } from '@/lib/seo/urls';
+import { canonicalLocale, pageTextLocales } from '@/i18n/page-text-locales';
+import { getRequestPagePath, localizedUrl } from '@/lib/seo/urls';
 
 type PageKey =
   | 'abuse'

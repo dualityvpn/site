@@ -19,6 +19,7 @@ import {
   type LandingPage,
   type LandingRef,
   landingPageLocales,
+  landingPath,
 } from '@/data/landing-pages';
 import { hasContent } from '@/lib/content/files';
 import { readContentJson } from '@/lib/content/json';
@@ -52,6 +53,8 @@ const landingContentSchema = z.object({
 
 const hubSchema = z.object({ navLabel: text, metaTitle: text, metaDescription: text, h1: text, intro: text });
 
+const featuredSchema = z.object({ kind: z.enum(LANDING_KINDS), slug: text, label: text });
+
 const landingUiSchema = z.object({
   home: text,
   hubs: z.object({
@@ -65,12 +68,16 @@ const landingUiSchema = z.object({
   blogHeading: text,
   nextHeading: text,
   links: z.object({ download: text, pricing: text, servers: text, home: text }),
+  /** The one landing page the footer and the end of every landing page in this language link to. */
+  featured: featuredSchema.optional(),
 });
 
 export type LandingBlock = z.infer<typeof blockSchema>;
 export type LandingFaqEntry = z.infer<typeof faqEntrySchema>;
 export type LandingContent = z.infer<typeof landingContentSchema>;
 export type LandingUi = z.infer<typeof landingUiSchema>;
+/** A link to a landing page: its path inside the locale and the link text. */
+export type LandingLink = { path: string; label: string };
 
 /** The language a locale reads the landing pages (or one page) in: its own, or English. */
 export function landingTextLocale(locale: string, ref?: LandingRef): LandingLocale {
@@ -115,4 +122,19 @@ export async function getLandingContent(ref: LandingRef, locale: LandingLocale):
 
 export async function getLandingUi(locale: LandingLocale): Promise<LandingUi> {
   return readLandingFile(landingUiSchema, `ui.${locale}.json`);
+}
+
+/** The page `ui` features, when it is published and written in the language of `ui`. */
+export function featuredLink(ui: LandingUi, locale: LandingLocale): LandingLink | undefined {
+  const { featured } = ui;
+  if (!featured || !isLandingPublished(featured) || !landingPageLocales(featured).includes(locale)) return undefined;
+  return { path: landingPath(featured), label: featured.label };
+}
+
+/** The page the landing texts of a locale feature (featuredLink); none without the private assets. */
+export function featuredLanding(locale: string): LandingLink | undefined {
+  const textLocale = landingTextLocale(locale);
+  const file = `ui.${textLocale}.json`;
+  if (!hasContent(`landing/${file}`)) return undefined;
+  return featuredLink(readLandingFile(landingUiSchema, file), textLocale);
 }

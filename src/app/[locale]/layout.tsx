@@ -7,7 +7,7 @@ import { routing } from '@/i18n/routing';
 import Providers from '../providers';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
-import { publishedLandingKinds } from '@/lib/landing/content';
+import { featuredLanding, publishedLandingKinds } from '@/lib/landing/content';
 import { isPartnersPublished } from '@/lib/partners/content';
 import BreadcrumbSchema from '@/components/BreadcrumbSchema/BreadcrumbSchema';
 import shared from '@/styles/shared.module.scss';
@@ -133,6 +133,7 @@ export default async function LocaleLayout({ children, params }: Props) {
             </main>
             <Footer
               landingHubs={publishedLandingKinds()}
+              featuredLanding={featuredLanding(locale)}
               partners={isPartnersPublished()}
             />
           </PricingProvider>

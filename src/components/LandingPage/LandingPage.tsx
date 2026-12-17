@@ -158,7 +158,11 @@ export default async function LandingPage({ page, locale }: Props) {
           </section>
         )}
 
-        <NextSteps ui={ui} />
+        <NextSteps
+          ui={ui}
+          locale={textLocale}
+          currentPath={landingPath(page)}
+        />
       </article>
       <script
         type="application/ld+json"

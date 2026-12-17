@@ -1,4 +1,4 @@
-import { locales, type Locale } from './locales';
+import { defaultLocale, locales, type Locale } from './locales';
 import { LANDING_KINDS, LANDING_LOCALES, landingPageLocales, type LandingKind } from '@/data/landing-pages';
 import { PARTNER_LOCALES } from '@/data/partners';
 
@@ -24,4 +24,9 @@ export function pageTextLocales(pagePath: string): readonly Locale[] {
   if (PAGE_TEXT_LOCALES[pagePath]) return PAGE_TEXT_LOCALES[pagePath];
   if (!kind) return locales;
   return slug ? landingPageLocales({ kind, slug }) : LANDING_LOCALES;
+}
+
+/** The locale whose text a page shows: its own when the page is written in it, else English. */
+export function canonicalLocale(locale: string, pagePath: string): Locale {
+  return pageTextLocales(pagePath).find((textLocale) => textLocale === locale) ?? defaultLocale;
 }
