@@ -1,11 +1,7 @@
 'use client';
 
-import { useState } from 'react';
 import clsx from 'clsx';
-import { useTranslations } from 'next-intl';
-import Button from '@/ui/Button/Button';
-import { haptic } from '@/lib/telegram/webapp';
-import { copyText } from '@/lib/utils/clipboard';
+import CopyButton from '@/components/CopyButton/CopyButton';
 import screen from '@/styles/telegram-screen.module.scss';
 
 type CopyFieldProps = {
@@ -18,17 +14,6 @@ type CopyFieldProps = {
 };
 
 export default function CopyField({ value, label, fieldClassName, buttonTheme = 'black' }: CopyFieldProps) {
-  const t = useTranslations('TelegramMiniApp.access');
-  const [copied, setCopied] = useState(false);
-
-  const copy = async () => {
-    const ok = await copyText(value);
-    haptic(ok ? 'success' : 'error');
-    if (!ok) return;
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
   return (
     <div className={screen.row}>
       <input
@@ -38,13 +23,11 @@ export default function CopyField({ value, label, fieldClassName, buttonTheme = 
         aria-label={label}
         onFocus={(e) => e.currentTarget.select()}
       />
-      <Button
+      <CopyButton
+        value={value}
         theme={buttonTheme}
         className={screen.smallButton}
-        onClick={copy}
-      >
-        {copied ? t('copied') : t('copy')}
-      </Button>
+      />
     </div>
   );
 }

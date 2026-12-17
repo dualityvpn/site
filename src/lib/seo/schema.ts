@@ -91,6 +91,21 @@ export function faqPageJsonLd(entries: FaqEntry[]) {
   };
 }
 
+/** A free tool of the site that runs in the browser, as a WebApplication; `pageUrl` is its canonical address. */
+export function webApplicationJsonLd(pageUrl: string, tool: { name: string; description: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    '@id': `${pageUrl}#tool`,
+    name: tool.name,
+    url: pageUrl,
+    applicationCategory: 'SecurityApplication',
+    operatingSystem: 'Web Browser',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: tool.description,
+  };
+}
+
 /** The FAQ of the page's locale (`Home.FAQ`, as the FAQ section shows it), figures from the catalogue. */
 export async function getFaqJsonLd(locale: string) {
   const t = await getTranslations({ locale, namespace: 'Home.FAQ' });
