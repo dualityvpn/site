@@ -10,7 +10,7 @@ import { isPartnersPublished, isPartnerTermsPublished } from '@/lib/partners/con
 import { isCreatorsPublished } from '@/lib/creators/content';
 import { isRouterGuidePublished } from '@/lib/router/content';
 import { localizedUrl } from '@/lib/seo/urls';
-import { DNS_LEAK_TEST_ENABLED, DNS_LEAK_TEST_PATH, IP_LEAK_TEST_PATH } from '@/data/tools';
+import { DNS_LEAK_TEST_ENABLED, DNS_LEAK_TEST_PATH, IP_LEAK_TEST_PATH, WHAT_IS_MY_IP_PATH } from '@/data/tools';
 
 /** hreflang of a page: each locale it is written in, and x-default (English, or its first locale). */
 function alternates(pagePath: string, pageLocales: readonly Locale[]) {
@@ -37,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/privacy', priority: 0.8, changefreq: 'weekly' as const },
     { path: '/white-paper', priority: 0.8, changefreq: 'weekly' as const },
     { path: '/press', priority: 0.7, changefreq: 'monthly' as const },
-    { path: '/tools/what-is-my-ip', priority: 0.8, changefreq: 'monthly' as const },
+    { path: WHAT_IS_MY_IP_PATH, priority: 0.8, changefreq: 'monthly' as const },
     { path: '/servers', priority: 0.8, changefreq: 'weekly' as const },
     { path: IP_LEAK_TEST_PATH, priority: 0.7, changefreq: 'monthly' as const },
     // The DNS leak test once its service is configured (data/tools.ts)

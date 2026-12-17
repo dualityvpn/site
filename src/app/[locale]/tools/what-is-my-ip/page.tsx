@@ -9,9 +9,7 @@ import { getToolContent } from '@/lib/tools/content';
 import { ipFamily } from '@/lib/tools/ip';
 import { readClientIp, readEdgeLocation } from '@/lib/utils/client-ip';
 import WhatIsMyIp from '@/components/WhatIsMyIp/WhatIsMyIp';
-
-const PAGE_PATH = '/tools/what-is-my-ip';
-const IP_LEAK_TEST_PATH = '/tools/ip-leak-test';
+import { WHAT_IS_MY_IP_PATH } from '@/data/tools';
 
 // A country code an edge gives, not its "unknown" (XX) or "Tor" (T1) markers.
 const COUNTRY_CODE = /^(?!XX|T1)[A-Z]{2}$/;
@@ -35,7 +33,7 @@ export default async function WhatIsMyIpPage({ params }: Props) {
   const content = getToolContent('what-is-my-ip', known);
 
   const t = await getTranslations('WhatIsMyIp.schema');
-  const pageUrl = canonicalUrl(known, PAGE_PATH);
+  const pageUrl = canonicalUrl(known, WHAT_IS_MY_IP_PATH);
   const schema = [
     webApplicationJsonLd(pageUrl, { name: t('toolName'), description: t('toolDescription') }),
     ...(content ? [faqPageJsonLd(content.faq)] : []),
@@ -51,7 +49,6 @@ export default async function WhatIsMyIpPage({ params }: Props) {
         userAgent={requestHeaders.get('user-agent')}
         acceptLanguage={requestHeaders.get('accept-language')}
         content={content}
-        ipLeakTestPath={IP_LEAK_TEST_PATH}
       />
       <script
         type="application/ld+json"

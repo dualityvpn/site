@@ -1,13 +1,12 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import LeakTest from '@/components/LeakTest/LeakTest';
 import ResultCard from '@/components/LeakTest/ResultCard';
-import Verdict from '@/components/LeakTest/Verdict';
 import styles from '@/components/LeakTest/LeakTest.module.scss';
-import { DNS_LEAK_FAQ_TOPICS, IP_LEAK_TEST_PATH } from '@/data/tools';
+import { IP_LEAK_TEST_PATH, WHAT_IS_MY_IP_PATH } from '@/data/tools';
 import { json } from '@/lib/utils/api';
 import {
   createdDnsLeakTestSchema,
@@ -59,9 +58,11 @@ async function runTest(apiUrl: string): Promise<DnsResolver[]> {
 type Props = {
   /** The DNS leak test service (DNS_LEAK_API_URL). */
   apiUrl: string;
+  /** How to read the result, how the test works and the FAQ, rendered on the server (`ToolText`). */
+  children: ReactNode;
 };
 
-export default function DnsLeakTestClient({ apiUrl }: Props) {
+export default function DnsLeakTestClient({ apiUrl, children }: Props) {
   const t = useTranslations('DnsLeakTest');
   const locale = useLocale();
   const [state, setState] = useState<State>({ phase: 'running' });
@@ -113,20 +114,14 @@ export default function DnsLeakTestClient({ apiUrl }: Props) {
           )}
         </ResultCard>
       }
-      verdict={
-        state.phase === 'done' &&
-        resolvers.length > 0 && (
-          <Verdict
-            tone="info"
-            title={t('readTitle')}
-          >
-            {t('readText')}
-          </Verdict>
-        )
-      }
       error={state.phase === 'failed' ? t('error') : undefined}
       run={{ onClick: run, running: state.phase === 'running', label: t('runAgain'), runningLabel: t('running') }}
-      related={t.rich('related', { link: (chunks) => <Link href={IP_LEAK_TEST_PATH}>{chunks}</Link> })}
+      related={
+        <>
+          {t.rich('related', { link: (chunks) => <Link href={IP_LEAK_TEST_PATH}>{chunks}</Link> })}{' '}
+          {t.rich('relatedAddress', { link: (chunks) => <Link href={WHAT_IS_MY_IP_PATH}>{chunks}</Link> })}
+        </>
+      }
       note={
         <>
           {t('storage')}{' '}
@@ -144,20 +139,7 @@ export default function DnsLeakTestClient({ apiUrl }: Props) {
         </>
       }
     >
-      <h2>{t('howHeading')}</h2>
-      <ol>
-        <li>{t('howStepCreate')}</li>
-        <li>{t('howStepLookup')}</li>
-        <li>{t('howStepResult')}</li>
-      </ol>
-
-      <h2>{t('faqHeading')}</h2>
-      {DNS_LEAK_FAQ_TOPICS.map((topic) => (
-        <div key={topic}>
-          <h3>{t(`schema.${topic}Question`)}</h3>
-          <p>{t(`schema.${topic}Answer`)}</p>
-        </div>
-      ))}
+      {children}
     </LeakTest>
   );
 }

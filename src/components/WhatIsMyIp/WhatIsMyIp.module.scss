@@ -163,6 +163,11 @@ $mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
 // ==================== Links and text ====================
 
+.toolLinks {
+  display: grid;
+  gap: 16px;
+}
+
 .toolLink {
   display: flex;
   flex-direction: column;

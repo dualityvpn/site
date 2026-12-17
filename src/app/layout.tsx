@@ -7,12 +7,13 @@ import Script from 'next/script';
 import { getLocale } from 'next-intl/server';
 import { GTM_ID, MINI_APP_PATH } from '@/lib/config/config';
 import { locales, rtlLocales } from '@/i18n/locales';
+import { WHAT_IS_MY_IP_PATH } from '@/data/tools';
 
 // No Google Tag Manager (and its cookie banner) under these paths. Account pages are left out
 // because their URLs carry sign-in codes, checkout session ids and account data.
 const ACCOUNT_PATHS = ['/auth', '/signin', '/registration', '/restore-password', '/profile', '/success', '/delete_account'];
 // The address tool shows the visitor's IP address and says it loads no analytics.
-const UNTAGGED_TOOL_PATHS = ['/tools/what-is-my-ip'];
+const UNTAGGED_TOOL_PATHS = [WHAT_IS_MY_IP_PATH];
 const NO_TAG_PATHS = [
   '/legal',
   ...ACCOUNT_PATHS,

@@ -56,12 +56,14 @@ test('without the Windows link the download page does not offer Windows', async 
 });
 
 // The production build runs without NEXT_PUBLIC_DNS_LEAK_API_URL (playwright.config.ts): the DNS
-// leak test has no page, and neither the sitemap nor the IP leak test points to it.
+// leak test has no page, and neither the sitemap nor the other tools point to it.
 test('without its service the DNS leak test is not built', async ({ request, page }) => {
   expect((await request.get('/en/tools/dns-leak-test')).status()).toBe(404);
   expect(await (await request.get('/sitemap.xml')).text()).not.toContain('/tools/dns-leak-test');
-  await page.goto('/en/tools/ip-leak-test');
-  await expect(page.locator('a[href$="/tools/dns-leak-test"]')).toHaveCount(0);
+  for (const tool of ['/en/tools/ip-leak-test', '/en/tools/what-is-my-ip']) {
+    await page.goto(tool);
+    await expect(page.locator('a[href$="/tools/dns-leak-test"]')).toHaveCount(0);
+  }
 });
 
 test('the media kit answers 200 with its text and 404 without it', async ({ request }) => {
