@@ -101,3 +101,6 @@ public/robots.txt
 # The router guide's text (/router): not in this repository, put in place by deps/fetch.sh.
 # There is no stand-in: without the assets repository the page answers 404.
 /content/router/
+# The free tools' explanations and FAQ (/tools/what-is-my-ip): not in this repository, put in place by
+# deps/fetch.sh. There are no stand-ins: without the assets repository the tool shows without them.
+/content/tools/

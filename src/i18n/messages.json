@@ -244,6 +244,7 @@
       "privacy": "Privacy Policy",
       "whitePaper": "White Paper",
       "servers": "Servers",
+      "whatIsMyIp": "What is my IP",
       "vpnFor": "VPN by device",
       "vpnForCountry": "VPN by country",
       "ipLeakTest": "IP leak test",
@@ -487,6 +488,10 @@
       }
     },
     "Metadata": {
+      "whatIsMyIp": {
+        "title": "What Is My IP Address? See Your IPv4 and IPv6 | Duality VPN",
+        "description": "See your public IP address right away: IPv4 and IPv6, reverse DNS, browser and time zone. Copy it in one click. We do not store the address."
+      },
       "abuse": {
         "title": "Report Abuse | Duality VPN",
         "description": "Report abuse or copyright violations on Duality VPN network. Contact us with details about suspicious activity or content violations."
@@ -1450,6 +1455,35 @@
       "delivered": "Message delivered",
       "notConfigured": "Delivery is not configured",
       "failed": "Failed to send"
+    },
+    "WhatIsMyIp": {
+      "title": "What is my IP address?",
+      "intro": "Your public IP address is the one websites and apps see when you connect. Here it is, along with what a website can read from your browser.",
+      "checking": "Checking…",
+      "notDetected": "Not detected",
+      "copyLabel": "Copy {family} address",
+      "seenBySite": "Seen by this website",
+      "seenByBrowser": "Reported by your browser over WebRTC",
+      "otherAddress": "Your browser also reports {ip}. If you are on a VPN, the <link>IP leak test</link> shows whether that address gets past it.",
+      "country": "Country",
+      "reverseDns": "Reverse DNS (PTR)",
+      "noPtr": "No PTR record",
+      "browserHeading": "What your browser tells websites",
+      "browser": "Browser",
+      "os": "Operating system",
+      "userAgent": "User agent",
+      "acceptLanguage": "Accept-Language header",
+      "timeZone": "Time zone",
+      "browserLanguages": "Browser languages",
+      "notReported": "Not reported",
+      "moreHeading": "Check your connection further",
+      "ipLeakTest": "IP leak test",
+      "ipLeakTestText": "Compares this address with the ones WebRTC exposes, to check that a VPN hides your own.",
+      "privacy": "This page does not save your address or keep a record of lookups, and it loads no analytics or advertising scripts. The reverse DNS lookup goes through our server's DNS resolver. To find your address of the other IP version, your browser asks Google's public STUN server, as it does for a video call.",
+      "schema": {
+        "toolName": "What Is My IP Address",
+        "toolDescription": "Free tool that shows your public IPv4 and IPv6 address, its reverse DNS name and what your browser tells websites."
+      }
     }
   },
   "es": {
@@ -1697,6 +1731,7 @@
       "privacy": "Política de Privacidad",
       "whitePaper": "White Paper",
       "servers": "Servidores",
+      "whatIsMyIp": "Cuál es mi IP",
       "vpnFor": "VPN por dispositivo",
       "vpnForCountry": "VPN por país",
       "ipLeakTest": "Test de fugas de IP",
@@ -1940,6 +1975,10 @@
       }
     },
     "Metadata": {
+      "whatIsMyIp": {
+        "title": "¿Cuál es mi IP? Mira tu IPv4 e IPv6 | Duality VPN",
+        "description": "Consulta tu dirección IP pública al instante: IPv4 e IPv6, DNS inverso, navegador y zona horaria. Cópiala con un clic. No guardamos la dirección."
+      },
       "abuse": {
         "title": "Reportar abuso | Duality VPN",
         "description": "Reporta abuso o violaciones de derechos de autor en la red de Duality VPN. Contáctanos con detalles de actividad sospechosa."
@@ -2677,6 +2716,35 @@
       "delivered": "Mensaje enviado",
       "notConfigured": "El envío no está configurado",
       "failed": "No se pudo enviar"
+    },
+    "WhatIsMyIp": {
+      "title": "¿Cuál es mi dirección IP?",
+      "intro": "Tu dirección IP pública es la que ven los sitios web y las apps cuando te conectas. Aquí la tienes, junto con lo que un sitio web puede leer de tu navegador.",
+      "checking": "Comprobando…",
+      "notDetected": "No detectada",
+      "copyLabel": "Copiar la dirección {family}",
+      "seenBySite": "Vista por este sitio web",
+      "seenByBrowser": "Indicada por tu navegador mediante WebRTC",
+      "otherAddress": "Tu navegador también indica {ip}. Si usas una VPN, el <link>test de fugas de IP</link> muestra si esa dirección se le escapa.",
+      "country": "País",
+      "reverseDns": "DNS inverso (PTR)",
+      "noPtr": "Sin registro PTR",
+      "browserHeading": "Lo que tu navegador cuenta a los sitios web",
+      "browser": "Navegador",
+      "os": "Sistema operativo",
+      "userAgent": "User agent",
+      "acceptLanguage": "Cabecera Accept-Language",
+      "timeZone": "Zona horaria",
+      "browserLanguages": "Idiomas del navegador",
+      "notReported": "No indicado",
+      "moreHeading": "Más comprobaciones de tu conexión",
+      "ipLeakTest": "Test de fugas de IP",
+      "ipLeakTestText": "Compara esta dirección con las que expone WebRTC para comprobar que la VPN oculta la tuya.",
+      "privacy": "Esta página no guarda tu dirección ni lleva un registro de consultas, y no carga scripts de analítica ni de publicidad. La consulta de DNS inverso pasa por el resolvedor DNS de nuestro servidor. Para encontrar tu dirección de la otra versión de IP, tu navegador consulta el servidor STUN público de Google, igual que en una videollamada.",
+      "schema": {
+        "toolName": "Cuál es mi IP",
+        "toolDescription": "Herramienta gratuita que muestra tu dirección IP pública IPv4 e IPv6, su nombre de DNS inverso y lo que tu navegador comunica a los sitios web."
+      }
     }
   },
   "pt": {
@@ -2924,6 +2992,7 @@
       "privacy": "Política de Privacidade",
       "whitePaper": "White Paper",
       "servers": "Servidores",
+      "whatIsMyIp": "Qual é o meu IP",
       "vpnFor": "VPN por dispositivo",
       "vpnForCountry": "VPN por país",
       "ipLeakTest": "Teste de fugas de IP",
@@ -3167,6 +3236,10 @@
       }
     },
     "Metadata": {
+      "whatIsMyIp": {
+        "title": "Qual é o meu IP? Vê o teu IPv4 e IPv6 | Duality VPN",
+        "description": "Vê já o teu endereço IP público: IPv4 e IPv6, DNS inverso, navegador e fuso horário. Copia-o com um clique. Não guardamos o endereço."
+      },
       "abuse": {
         "title": "Reportar abuso | Duality VPN",
         "description": "Reporta abuso ou violações de direitos de autor na rede Duality VPN. Contacta-nos com detalhes de atividade suspeita."
@@ -3904,6 +3977,35 @@
       "delivered": "Mensagem enviada",
       "notConfigured": "O envio não está configurado",
       "failed": "Não foi possível enviar"
+    },
+    "WhatIsMyIp": {
+      "title": "Qual é o meu endereço IP?",
+      "intro": "O teu endereço IP público é o que os sites e as apps veem quando te ligas à internet. Está aqui em baixo, com aquilo que um site consegue ler do teu navegador.",
+      "checking": "A verificar…",
+      "notDetected": "Não detetado",
+      "copyLabel": "Copiar o endereço {family}",
+      "seenBySite": "Visto por este site",
+      "seenByBrowser": "Indicado pelo teu navegador via WebRTC",
+      "otherAddress": "O teu navegador indica também {ip}. Se usas uma VPN, o <link>teste de fugas de IP</link> mostra se esse endereço lhe escapa.",
+      "country": "País",
+      "reverseDns": "DNS inverso (PTR)",
+      "noPtr": "Sem registo PTR",
+      "browserHeading": "O que o teu navegador diz aos sites",
+      "browser": "Navegador",
+      "os": "Sistema operativo",
+      "userAgent": "User agent",
+      "acceptLanguage": "Cabeçalho Accept-Language",
+      "timeZone": "Fuso horário",
+      "browserLanguages": "Idiomas do navegador",
+      "notReported": "Não indicado",
+      "moreHeading": "Mais verificações da tua ligação",
+      "ipLeakTest": "Teste de fugas de IP",
+      "ipLeakTestText": "Compara este endereço com os que o WebRTC expõe, para confirmar que a VPN esconde o teu.",
+      "privacy": "Esta página não guarda o teu endereço nem mantém registo das consultas, e não carrega scripts de análise nem de publicidade. A consulta de DNS inverso passa pelo resolvedor DNS do nosso servidor. Para encontrar o teu endereço na outra versão de IP, o navegador pergunta ao servidor STUN público da Google, como numa videochamada.",
+      "schema": {
+        "toolName": "Qual é o meu IP",
+        "toolDescription": "Ferramenta gratuita que mostra o teu endereço IP público IPv4 e IPv6, o nome de DNS inverso e o que o teu navegador comunica aos sites."
+      }
     }
   },
   "ru": {
@@ -4149,6 +4251,7 @@
       "privacy": "Политика конфиденциальности",
       "whitePaper": "White Paper",
       "servers": "Серверы",
+      "whatIsMyIp": "Мой IP-адрес",
       "vpnFor": "VPN для устройств",
       "vpnForCountry": "VPN по странам",
       "ipLeakTest": "Проверка утечки IP",
@@ -4392,6 +4495,10 @@
       }
     },
     "Metadata": {
+      "whatIsMyIp": {
+        "title": "Мой IP адрес: узнать IPv4 и IPv6 онлайн | Duality VPN",
+        "description": "Ваш публичный IP-адрес сразу на экране: IPv4 и IPv6, обратная DNS-запись, браузер и часовой пояс. Копирование в один клик. Адрес мы не храним."
+      },
       "abuse": {
         "title": "Сообщить о нарушении | Duality VPN",
         "description": "Сообщите о нарушениях или нарушении авторских прав в сети Duality VPN. Свяжитесь с нами с подробностями."
@@ -5129,6 +5236,35 @@
       "delivered": "Сообщение отправлено",
       "notConfigured": "Отправка не настроена",
       "failed": "Не удалось отправить"
+    },
+    "WhatIsMyIp": {
+      "title": "Мой IP-адрес",
+      "intro": "Публичный IP-адрес — это адрес, с которым сайты и приложения видят ваше подключение. Ниже он показан вместе с тем, что сайт может узнать о вашем браузере.",
+      "checking": "Проверяем…",
+      "notDetected": "Не определён",
+      "copyLabel": "Скопировать адрес {family}",
+      "seenBySite": "Так его видит этот сайт",
+      "seenByBrowser": "Сообщает ваш браузер через WebRTC",
+      "otherAddress": "Браузер сообщает ещё один адрес: {ip}. Если вы подключены к VPN, <link>проверка утечки IP</link> покажет, не уходит ли этот адрес в обход него.",
+      "country": "Страна",
+      "reverseDns": "Обратная DNS-запись (PTR)",
+      "noPtr": "PTR-записи нет",
+      "browserHeading": "Что ваш браузер сообщает сайтам",
+      "browser": "Браузер",
+      "os": "Операционная система",
+      "userAgent": "User-Agent",
+      "acceptLanguage": "Заголовок Accept-Language",
+      "timeZone": "Часовой пояс",
+      "browserLanguages": "Языки браузера",
+      "notReported": "Не сообщается",
+      "moreHeading": "Другие проверки подключения",
+      "ipLeakTest": "Проверка утечки IP",
+      "ipLeakTestText": "Сравнивает этот адрес с адресами, которые раскрывает WebRTC, чтобы убедиться, что VPN скрывает ваш собственный.",
+      "privacy": "Эта страница не сохраняет ваш адрес и не ведёт журнал запросов, на ней нет скриптов аналитики и рекламы. Обратный DNS-запрос идёт через DNS-резолвер нашего сервера. Чтобы узнать ваш адрес другой версии IP, браузер обращается к публичному STUN-серверу Google, как при видеозвонке.",
+      "schema": {
+        "toolName": "Мой IP-адрес",
+        "toolDescription": "Бесплатный инструмент: показывает ваш публичный IPv4- и IPv6-адрес, его обратную DNS-запись и то, что браузер сообщает сайтам."
+      }
     }
   },
   "tr": {
@@ -5376,6 +5512,7 @@
       "privacy": "Gizlilik Politikası",
       "whitePaper": "White Paper",
       "servers": "Sunucular",
+      "whatIsMyIp": "IP adresim",
       "vpnFor": "Cihaza göre VPN",
       "vpnForCountry": "Ülkeye göre VPN",
       "ipLeakTest": "IP sızıntı testi",
@@ -5619,6 +5756,10 @@
       }
     },
     "Metadata": {
+      "whatIsMyIp": {
+        "title": "IP Adresim Nedir? IPv4 ve IPv6 Adresini Gör | Duality VPN",
+        "description": "Genel IP adresinizi hemen görün: IPv4 ve IPv6, ters DNS, tarayıcı ve saat dilimi. Tek tıkla kopyalayın. Adresinizi saklamıyoruz."
+      },
       "abuse": {
         "title": "Kötüye Kullanım Bildirimi | Duality VPN",
         "description": "Duality VPN ağındaki kötüye kullanımı veya telif hakkı ihlallerini bildirin. Şüpheli etkinlik veya içerik ihlallerinin ayrıntılarını bize iletin."
@@ -6356,6 +6497,35 @@
       "delivered": "Mesaj gönderildi",
       "notConfigured": "Gönderim yapılandırılmamış",
       "failed": "Gönderilemedi"
+    },
+    "WhatIsMyIp": {
+      "title": "IP adresim nedir?",
+      "intro": "Genel IP adresiniz, bağlandığınızda web sitelerinin ve uygulamaların gördüğü adrestir. Aşağıda bu adresi ve bir web sitesinin tarayıcınızdan okuyabildiği bilgileri bulabilirsiniz.",
+      "checking": "Kontrol ediliyor…",
+      "notDetected": "Algılanmadı",
+      "copyLabel": "{family} adresini kopyala",
+      "seenBySite": "Bu web sitesinin gördüğü adres",
+      "seenByBrowser": "Tarayıcınızın WebRTC üzerinden bildirdiği adres",
+      "otherAddress": "Tarayıcınız ayrıca {ip} adresini bildiriyor. VPN kullanıyorsanız <link>IP sızıntı testi</link> bu adresin VPN'in dışına sızıp sızmadığını gösterir.",
+      "country": "Ülke",
+      "reverseDns": "Ters DNS (PTR)",
+      "noPtr": "PTR kaydı yok",
+      "browserHeading": "Tarayıcınızın web sitelerine bildirdikleri",
+      "browser": "Tarayıcı",
+      "os": "İşletim sistemi",
+      "userAgent": "User agent",
+      "acceptLanguage": "Accept-Language başlığı",
+      "timeZone": "Saat dilimi",
+      "browserLanguages": "Tarayıcı dilleri",
+      "notReported": "Bildirilmiyor",
+      "moreHeading": "Bağlantınız için diğer testler",
+      "ipLeakTest": "IP sızıntı testi",
+      "ipLeakTestText": "VPN'in gerçek adresinizi gizlediğini doğrulamak için bu adresi WebRTC'nin gösterdiği adreslerle karşılaştırır.",
+      "privacy": "Bu sayfa adresinizi kaydetmez, sorguların kaydını tutmaz ve analiz ya da reklam betiği yüklemez. Ters DNS sorgusu sunucumuzun DNS çözümleyicisi üzerinden yapılır. Diğer IP sürümündeki adresinizi bulmak için tarayıcınız, görüntülü aramalarda olduğu gibi Google'ın herkese açık STUN sunucusuna sorar.",
+      "schema": {
+        "toolName": "IP Adresim Nedir",
+        "toolDescription": "Genel IPv4 ve IPv6 adresinizi, ters DNS adını ve tarayıcınızın web sitelerine bildirdiklerini gösteren ücretsiz araç."
+      }
     }
   },
   "id": {
@@ -6603,6 +6773,7 @@
       "privacy": "Kebijakan Privasi",
       "whitePaper": "White Paper",
       "servers": "Server",
+      "whatIsMyIp": "Cek IP saya",
       "vpnFor": "VPN per perangkat",
       "vpnForCountry": "VPN per negara",
       "ipLeakTest": "Tes kebocoran IP",
@@ -6846,6 +7017,10 @@
       }
     },
     "Metadata": {
+      "whatIsMyIp": {
+        "title": "IP Saya: Cek Alamat IPv4 dan IPv6 Anda | Duality VPN",
+        "description": "Lihat alamat IP publik Anda seketika: IPv4 dan IPv6, reverse DNS, browser, dan zona waktu. Salin dengan sekali klik. Kami tidak menyimpan alamat Anda."
+      },
       "abuse": {
         "title": "Laporkan Penyalahgunaan | Duality VPN",
         "description": "Laporkan penyalahgunaan atau pelanggaran hak cipta di jaringan Duality VPN. Kirimkan detail aktivitas mencurigakan atau pelanggaran konten kepada kami."
@@ -7583,6 +7758,35 @@
       "delivered": "Pesan terkirim",
       "notConfigured": "Pengiriman belum diatur",
       "failed": "Gagal mengirim"
+    },
+    "WhatIsMyIp": {
+      "title": "Berapa alamat IP saya?",
+      "intro": "Alamat IP publik adalah alamat yang dilihat situs web dan aplikasi saat Anda terhubung ke internet. Di bawah ini ada alamat IP Anda, beserta informasi yang bisa dibaca situs web dari browser Anda.",
+      "checking": "Memeriksa…",
+      "notDetected": "Tidak terdeteksi",
+      "copyLabel": "Salin alamat {family}",
+      "seenBySite": "Dilihat oleh situs ini",
+      "seenByBrowser": "Dilaporkan browser Anda lewat WebRTC",
+      "otherAddress": "Browser Anda juga melaporkan {ip}. Jika Anda memakai VPN, <link>tes kebocoran IP</link> menunjukkan apakah alamat itu lolos dari VPN.",
+      "country": "Negara",
+      "reverseDns": "Reverse DNS (PTR)",
+      "noPtr": "Tidak ada catatan PTR",
+      "browserHeading": "Yang diberitahukan browser Anda ke situs web",
+      "browser": "Browser",
+      "os": "Sistem operasi",
+      "userAgent": "User agent",
+      "acceptLanguage": "Header Accept-Language",
+      "timeZone": "Zona waktu",
+      "browserLanguages": "Bahasa browser",
+      "notReported": "Tidak dilaporkan",
+      "moreHeading": "Cek koneksi Anda lebih lanjut",
+      "ipLeakTest": "Tes kebocoran IP",
+      "ipLeakTestText": "Membandingkan alamat ini dengan alamat yang terungkap lewat WebRTC, untuk memastikan VPN menyembunyikan alamat Anda.",
+      "privacy": "Halaman ini tidak menyimpan alamat Anda atau mencatat pencarian, dan tidak memuat skrip analitik maupun iklan. Pencarian reverse DNS berjalan lewat DNS resolver server kami. Untuk menemukan alamat Anda di versi IP yang lain, browser Anda bertanya ke server STUN publik milik Google, seperti saat panggilan video.",
+      "schema": {
+        "toolName": "Cek IP Saya",
+        "toolDescription": "Alat gratis yang menampilkan alamat IPv4 dan IPv6 publik Anda, nama reverse DNS-nya, dan informasi yang dikirim browser Anda ke situs web."
+      }
     }
   },
   "ar": {
@@ -7830,6 +8034,7 @@
       "privacy": "سياسة الخصوصية",
       "whitePaper": "الورقة البيضاء",
       "servers": "الخوادم",
+      "whatIsMyIp": "عنوان IP الخاص بي",
       "vpnFor": "VPN حسب الجهاز",
       "vpnForCountry": "VPN حسب البلد",
       "ipLeakTest": "اختبار تسرّب IP",
@@ -8073,6 +8278,10 @@
       }
     },
     "Metadata": {
+      "whatIsMyIp": {
+        "title": "ما هو عنوان IP الخاص بي؟ اعرف IPv4 وIPv6 | Duality VPN",
+        "description": "اعرف عنوان IP العام الخاص بك فورًا: IPv4 وIPv6 وDNS العكسي والمتصفح والمنطقة الزمنية. انسخه بنقرة واحدة. لا نحتفظ بعنوانك."
+      },
       "abuse": {
         "title": "الإبلاغ عن إساءة | Duality VPN",
         "description": "أبلغ عن إساءة استخدام أو انتهاك لحقوق النشر على شبكة Duality VPN. راسلنا بتفاصيل النشاط المشبوه أو المحتوى المخالف."
@@ -8810,6 +9019,35 @@
       "delivered": "أُرسلت الرسالة",
       "notConfigured": "الإرسال غير مُعدّ",
       "failed": "تعذّر الإرسال"
+    },
+    "WhatIsMyIp": {
+      "title": "ما هو عنوان IP الخاص بي؟",
+      "intro": "عنوان IP العام هو العنوان الذي تراه المواقع والتطبيقات عند اتصالك بالإنترنت. تجده أدناه مع ما يستطيع أي موقع قراءته من متصفحك.",
+      "checking": "جارٍ التحقق…",
+      "notDetected": "لم يُكتشف",
+      "copyLabel": "انسخ عنوان {family}",
+      "seenBySite": "كما يراه هذا الموقع",
+      "seenByBrowser": "كما يبلّغ عنه متصفحك عبر WebRTC",
+      "otherAddress": "يبلّغ متصفحك أيضًا عن العنوان {ip}. إذا كنت تستخدم VPN، فإن <link>اختبار تسرّب IP</link> يبيّن ما إذا كان هذا العنوان يتسرّب خارجه.",
+      "country": "الدولة",
+      "reverseDns": "DNS العكسي (PTR)",
+      "noPtr": "لا يوجد سجل PTR",
+      "browserHeading": "ما يخبر به متصفحك المواقع",
+      "browser": "المتصفح",
+      "os": "نظام التشغيل",
+      "userAgent": "وكيل المستخدم (User agent)",
+      "acceptLanguage": "ترويسة Accept-Language",
+      "timeZone": "المنطقة الزمنية",
+      "browserLanguages": "لغات المتصفح",
+      "notReported": "غير مُبلَّغ عنه",
+      "moreHeading": "فحوص أخرى لاتصالك",
+      "ipLeakTest": "اختبار تسرّب IP",
+      "ipLeakTestText": "يقارن هذا العنوان بالعناوين التي يكشفها WebRTC، للتأكد من أن الـVPN يخفي عنوانك الحقيقي.",
+      "privacy": "لا تحفظ هذه الصفحة عنوانك ولا تحتفظ بسجل لعمليات البحث، ولا تحمّل أي نصوص برمجية للتحليلات أو الإعلانات. يجري استعلام DNS العكسي عبر محلّل DNS الخاص بخادمنا. وللعثور على عنوانك في إصدار IP الآخر، يسأل متصفحك خادم STUN العام التابع لـGoogle، كما يفعل في مكالمات الفيديو.",
+      "schema": {
+        "toolName": "ما هو عنوان IP الخاص بي",
+        "toolDescription": "أداة مجانية تعرض عنوان IPv4 وIPv6 العام الخاص بك واسم DNS العكسي له وما يخبر به متصفحك المواقع."
+      }
     }
   },
   "fa": {
@@ -9057,6 +9295,7 @@
       "privacy": "سیاست حفظ حریم خصوصی",
       "whitePaper": "وایت‌پیپر",
       "servers": "سرورها",
+      "whatIsMyIp": "آی پی من",
       "vpnFor": "وی‌پی‌ان برای هر دستگاه",
       "vpnForCountry": "وی‌پی‌ان در هر کشور",
       "ipLeakTest": "تست نشت IP",
@@ -9300,6 +9539,10 @@
       }
     },
     "Metadata": {
+      "whatIsMyIp": {
+        "title": "آی پی من چیست؟ دیدن IPv4 و IPv6 | Duality VPN",
+        "description": "آی پی عمومی خود را فوراً ببینید: IPv4 و IPv6، DNS معکوس، مرورگر و منطقه زمانی. با یک کلیک کپی کنید. ما نشانی شما را ذخیره نمی‌کنیم."
+      },
       "abuse": {
         "title": "گزارش تخلف | Duality VPN",
         "description": "تخلف یا نقض حق نشر در شبکه Duality VPN را گزارش کنید. جزئیات فعالیت مشکوک یا محتوای متخلف را برای ما بفرستید."
@@ -10037,6 +10280,35 @@
       "delivered": "پیام فرستاده شد",
       "notConfigured": "ارسال پیکربندی نشده است",
       "failed": "ارسال ناموفق بود"
+    },
+    "WhatIsMyIp": {
+      "title": "آی پی من چیست؟",
+      "intro": "آی پی عمومی نشانی‌ای است که سایت‌ها و برنامه‌ها هنگام اتصال شما به اینترنت می‌بینند. آی پی شما را در ادامه می‌بینید، همراه با اطلاعاتی که هر سایتی می‌تواند از مرورگرتان بخواند.",
+      "checking": "در حال بررسی…",
+      "notDetected": "شناسایی نشد",
+      "copyLabel": "کپی نشانی {family}",
+      "seenBySite": "همان‌طور که این سایت می‌بیند",
+      "seenByBrowser": "گزارش مرورگر شما از طریق WebRTC",
+      "otherAddress": "مرورگر شما نشانی {ip} را هم گزارش می‌کند. اگر از VPN استفاده می‌کنید، <link>تست نشت IP</link> نشان می‌دهد که آیا این نشانی بیرون از VPN دیده می‌شود یا نه.",
+      "country": "کشور",
+      "reverseDns": "DNS معکوس (PTR)",
+      "noPtr": "رکورد PTR ندارد",
+      "browserHeading": "آنچه مرورگر شما به سایت‌ها می‌گوید",
+      "browser": "مرورگر",
+      "os": "سیستم‌عامل",
+      "userAgent": "User agent",
+      "acceptLanguage": "هدر Accept-Language",
+      "timeZone": "منطقه زمانی",
+      "browserLanguages": "زبان‌های مرورگر",
+      "notReported": "گزارش نشده",
+      "moreHeading": "بررسی‌های بیشتر برای اتصال شما",
+      "ipLeakTest": "تست نشت IP",
+      "ipLeakTestText": "این نشانی را با نشانی‌هایی که WebRTC فاش می‌کند مقایسه می‌کند تا مطمئن شوید VPN نشانی واقعی شما را پنهان می‌کند.",
+      "privacy": "این صفحه نشانی شما را ذخیره نمی‌کند، فهرستی از جست‌وجوها نگه نمی‌دارد و هیچ اسکریپت آمار یا تبلیغاتی بارگذاری نمی‌کند. جست‌وجوی DNS معکوس از طریق ریزالور DNS سرور ما انجام می‌شود. برای پیدا کردن نشانی شما در نسخهٔ دیگر IP، مرورگرتان از سرور STUN عمومی گوگل می‌پرسد، همان کاری که در تماس تصویری می‌کند.",
+      "schema": {
+        "toolName": "آی پی من",
+        "toolDescription": "ابزاری رایگان که نشانی IPv4 و IPv6 عمومی شما، نام DNS معکوس آن و آنچه مرورگرتان به سایت‌ها می‌گوید را نشان می‌دهد."
+      }
     }
   }
 }

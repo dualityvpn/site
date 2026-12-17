@@ -7,6 +7,7 @@ import { getRequestPagePath, localizedUrl } from '@/lib/seo/urls';
 
 type PageKey =
   | 'abuse'
+  | 'whatIsMyIp'
   | 'whitePaper'
   | 'privacy'
   | 'routing'

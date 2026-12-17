@@ -11,10 +11,16 @@ import { locales, rtlLocales } from '@/i18n/locales';
 // No Google Tag Manager (and its cookie banner) under these paths. Account pages are left out
 // because their URLs carry sign-in codes, checkout session ids and account data.
 const ACCOUNT_PATHS = ['/auth', '/signin', '/registration', '/restore-password', '/profile', '/success', '/delete_account'];
+// The address tool shows the visitor's IP address and says it loads no analytics.
+const UNTAGGED_TOOL_PATHS = ['/tools/what-is-my-ip'];
 const NO_TAG_PATHS = [
   '/legal',
   ...ACCOUNT_PATHS,
-  ...locales.flatMap((l) => [`/${l}/legal`, `/${l}${MINI_APP_PATH}`, ...ACCOUNT_PATHS.map((p) => `/${l}${p}`)]),
+  ...locales.flatMap((l) => [
+    `/${l}/legal`,
+    `/${l}${MINI_APP_PATH}`,
+    ...[...ACCOUNT_PATHS, ...UNTAGGED_TOOL_PATHS].map((p) => `/${l}${p}`),
+  ]),
 ];
 
 export const metadata: Metadata = {
