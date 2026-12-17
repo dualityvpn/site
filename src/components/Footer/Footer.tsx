@@ -6,20 +6,28 @@ import clsx from 'clsx';
 import FooterLink from '@/components/Footer/FooterLink';
 import TitleBlurredText from '@/components/TitleBlurredText/TitleBlurredText';
 import LanguageSelector from '@/components/LanguageSelector/LanguageSelector';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { TELEGRAM_BOT_URL } from '@/lib/config/config';
 import type { LandingKind } from '@/data/landing-pages';
+import type { LandingLink } from '@/lib/landing/content';
+import { canonicalLocale } from '@/i18n/page-text-locales';
 
 type Props = {
   /** The hubs of the landing pages that have pages: none without the private assets (lib/landing/content.ts). */
   landingHubs: readonly LandingKind[];
   /** /partners is published (lib/partners/content.ts): the footer links to it. */
   partners: boolean;
+  /** The landing page the texts of this locale feature (featuredLanding in lib/landing/content.ts), if any. */
+  featuredLanding?: LandingLink;
 };
 
-const Footer = ({ landingHubs, partners }: Props) => {
+const Footer = ({ landingHubs, partners, featuredLanding }: Props) => {
   const t = useTranslations('Footer');
+  const locale = useLocale();
   const hasHub = (kind: LandingKind) => landingHubs.includes(kind);
+  // A page written in fewer languages (page-text-locales) is linked in the language it is written in,
+  // not as its copy under this locale that shows the English text.
+  const textLocale = (path: string) => canonicalLocale(locale, path);
 
   return (
     <footer className={styles.footer}>
@@ -43,6 +51,7 @@ const Footer = ({ landingHubs, partners }: Props) => {
             <FooterLink href={'/servers'}>{t('servers')}</FooterLink>
             {hasHub('vpn-for') && <FooterLink href={'/vpn-for'}>{t('vpnFor')}</FooterLink>}
             {hasHub('vpn-for-country') && <FooterLink href={'/vpn-for-country'}>{t('vpnForCountry')}</FooterLink>}
+            {featuredLanding && <FooterLink href={featuredLanding.path}>{featuredLanding.label}</FooterLink>}
             {TELEGRAM_BOT_URL && <FooterLink href={TELEGRAM_BOT_URL}>{t('telegram')}</FooterLink>}
           </div>
 
@@ -52,14 +61,41 @@ const Footer = ({ landingHubs, partners }: Props) => {
             <FooterLink href={'/contact-us'}>{t('contactUs')}</FooterLink>
             <FooterLink href={'/abuse'}>{t('abuse')}</FooterLink>
             <FooterLink href={'/tools/ip-leak-test'}>{t('ipLeakTest')}</FooterLink>
-            <FooterLink href={'/press'}>{t('press')}</FooterLink>
-            {partners && <FooterLink href={'/partners'}>{t('partners')}</FooterLink>}
+            <FooterLink
+              href={'/press'}
+              locale={textLocale('/press')}
+            >
+              {t('press')}
+            </FooterLink>
+            {partners && (
+              <FooterLink
+                href={'/partners'}
+                locale={textLocale('/partners')}
+              >
+                {t('partners')}
+              </FooterLink>
+            )}
           </div>
 
           <div className={clsx(shared.flex, shared.column, styles.linksContainer)}>
-            <FooterLink href={'/tos'}>{t('tos')}</FooterLink>
-            <FooterLink href={'/privacy'}>{t('privacy')}</FooterLink>
-            <FooterLink href={'/white-paper'}>{t('whitePaper')}</FooterLink>
+            <FooterLink
+              href={'/tos'}
+              locale={textLocale('/tos')}
+            >
+              {t('tos')}
+            </FooterLink>
+            <FooterLink
+              href={'/privacy'}
+              locale={textLocale('/privacy')}
+            >
+              {t('privacy')}
+            </FooterLink>
+            <FooterLink
+              href={'/white-paper'}
+              locale={textLocale('/white-paper')}
+            >
+              {t('whitePaper')}
+            </FooterLink>
             <LanguageSelector />
           </div>
 

@@ -65,7 +65,10 @@ export default async function LandingHub({ kind, locale }: Props) {
             </li>
           ))}
         </ul>
-        <NextSteps ui={ui} />
+        <NextSteps
+          ui={ui}
+          locale={textLocale}
+        />
       </article>
       <script
         type="application/ld+json"
