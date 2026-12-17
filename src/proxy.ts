@@ -1,5 +1,6 @@
 import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
+import { serverCountryRedirect } from './data/server-locations';
 import { NextRequest, NextResponse } from 'next/server';
 
 const intlMiddleware = createMiddleware(routing);
@@ -14,6 +15,7 @@ const SECTION_FIRST_PAGE: Record<string, string> = {
 const SECTION_INDEX = new RegExp(
   `^(?:/(${routing.locales.join('|')}))?/(${Object.keys(SECTION_FIRST_PAGE).join('|')})/?$`,
 );
+const SERVER_COUNTRY = new RegExp(`^(?:/(${routing.locales.join('|')}))?/servers/([^/]+)/?$`);
 
 export default function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -39,6 +41,15 @@ export default function proxy(request: NextRequest) {
   if (sectionIndex) {
     const locale = sectionIndex[1] ?? routing.defaultLocale;
     return NextResponse.redirect(new URL(`/${locale}${SECTION_FIRST_PAGE[sectionIndex[2]]}`, request.url), 308);
+  }
+
+  // The pages of one server country were folded into /servers: each goes to its row there for good,
+  // in one step, with or without a locale prefix (data/server-locations.ts).
+  const serverCountry = SERVER_COUNTRY.exec(pathname);
+  const serverTarget = serverCountry && serverCountryRedirect(serverCountry[2]);
+  if (serverCountry && serverTarget) {
+    const locale = serverCountry[1] ?? routing.defaultLocale;
+    return NextResponse.redirect(new URL(`/${locale}${serverTarget}`, request.url), 308);
   }
 
   // Content pages without a locale prefix go to the default locale for good. next-intl would
