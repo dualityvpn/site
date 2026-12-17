@@ -7,6 +7,7 @@ import { getPostLocales } from '@/lib/blog/getPostBySlug';
 import { SERVER_LOCATIONS } from '@/data/server-locations';
 import { landingPageLocales, landingPath } from '@/data/landing-pages';
 import { landingUpdated, publishedLandingKinds, publishedLandingPages } from '@/lib/landing/content';
+import { getLandingStatus, landingModified } from '@/lib/landing/status';
 import { isPartnersPublished, isPartnerTermsPublished } from '@/lib/partners/content';
 import { isCreatorsPublished } from '@/lib/creators/content';
 import { isRouterGuidePublished } from '@/lib/router/content';
@@ -95,8 +96,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const landingEntries = publishedLandingPages().flatMap((page) => {
     const path = landingPath(page);
     const pageLocales = landingPageLocales(page);
+    const status = getLandingStatus(page);
     return pageLocales.map((locale) => {
-      const updated = landingUpdated(page, locale);
+      const updated = landingModified(landingUpdated(page, locale), status);
       return {
         url: localizedUrl(locale, path),
         ...(updated ? { lastModified: new Date(updated) } : {}),
