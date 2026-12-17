@@ -9,6 +9,7 @@ import { getLandingStatus, landingModified } from '@/lib/landing/status';
 import { isPartnersPublished, isPartnerTermsPublished } from '@/lib/partners/content';
 import { isCreatorsPublished } from '@/lib/creators/content';
 import { isRouterGuidePublished } from '@/lib/router/content';
+import { isBusinessPublished } from '@/lib/business/content';
 import { localizedUrl } from '@/lib/seo/urls';
 import { DNS_LEAK_TEST_ENABLED, DNS_LEAK_TEST_PATH, IP_LEAK_TEST_PATH, WHAT_IS_MY_IP_PATH } from '@/data/tools';
 
@@ -52,6 +53,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(isCreatorsPublished() ? [{ path: '/creators', priority: 0.5, changefreq: 'monthly' as const }] : []),
     // The router guide once its text is in place (lib/router/content.ts)
     ...(isRouterGuidePublished() ? [{ path: '/router', priority: 0.6, changefreq: 'monthly' as const }] : []),
+    // The page for companies once its text is in place, under the locales it is written in (lib/business/content.ts)
+    ...(isBusinessPublished() ? [{ path: '/business', priority: 0.5, changefreq: 'monthly' as const }] : []),
   ];
 
   // A page is listed only under the locales that have its own text (see page-text-locales).

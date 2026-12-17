@@ -18,11 +18,13 @@ type Props = {
   landingHubs: readonly LandingKind[];
   /** /partners is published (lib/partners/content.ts): the footer links to it. */
   partners: boolean;
+  /** /business is published (lib/business/content.ts): the footer links to it. */
+  business: boolean;
   /** The landing page the texts of this locale feature (featuredLanding in lib/landing/content.ts), if any. */
   featuredLanding?: LandingLink;
 };
 
-const Footer = ({ landingHubs, partners, featuredLanding }: Props) => {
+const Footer = ({ landingHubs, partners, business, featuredLanding }: Props) => {
   const t = useTranslations('Footer');
   const locale = useLocale();
   const hasHub = (kind: LandingKind) => landingHubs.includes(kind);
@@ -76,6 +78,14 @@ const Footer = ({ landingHubs, partners, featuredLanding }: Props) => {
                 locale={textLocale('/partners')}
               >
                 {t('partners')}
+              </FooterLink>
+            )}
+            {business && (
+              <FooterLink
+                href={'/business'}
+                locale={textLocale('/business')}
+              >
+                {t('business')}
               </FooterLink>
             )}
           </div>

@@ -101,6 +101,9 @@ public/robots.txt
 # The router guide's text (/router): not in this repository, put in place by deps/fetch.sh.
 # There is no stand-in: without the assets repository the page answers 404.
 /content/router/
+# The text of the page for companies (/business): not in this repository, put in place by deps/fetch.sh.
+# There is no stand-in: without the assets repository the page answers 404.
+/content/business/
 # The text of the server locations page (/servers): not in this repository, put in place by
 # deps/fetch.sh. There is no stand-in: without the assets repository the page shows the bare list.
 /content/servers/
