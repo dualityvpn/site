@@ -11,6 +11,12 @@ export const SOURCE_CODE_URL = 'https://github.com/dualityvpn';
 
 export const SUPPORT_EMAIL = publicEnv.NEXT_PUBLIC_SUPPORT_EMAIL;
 
+/**
+ * The API of the DNS leak test service (node repository, cmd/dnsleak), no trailing slash. Unset: the
+ * DNS leak test is not built (its page answers 404, the sitemap and the links leave it out).
+ */
+export const DNS_LEAK_API_URL = publicEnv.NEXT_PUBLIC_DNS_LEAK_API_URL?.replace(/\/+$/, '');
+
 /** Developer of the apps as the stores name it: the account deletion page names it. */
 export const APP_DEVELOPER = publicEnv.NEXT_PUBLIC_APP_DEVELOPER;
 

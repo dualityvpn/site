@@ -247,6 +247,7 @@
       "vpnFor": "VPN by device",
       "vpnForCountry": "VPN by country",
       "ipLeakTest": "IP leak test",
+      "dnsLeakTest": "DNS leak test",
       "press": "Press",
       "telegram": "Open in Telegram",
       "partners": "Start earning with us"
@@ -533,6 +534,14 @@
         "social": {
           "title": "Free IP Leak Test — Duality VPN",
           "description": "Check what IP address, country, and WebRTC information your browser is leaking."
+        }
+      },
+      "dnsLeakTest": {
+        "title": "DNS Leak Test: See Which DNS Servers You Use | Duality VPN",
+        "description": "Free DNS leak test. See which DNS servers look up sites for you and whose networks they belong to, to check that your VPN keeps DNS queries inside the tunnel. No signup.",
+        "social": {
+          "title": "DNS Leak Test — Duality VPN",
+          "description": "See which DNS servers look up sites for you, with their network and country."
         }
       }
     },
@@ -1268,6 +1277,7 @@
       "howWebrtcText": "The page opens a hidden WebRTC peer connection, and the browser asks a public STUN server (Google’s, stun.l.google.com) for its candidate addresses. They can reveal local network IPs and, in some setups, a public IP that is reachable outside your VPN tunnel.",
       "meaningHeading": "What a leak means",
       "meaningText": "If you are not using a VPN, both checks show your real public IP, which is normal. If you <em>are</em> using a VPN, a leak is when WebRTC shows the address your provider gives you, the one you see with the VPN off. A different address is not always that: some VPN apps, Duality VPN among them, send connections through several servers of the same country, so the page and WebRTC can see two different VPN addresses. This test cannot tell the two cases apart for you; comparing with your address without the VPN does.",
+      "related": "Check which DNS servers you use: <link>DNS leak test</link>.",
       "storage": "We do not store the IP, the user-agent or the test results. The endpoint answers with <code>Cache-Control: no-store</code>.",
       "schema": {
         "toolName": "IP Leak Test",
@@ -1278,6 +1288,42 @@
         "howAnswer": "Two checks run in parallel. The first asks our server which public IP your request came from. The second uses the WebRTC API in your browser to list the addresses it can be reached at. If WebRTC shows the address your internet provider gives you while the VPN is on, your browser leaks outside the VPN tunnel.",
         "storeQuestion": "Do you store the IP I tested with?",
         "storeAnswer": "No. The IP is read from the request headers, sent back to your browser and not stored. The endpoint answers with Cache-Control: no-store."
+      }
+    },
+    "DnsLeakTest": {
+      "title": "DNS Leak Test",
+      "intro": "See which DNS servers look up site names for you and whose networks they belong to. With a VPN on, they should be your VPN's servers or a DNS service you chose, not your internet provider's.",
+      "resolversHeading": "DNS servers your browser uses",
+      "checking": "Looking up the test names…",
+      "noResolvers": "No DNS server reached the test. A content blocker or the browser itself may have stopped the lookups; run the test again.",
+      "resolverDetail": "{network} · {asn} · {country}",
+      "unknown": "unknown",
+      "readTitle": "How to read the result",
+      "readText": "Each line is a server that looked up the test names for you. If your VPN is on and one of them belongs to your internet provider, your DNS queries go around the VPN: that is a DNS leak. What you should see are your VPN's servers or those of the DNS service it uses. Without a VPN, your provider's servers are normal.",
+      "error": "Could not run the test. Check your connection and run it again.",
+      "running": "Running…",
+      "runAgain": "Run again",
+      "howHeading": "How this test works",
+      "howStepCreate": "The page asks our test service for a new test and gets a few one-time names in a domain whose name server is ours.",
+      "howStepLookup": "Your browser looks up each name. No cache has seen them before, so the DNS server your device or browser uses has to ask our name server, which notes that server's address.",
+      "howStepResult": "The page asks the service which servers came and shows each one with its network and country. The names have no address, so your browser connects nowhere else.",
+      "faqHeading": "Questions",
+      "storage": "The test service keeps the DNS server addresses of a test in memory for five minutes and does not record your IP address.",
+      "attribution": "Country and network data: <link>IP Geolocation by DB-IP</link>.",
+      "related": "Check your public IP and WebRTC too: <link>IP leak test</link>.",
+      "schema": {
+        "toolName": "DNS Leak Test",
+        "toolDescription": "Free browser-based tool that shows which DNS servers resolve site names for you, with their network and country.",
+        "leakQuestion": "What is a DNS leak?",
+        "leakAnswer": "Before your browser opens a site, it asks a DNS server to turn the site's name into an address. A DNS leak is when those lookups go to your internet provider's DNS server while a VPN is on. The provider then sees which sites you open, even though the traffic itself goes through the VPN.",
+        "howQuestion": "How does this DNS leak test work?",
+        "howAnswer": "Your browser looks up several one-time names whose name server is ours. The DNS servers that do these lookups for you have to ask our server, which notes their addresses for this test. The page then lists them with the network and country they belong to.",
+        "dohQuestion": "Why do I see Cloudflare, Google or another DNS service?",
+        "dohAnswer": "Your browser or device may use secure DNS (DNS over HTTPS), or your router or VPN may send lookups to a public DNS service. The test shows the servers that actually did the lookups, wherever they are set.",
+        "fixQuestion": "How do I fix a DNS leak?",
+        "fixAnswer": "Turn on your VPN app's DNS protection if it has one, and check that the VPN covers the whole device and not only some apps. Turn off DNS settings that go around the VPN, such as a DNS server set by hand on the network adapter. Then run the test again.",
+        "storeQuestion": "Do you store the results?",
+        "storeAnswer": "The service keeps the addresses of the DNS servers seen for a test in memory for five minutes, so that the page can read them, and then deletes them. It does not record your IP address and writes nothing to disk or to logs."
       }
     },
     "Auth": {
@@ -1700,6 +1746,7 @@
       "vpnFor": "VPN por dispositivo",
       "vpnForCountry": "VPN por país",
       "ipLeakTest": "Test de fugas de IP",
+      "dnsLeakTest": "Test de fugas de DNS",
       "press": "Prensa",
       "telegram": "Abrir en Telegram",
       "partners": "Empieza a ganar con nosotros"
@@ -1986,6 +2033,14 @@
         "social": {
           "title": "Test de fugas de IP gratis — Duality VPN",
           "description": "Comprueba qué dirección IP, qué país y qué datos de WebRTC deja ver tu navegador."
+        }
+      },
+      "dnsLeakTest": {
+        "title": "Test de fugas de DNS: qué servidores DNS usas | Duality VPN",
+        "description": "Test de fugas de DNS gratuito. Mira qué servidores DNS buscan los sitios por ti y a qué redes pertenecen, para comprobar que tu VPN mantiene las consultas DNS dentro del túnel. Sin registro.",
+        "social": {
+          "title": "Test de fugas de DNS — Duality VPN",
+          "description": "Mira qué servidores DNS buscan los sitios por ti, con su red y su país."
         }
       }
     },
@@ -2495,6 +2550,7 @@
       "howWebrtcText": "La página abre una conexión WebRTC oculta y el navegador pide sus direcciones candidatas a un servidor STUN público (el de Google, stun.l.google.com). Pueden revelar IP de tu red local y, en algunas configuraciones, una IP pública accesible fuera del túnel de la VPN.",
       "meaningHeading": "Qué significa una fuga",
       "meaningText": "Si no usas una VPN, las dos comprobaciones muestran tu IP pública real, y es lo normal. Si <em>sí</em> usas una VPN, hay fuga cuando WebRTC muestra la dirección que te da tu proveedor, la que ves con la VPN apagada. Una dirección distinta no siempre es eso: algunas apps de VPN, entre ellas Duality VPN, envían las conexiones por varios servidores del mismo país, así que la página y WebRTC pueden ver dos direcciones distintas de la VPN. Este test no puede distinguir los dos casos por ti; compararlas con tu dirección sin VPN sí.",
+      "related": "Mira qué servidores DNS usas: <link>test de fugas de DNS</link>.",
       "storage": "No guardamos la IP, el user-agent ni los resultados del test. El endpoint responde con <code>Cache-Control: no-store</code>.",
       "schema": {
         "toolName": "Test de fugas de IP",
@@ -2505,6 +2561,42 @@
         "howAnswer": "Se hacen dos comprobaciones a la vez. La primera pregunta a nuestro servidor desde qué IP pública llegó tu petición. La segunda usa la API WebRTC de tu navegador para listar las direcciones en las que se te puede alcanzar. Si WebRTC muestra la dirección que te da tu proveedor de internet con la VPN activada, tu navegador tiene una fuga fuera del túnel de la VPN.",
         "storeQuestion": "¿Guardan la IP con la que hice el test?",
         "storeAnswer": "No. La IP se lee de las cabeceras de la petición, se envía a tu navegador y no se guarda. El endpoint responde con Cache-Control: no-store."
+      }
+    },
+    "DnsLeakTest": {
+      "title": "Test de fugas de DNS",
+      "intro": "Mira qué servidores DNS buscan los nombres de los sitios por ti y a qué redes pertenecen. Con una VPN activada, deberían ser los servidores de tu VPN o un servicio DNS que hayas elegido, no los de tu proveedor de internet.",
+      "resolversHeading": "Servidores DNS que usa tu navegador",
+      "checking": "Consultando los nombres de prueba…",
+      "noResolvers": "Ningún servidor DNS llegó al test. Puede que un bloqueador de contenido o el propio navegador haya detenido las consultas; vuelve a hacer el test.",
+      "resolverDetail": "{network} · {asn} · {country}",
+      "unknown": "desconocido",
+      "readTitle": "Cómo leer el resultado",
+      "readText": "Cada línea es un servidor que consultó los nombres de prueba por ti. Si la VPN está activada y uno de ellos es de tu proveedor de internet, tus consultas DNS salen por fuera de la VPN: eso es una fuga de DNS. Lo que deberías ver son servidores de tu VPN o del servicio DNS que usa. Sin VPN, es normal ver los de tu proveedor.",
+      "error": "No se pudo hacer el test. Revisa tu conexión y vuelve a intentarlo.",
+      "running": "En curso…",
+      "runAgain": "Repetir",
+      "howHeading": "Cómo funciona este test",
+      "howStepCreate": "La página pide a nuestro servicio un test nuevo y recibe unos cuantos nombres de un solo uso en un dominio cuyo servidor de nombres es nuestro.",
+      "howStepLookup": "Tu navegador consulta cada nombre. Ninguna caché los ha visto antes, así que el servidor DNS que usa tu dispositivo o tu navegador tiene que preguntar a nuestro servidor de nombres, que anota la dirección de ese servidor.",
+      "howStepResult": "La página pregunta al servicio qué servidores llegaron y muestra cada uno con su red y su país. Los nombres no tienen dirección, así que tu navegador no se conecta a ningún otro sitio.",
+      "faqHeading": "Preguntas frecuentes",
+      "storage": "El servicio de test guarda en memoria las direcciones de los servidores DNS de un test durante cinco minutos y no registra tu dirección IP.",
+      "attribution": "Datos de país y red: <link>IP Geolocation by DB-IP</link>.",
+      "related": "Comprueba también tu IP pública y WebRTC: <link>test de fugas de IP</link>.",
+      "schema": {
+        "toolName": "Test de fugas de DNS",
+        "toolDescription": "Herramienta gratuita en el navegador que muestra qué servidores DNS resuelven los nombres de los sitios por ti, con su red y su país.",
+        "leakQuestion": "¿Qué es una fuga de DNS?",
+        "leakAnswer": "Antes de abrir un sitio, tu navegador pide a un servidor DNS que convierta su nombre en una dirección. Hay una fuga de DNS cuando esas consultas van al servidor DNS de tu proveedor de internet mientras la VPN está activada. El proveedor ve entonces qué sitios abres, aunque el tráfico en sí pase por la VPN.",
+        "howQuestion": "¿Cómo funciona este test de fugas de DNS?",
+        "howAnswer": "Tu navegador consulta varios nombres de un solo uso cuyo servidor de nombres es nuestro. Los servidores DNS que hacen esas consultas por ti tienen que preguntar a nuestro servidor, que anota sus direcciones para este test. Después la página los muestra con la red y el país a los que pertenecen.",
+        "dohQuestion": "¿Por qué veo Cloudflare, Google u otro servicio DNS?",
+        "dohAnswer": "Puede que tu navegador o tu dispositivo use DNS seguro (DNS over HTTPS), o que tu router o tu VPN envíe las consultas a un servicio DNS público. El test muestra los servidores que de verdad hicieron las consultas, estén configurados donde estén.",
+        "fixQuestion": "¿Cómo se corrige una fuga de DNS?",
+        "fixAnswer": "Activa la protección de DNS de tu app de VPN, si la tiene, y comprueba que la VPN protege el dispositivo entero y no se limita a algunas apps. Desactiva los ajustes de DNS que pasan por fuera de la VPN, como un servidor DNS configurado a mano en el adaptador de red. Después repite el test.",
+        "storeQuestion": "¿Guardan los resultados?",
+        "storeAnswer": "El servicio guarda en memoria durante cinco minutos las direcciones de los servidores DNS de cada test, para que la página pueda leerlas, y luego las borra. No registra tu dirección IP y no escribe nada en disco ni en registros."
       }
     },
     "Auth": {
@@ -2927,6 +3019,7 @@
       "vpnFor": "VPN por dispositivo",
       "vpnForCountry": "VPN por país",
       "ipLeakTest": "Teste de fugas de IP",
+      "dnsLeakTest": "Teste de fugas de DNS",
       "press": "Imprensa",
       "telegram": "Abrir no Telegram",
       "partners": "Comece a ganhar conosco"
@@ -3213,6 +3306,14 @@
         "social": {
           "title": "Teste de fugas de IP grátis — Duality VPN",
           "description": "Vê que endereço IP, que país e que dados do WebRTC o teu navegador deixa escapar."
+        }
+      },
+      "dnsLeakTest": {
+        "title": "Teste de fugas de DNS: que servidores DNS usas",
+        "description": "Teste de fugas de DNS gratuito. Vê que servidores DNS procuram os sites por ti e a que redes pertencem, para confirmar que a tua VPN mantém as consultas DNS dentro do túnel. Sem registo.",
+        "social": {
+          "title": "Teste de fugas de DNS — Duality VPN",
+          "description": "Vê que servidores DNS procuram os sites por ti, com a rede e o país de cada um."
         }
       }
     },
@@ -3722,6 +3823,7 @@
       "howWebrtcText": "A página abre uma ligação WebRTC oculta e o navegador pede os seus endereços candidatos a um servidor STUN público (o da Google, stun.l.google.com). Estes podem revelar IPs da tua rede local e, em algumas configurações, um IP público acessível por fora do túnel da VPN.",
       "meaningHeading": "O que significa uma fuga",
       "meaningText": "Se não usas uma VPN, as duas verificações mostram o teu IP público real, o que é normal. Se <em>usas</em> uma VPN, há fuga quando o WebRTC mostra o endereço que o teu fornecedor te dá, o que vês com a VPN desligada. Um endereço diferente nem sempre é isso: algumas apps de VPN, entre elas a Duality VPN, enviam as ligações por vários servidores do mesmo país, por isso a página e o WebRTC podem ver dois endereços diferentes da VPN. Este teste não consegue distinguir os dois casos por ti; compará-los com o teu endereço sem VPN consegue.",
+      "related": "Vê que servidores DNS usas: <link>teste de fugas de DNS</link>.",
       "storage": "Não guardamos o IP, o user-agent nem os resultados do teste. O endpoint responde com <code>Cache-Control: no-store</code>.",
       "schema": {
         "toolName": "Teste de fugas de IP",
@@ -3732,6 +3834,42 @@
         "howAnswer": "São feitas duas verificações em paralelo. A primeira pergunta ao nosso servidor de que IP público veio o teu pedido. A segunda usa a API WebRTC do teu navegador para listar os endereços em que podes ser alcançado. Se o WebRTC mostrar o endereço que o teu fornecedor de internet te dá com a VPN ligada, o teu navegador tem uma fuga por fora do túnel da VPN.",
         "storeQuestion": "Guardam o IP com que fiz o teste?",
         "storeAnswer": "Não. O IP é lido dos cabeçalhos do pedido, enviado ao teu navegador e não é guardado. O endpoint responde com Cache-Control: no-store."
+      }
+    },
+    "DnsLeakTest": {
+      "title": "Teste de fugas de DNS",
+      "intro": "Vê que servidores DNS procuram os nomes dos sites por ti e a que redes pertencem. Com uma VPN ligada, devem ser os servidores da tua VPN ou um serviço DNS que escolheste, e não os do teu fornecedor de internet.",
+      "resolversHeading": "Servidores DNS que o teu navegador usa",
+      "checking": "A consultar os nomes de teste…",
+      "noResolvers": "Nenhum servidor DNS chegou ao teste. Um bloqueador de conteúdos ou o próprio navegador pode ter parado as consultas; repete o teste.",
+      "resolverDetail": "{network} · {asn} · {country}",
+      "unknown": "desconhecido",
+      "readTitle": "Como ler o resultado",
+      "readText": "Cada linha é um servidor que consultou os nomes de teste por ti. Se a VPN estiver ligada e um deles for do teu fornecedor de internet, as tuas consultas DNS passam ao lado da VPN: isso é uma fuga de DNS. O que deves ver são servidores da tua VPN ou do serviço DNS que ela usa. Sem VPN, é normal ver os do teu fornecedor.",
+      "error": "Não foi possível fazer o teste. Verifica a tua ligação e tenta outra vez.",
+      "running": "A correr…",
+      "runAgain": "Repetir",
+      "howHeading": "Como funciona este teste",
+      "howStepCreate": "A página pede um teste novo ao nosso serviço e recebe alguns nomes de uso único num domínio cujo servidor de nomes é nosso.",
+      "howStepLookup": "O teu navegador consulta cada nome. Nenhuma cache os viu antes, por isso o servidor DNS que o teu dispositivo ou navegador usa tem de perguntar ao nosso servidor de nomes, que regista o endereço desse servidor.",
+      "howStepResult": "A página pergunta ao serviço que servidores chegaram e mostra cada um com a sua rede e o seu país. Os nomes não têm endereço, por isso o teu navegador não se liga a mais nada.",
+      "faqHeading": "Perguntas frequentes",
+      "storage": "O serviço de teste guarda em memória os endereços dos servidores DNS de um teste durante cinco minutos e não regista o teu endereço IP.",
+      "attribution": "Dados de país e rede: <link>IP Geolocation by DB-IP</link>.",
+      "related": "Verifica também o teu IP público e o WebRTC: <link>teste de fugas de IP</link>.",
+      "schema": {
+        "toolName": "Teste de fugas de DNS",
+        "toolDescription": "Ferramenta gratuita no navegador que mostra que servidores DNS resolvem os nomes dos sites por ti, com a sua rede e o seu país.",
+        "leakQuestion": "O que é uma fuga de DNS?",
+        "leakAnswer": "Antes de abrir um site, o navegador pede a um servidor DNS que converta o nome do site num endereço. Há uma fuga de DNS quando essas consultas vão para o servidor DNS do teu fornecedor de internet com a VPN ligada. O fornecedor fica então a saber que sites abres, mesmo que o tráfego em si passe pela VPN.",
+        "howQuestion": "Como funciona este teste de fugas de DNS?",
+        "howAnswer": "O teu navegador consulta vários nomes de uso único cujo servidor de nomes é nosso. Os servidores DNS que fazem essas consultas por ti têm de perguntar ao nosso servidor, que regista os endereços deles para este teste. Depois a página mostra-os com a rede e o país a que pertencem.",
+        "dohQuestion": "Porque é que vejo a Cloudflare, a Google ou outro serviço DNS?",
+        "dohAnswer": "O teu navegador ou dispositivo pode usar DNS seguro (DNS over HTTPS), ou o teu router ou a tua VPN podem enviar as consultas para um serviço DNS público. O teste mostra os servidores que fizeram de facto as consultas, seja onde for que estejam configurados.",
+        "fixQuestion": "Como corrijo uma fuga de DNS?",
+        "fixAnswer": "Ativa a proteção de DNS da tua app de VPN, se existir, e confirma que a VPN cobre o dispositivo inteiro e não só algumas apps. Desativa definições de DNS que passam ao lado da VPN, como um servidor DNS configurado à mão no adaptador de rede. Depois repete o teste.",
+        "storeQuestion": "Guardam os resultados?",
+        "storeAnswer": "O serviço guarda em memória, durante cinco minutos, os endereços dos servidores DNS de cada teste, para a página os poder ler, e depois apaga-os. Não regista o teu endereço IP e não escreve nada em disco nem em registos."
       }
     },
     "Auth": {
@@ -4152,6 +4290,7 @@
       "vpnFor": "VPN для устройств",
       "vpnForCountry": "VPN по странам",
       "ipLeakTest": "Проверка утечки IP",
+      "dnsLeakTest": "Проверка утечки DNS",
       "press": "Пресса",
       "telegram": "Открыть в Telegram",
       "partners": "Зарабатывайте с нами"
@@ -4438,6 +4577,14 @@
         "social": {
           "title": "Бесплатная проверка утечки IP — Duality VPN",
           "description": "Посмотрите, какой IP-адрес, какую страну и какие данные WebRTC выдаёт ваш браузер."
+        }
+      },
+      "dnsLeakTest": {
+        "title": "Проверка утечки DNS онлайн | Duality VPN",
+        "description": "Бесплатная проверка утечки DNS. Узнайте, какие DNS-серверы ищут адреса сайтов для вас и каким сетям они принадлежат, чтобы убедиться, что VPN не выпускает DNS-запросы из туннеля. Без регистрации.",
+        "social": {
+          "title": "Проверка утечки DNS — Duality VPN",
+          "description": "Какие DNS-серверы ищут адреса сайтов для вас: сеть и страна каждого."
         }
       }
     },
@@ -4947,6 +5094,7 @@
       "howWebrtcText": "Страница открывает скрытое WebRTC-соединение, и браузер запрашивает свои адреса-кандидаты у публичного STUN-сервера (сервера Google, stun.l.google.com). Среди них могут оказаться IP вашей локальной сети, а при некоторых настройках — публичный IP, доступный в обход туннеля VPN.",
       "meaningHeading": "Что значит утечка",
       "meaningText": "Если вы не пользуетесь VPN, обе проверки покажут ваш настоящий публичный IP, и это нормально. Если вы <em>пользуетесь</em> VPN, утечка — это когда WebRTC показывает адрес от вашего провайдера, тот, что у вас при выключенном VPN. Другой адрес не всегда означает утечку: некоторые VPN-приложения, в том числе Duality VPN, пускают соединения через несколько серверов одной страны, поэтому страница и WebRTC могут увидеть два разных адреса VPN. Проверка не может различить эти случаи за вас; это можно сделать, сравнив их с вашим адресом без VPN.",
+      "related": "Узнайте, какими DNS-серверами вы пользуетесь: <link>проверка утечки DNS</link>.",
       "storage": "Мы не храним IP, user-agent и результаты проверки. Адрес отвечает с заголовком <code>Cache-Control: no-store</code>.",
       "schema": {
         "toolName": "Проверка утечки IP",
@@ -4957,6 +5105,42 @@
         "howAnswer": "Одновременно идут две проверки. Первая спрашивает у нашего сервера, с какого публичного IP пришёл ваш запрос. Вторая через API WebRTC в браузере перечисляет адреса, по которым до вас можно достучаться. Если при включённом VPN WebRTC показывает адрес от вашего интернет-провайдера, браузер выдаёт его в обход туннеля VPN.",
         "storeQuestion": "Вы храните IP, с которым я проходил проверку?",
         "storeAnswer": "Нет. IP читается из заголовков запроса, отправляется обратно в ваш браузер и не сохраняется. Адрес отвечает с заголовком Cache-Control: no-store."
+      }
+    },
+    "DnsLeakTest": {
+      "title": "Проверка утечки DNS",
+      "intro": "Узнайте, какие DNS-серверы ищут адреса сайтов для вас и каким сетям они принадлежат. При включённом VPN это должны быть серверы вашего VPN или выбранного вами DNS-сервиса, а не серверы вашего провайдера.",
+      "resolversHeading": "DNS-серверы, которыми пользуется ваш браузер",
+      "checking": "Запрашиваем тестовые имена…",
+      "noResolvers": "Ни один DNS-сервер не дошёл до проверки. Возможно, запросы остановил блокировщик контента или сам браузер; запустите проверку ещё раз.",
+      "resolverDetail": "{network} · {asn} · {country}",
+      "unknown": "неизвестно",
+      "readTitle": "Как читать результат",
+      "readText": "Каждая строка — сервер, который запросил тестовые имена за вас. Если VPN включён, а один из серверов принадлежит вашему провайдеру, DNS-запросы идут в обход VPN: это и есть утечка DNS. В списке должны быть серверы вашего VPN или DNS-сервиса, которым он пользуется. Без VPN серверы провайдера в списке — это нормально.",
+      "error": "Не удалось выполнить проверку. Проверьте подключение и запустите её ещё раз.",
+      "running": "Проверяем…",
+      "runAgain": "Проверить ещё раз",
+      "howHeading": "Как работает проверка",
+      "howStepCreate": "Страница запрашивает у нашего сервиса новую проверку и получает несколько одноразовых имён в домене, сервер имён которого наш.",
+      "howStepLookup": "Браузер запрашивает каждое имя. Ни в одном кэше их ещё нет, поэтому DNS-сервер, которым пользуется ваше устройство или браузер, должен спросить наш сервер имён, а тот записывает адрес этого DNS-сервера.",
+      "howStepResult": "Страница спрашивает у сервиса, какие серверы к нему обратились, и показывает каждый с его сетью и страной. У имён нет адреса, поэтому браузер больше никуда не подключается.",
+      "faqHeading": "Вопросы и ответы",
+      "storage": "Сервис проверки держит адреса DNS-серверов проверки в памяти пять минут и не записывает ваш IP-адрес.",
+      "attribution": "Данные о стране и сети: <link>IP Geolocation by DB-IP</link>.",
+      "related": "Проверьте и свой публичный IP и WebRTC: <link>проверка утечки IP</link>.",
+      "schema": {
+        "toolName": "Проверка утечки DNS",
+        "toolDescription": "Бесплатный инструмент в браузере: показывает, какие DNS-серверы определяют адреса сайтов для вас, с их сетью и страной.",
+        "leakQuestion": "Что такое утечка DNS?",
+        "leakAnswer": "Прежде чем открыть сайт, браузер просит DNS-сервер найти адрес по его имени. Утечка DNS — это когда при включённом VPN такие запросы уходят на DNS-сервер вашего провайдера. Тогда провайдер видит, какие сайты вы открываете, хотя сам трафик идёт через VPN.",
+        "howQuestion": "Как работает эта проверка утечки DNS?",
+        "howAnswer": "Браузер запрашивает несколько одноразовых имён, сервер имён которых наш. DNS-серверы, которые выполняют запросы за вас, должны обратиться к нашему серверу, и он записывает их адреса для этой проверки. Затем страница показывает их вместе с сетью и страной, которым они принадлежат.",
+        "dohQuestion": "Почему я вижу Cloudflare, Google или другой DNS-сервис?",
+        "dohAnswer": "Ваш браузер или устройство может пользоваться защищённым DNS (DNS over HTTPS), а роутер или VPN — отправлять запросы в публичный DNS-сервис. Проверка показывает серверы, которые на самом деле выполнили запросы, где бы они ни были настроены.",
+        "fixQuestion": "Как устранить утечку DNS?",
+        "fixAnswer": "Включите защиту DNS в приложении VPN, если она там есть, и убедитесь, что VPN охватывает всё устройство, а не только отдельные приложения. Отключите настройки DNS, которые работают мимо VPN, например DNS-сервер, вручную указанный в настройках сетевого адаптера. Затем повторите проверку.",
+        "storeQuestion": "Вы храните результаты?",
+        "storeAnswer": "Сервис держит адреса DNS-серверов каждой проверки в памяти пять минут, чтобы страница могла их прочитать, а затем удаляет. Ваш IP-адрес он не записывает и ничего не пишет ни на диск, ни в журналы."
       }
     },
     "Auth": {
@@ -5379,6 +5563,7 @@
       "vpnFor": "Cihaza göre VPN",
       "vpnForCountry": "Ülkeye göre VPN",
       "ipLeakTest": "IP sızıntı testi",
+      "dnsLeakTest": "DNS sızıntı testi",
       "press": "Basın",
       "telegram": "Telegram'da aç",
       "partners": "Bizimle kazanmaya başlayın"
@@ -5665,6 +5850,14 @@
         "social": {
           "title": "Ücretsiz IP sızıntı testi — Duality VPN",
           "description": "Tarayıcınızın hangi IP adresini, hangi ülkeyi ve hangi WebRTC bilgilerini sızdırdığını görün."
+        }
+      },
+      "dnsLeakTest": {
+        "title": "DNS sızıntı testi: hangi DNS sunucularını kullanıyorsunuz",
+        "description": "Ücretsiz DNS sızıntı testi. Site adlarını sizin için hangi DNS sunucularının çözdüğünü ve hangi ağlara ait olduklarını görün, VPN'inizin DNS sorgularını tünelin içinde tuttuğunu kontrol edin. Kayıt gerekmez.",
+        "social": {
+          "title": "DNS sızıntı testi — Duality VPN",
+          "description": "Site adlarını sizin için çözen DNS sunucularını ağı ve ülkesiyle görün."
         }
       }
     },
@@ -6174,6 +6367,7 @@
       "howWebrtcText": "Sayfa gizli bir WebRTC bağlantısı açar ve tarayıcı aday adreslerini herkese açık bir STUN sunucusuna (Google'ınkine, stun.l.google.com) sorar. Bu adresler yerel ağ IP'lerinizi ve bazı yapılandırmalarda VPN tünelinin dışından erişilebilen genel bir IP'yi açığa çıkarabilir.",
       "meaningHeading": "Sızıntı ne demek",
       "meaningText": "VPN kullanmıyorsanız iki kontrol de gerçek genel IP'nizi gösterir; bu normaldir. VPN <em>kullanıyorsanız</em>, sızıntı WebRTC'nin internet sağlayıcınızın verdiği adresi, yani VPN kapalıyken gördüğünüz adresi göstermesidir. Farklı bir adres her zaman bu demek değildir: Duality VPN dahil bazı VPN uygulamaları bağlantıları aynı ülkedeki birkaç sunucudan geçirir, bu yüzden sayfa ve WebRTC iki farklı VPN adresi görebilir. Bu test iki durumu sizin yerinize ayırt edemez; VPN'siz adresinizle karşılaştırmak ayırt eder.",
+      "related": "Hangi DNS sunucularını kullandığınızı görün: <link>DNS sızıntı testi</link>.",
       "storage": "IP'yi, user-agent bilgisini ve test sonuçlarını saklamayız. Uç nokta <code>Cache-Control: no-store</code> ile yanıt verir.",
       "schema": {
         "toolName": "IP sızıntı testi",
@@ -6184,6 +6378,42 @@
         "howAnswer": "İki kontrol aynı anda yapılır. İlki sunucumuza isteğinizin hangi genel IP'den geldiğini sorar. İkincisi tarayıcınızdaki WebRTC API'si ile size ulaşılabilecek adresleri listeler. VPN açıkken WebRTC internet sağlayıcınızın verdiği adresi gösteriyorsa, tarayıcınız VPN tünelinin dışından sızdırıyordur.",
         "storeQuestion": "Test ettiğim IP'yi saklıyor musunuz?",
         "storeAnswer": "Hayır. IP istek başlıklarından okunur, tarayıcınıza geri gönderilir ve saklanmaz. Uç nokta Cache-Control: no-store ile yanıt verir."
+      }
+    },
+    "DnsLeakTest": {
+      "title": "DNS sızıntı testi",
+      "intro": "Site adlarını sizin için hangi DNS sunucularının çözdüğünü ve bu sunucuların hangi ağlara ait olduğunu görün. VPN açıkken bunlar internet sağlayıcınızın değil, VPN'inizin ya da seçtiğiniz bir DNS hizmetinin sunucuları olmalıdır.",
+      "resolversHeading": "Tarayıcınızın kullandığı DNS sunucuları",
+      "checking": "Test adları sorgulanıyor…",
+      "noResolvers": "Teste hiçbir DNS sunucusu ulaşmadı. Sorguları bir içerik engelleyici ya da tarayıcının kendisi durdurmuş olabilir; testi yeniden çalıştırın.",
+      "resolverDetail": "{network} · {asn} · {country}",
+      "unknown": "bilinmiyor",
+      "readTitle": "Sonuç nasıl okunur",
+      "readText": "Her satır, test adlarını sizin yerinize sorgulayan bir sunucudur. VPN açıkken bunlardan biri internet sağlayıcınıza aitse DNS sorgularınız VPN'in dışından gidiyor demektir: buna DNS sızıntısı denir. Görmeniz gereken, VPN'inizin ya da onun kullandığı DNS hizmetinin sunucularıdır. VPN olmadan sağlayıcınızın sunucularını görmeniz normaldir.",
+      "error": "Test çalıştırılamadı. Bağlantınızı kontrol edip yeniden deneyin.",
+      "running": "Çalışıyor…",
+      "runAgain": "Yeniden çalıştır",
+      "howHeading": "Bu test nasıl çalışır",
+      "howStepCreate": "Sayfa, test hizmetimizden yeni bir test ister ve ad sunucusu bize ait bir alan adında tek kullanımlık birkaç ad alır.",
+      "howStepLookup": "Tarayıcınız her adı sorgular. Bu adlar daha önce hiçbir önbelleğe girmediği için cihazınızın ya da tarayıcınızın kullandığı DNS sunucusu ad sunucumuza sormak zorunda kalır; ad sunucumuz da o sunucunun adresini not eder.",
+      "howStepResult": "Sayfa, hangi sunucuların geldiğini hizmete sorar ve her birini ağı ve ülkesiyle gösterir. Adların bir adresi olmadığı için tarayıcınız başka hiçbir yere bağlanmaz.",
+      "faqHeading": "Sık sorulan sorular",
+      "storage": "Test hizmeti bir testin DNS sunucusu adreslerini beş dakika boyunca bellekte tutar ve IP adresinizi kaydetmez.",
+      "attribution": "Ülke ve ağ verileri: <link>IP Geolocation by DB-IP</link>.",
+      "related": "Herkese açık IP adresinizi ve WebRTC'yi de kontrol edin: <link>IP sızıntı testi</link>.",
+      "schema": {
+        "toolName": "DNS sızıntı testi",
+        "toolDescription": "Site adlarını sizin için hangi DNS sunucularının çözdüğünü, ağı ve ülkesiyle gösteren ücretsiz tarayıcı aracı.",
+        "leakQuestion": "DNS sızıntısı nedir?",
+        "leakAnswer": "Tarayıcınız bir siteyi açmadan önce bir DNS sunucusundan sitenin adını bir adrese çevirmesini ister. VPN açıkken bu sorgular internet sağlayıcınızın DNS sunucusuna gidiyorsa buna DNS sızıntısı denir. Trafiğin kendisi VPN'den geçse de sağlayıcınız hangi siteleri açtığınızı görür.",
+        "howQuestion": "Bu DNS sızıntı testi nasıl çalışır?",
+        "howAnswer": "Tarayıcınız, ad sunucusu bize ait tek kullanımlık birkaç adı sorgular. Bu sorguları sizin için yapan DNS sunucuları bizim sunucumuza sormak zorundadır; sunucumuz da bu test için onların adreslerini not eder. Ardından sayfa onları ait oldukları ağ ve ülkeyle birlikte listeler.",
+        "dohQuestion": "Neden Cloudflare, Google ya da başka bir DNS hizmeti görüyorum?",
+        "dohAnswer": "Tarayıcınız ya da cihazınız güvenli DNS (DNS over HTTPS) kullanıyor olabilir; yönlendiriciniz ya da VPN'iniz de sorguları herkese açık bir DNS hizmetine gönderiyor olabilir. Test, ayar nerede yapılmış olursa olsun sorguları gerçekten yapan sunucuları gösterir.",
+        "fixQuestion": "DNS sızıntısı nasıl giderilir?",
+        "fixAnswer": "Varsa VPN uygulamanızın DNS korumasını açın ve VPN'in yalnızca bazı uygulamaları değil cihazın tamamını kapsadığını kontrol edin. Ağ bağdaştırıcısına elle girilmiş bir DNS sunucusu gibi VPN'in dışından çalışan DNS ayarlarını kapatın. Sonra testi yeniden çalıştırın.",
+        "storeQuestion": "Sonuçları saklıyor musunuz?",
+        "storeAnswer": "Hizmet, sayfanın okuyabilmesi için her testin DNS sunucusu adreslerini beş dakika boyunca bellekte tutar, sonra siler. IP adresinizi kaydetmez; diske ya da günlüklere hiçbir şey yazmaz."
       }
     },
     "Auth": {
@@ -6606,6 +6836,7 @@
       "vpnFor": "VPN per perangkat",
       "vpnForCountry": "VPN per negara",
       "ipLeakTest": "Tes kebocoran IP",
+      "dnsLeakTest": "Tes kebocoran DNS",
       "press": "Pers",
       "telegram": "Buka di Telegram",
       "partners": "Mulai dapatkan penghasilan bersama kami"
@@ -6892,6 +7123,14 @@
         "social": {
           "title": "Tes kebocoran IP gratis — Duality VPN",
           "description": "Lihat alamat IP, negara, dan informasi WebRTC apa yang dibocorkan browser Anda."
+        }
+      },
+      "dnsLeakTest": {
+        "title": "Tes kebocoran DNS: cek server DNS Anda | Duality VPN",
+        "description": "Tes kebocoran DNS gratis. Lihat server DNS mana yang mencari alamat situs untuk Anda dan milik jaringan apa, untuk memastikan VPN Anda menjaga kueri DNS tetap di dalam terowongan. Tanpa daftar.",
+        "social": {
+          "title": "Tes kebocoran DNS — Duality VPN",
+          "description": "Lihat server DNS yang mencari alamat situs untuk Anda, beserta jaringan dan negaranya."
         }
       }
     },
@@ -7401,6 +7640,7 @@
       "howWebrtcText": "Halaman membuka koneksi WebRTC tersembunyi, dan browser menanyakan alamat kandidatnya ke server STUN publik (milik Google, stun.l.google.com). Alamat ini bisa mengungkap IP jaringan lokal Anda dan, pada beberapa pengaturan, IP publik yang bisa dijangkau di luar terowongan VPN.",
       "meaningHeading": "Arti kebocoran",
       "meaningText": "Jika Anda tidak memakai VPN, kedua pemeriksaan menunjukkan IP publik asli Anda, dan itu wajar. Jika Anda <em>memakai</em> VPN, kebocoran terjadi saat WebRTC menunjukkan alamat dari penyedia internet Anda, yaitu alamat yang Anda lihat saat VPN mati. Alamat yang berbeda tidak selalu berarti begitu: beberapa aplikasi VPN, termasuk Duality VPN, mengirim koneksi lewat beberapa server di negara yang sama, sehingga halaman ini dan WebRTC bisa melihat dua alamat VPN yang berbeda. Tes ini tidak bisa membedakan kedua kasus itu untuk Anda; membandingkannya dengan alamat Anda tanpa VPN bisa.",
+      "related": "Lihat server DNS yang Anda pakai: <link>tes kebocoran DNS</link>.",
       "storage": "Kami tidak menyimpan IP, user-agent, maupun hasil tes. Endpoint menjawab dengan <code>Cache-Control: no-store</code>.",
       "schema": {
         "toolName": "Tes kebocoran IP",
@@ -7411,6 +7651,42 @@
         "howAnswer": "Dua pemeriksaan berjalan bersamaan. Yang pertama menanyakan ke server kami dari IP publik mana permintaan Anda datang. Yang kedua memakai API WebRTC di browser Anda untuk mendaftar alamat tempat Anda bisa dijangkau. Jika saat VPN aktif WebRTC menunjukkan alamat dari penyedia internet Anda, browser Anda bocor di luar terowongan VPN.",
         "storeQuestion": "Apakah Anda menyimpan IP yang saya pakai untuk tes?",
         "storeAnswer": "Tidak. IP dibaca dari header permintaan, dikirim kembali ke browser Anda, dan tidak disimpan. Endpoint menjawab dengan Cache-Control: no-store."
+      }
+    },
+    "DnsLeakTest": {
+      "title": "Tes kebocoran DNS",
+      "intro": "Lihat server DNS mana yang mencari alamat situs untuk Anda dan milik jaringan apa. Saat VPN aktif, yang seharusnya terlihat adalah server VPN Anda atau layanan DNS yang Anda pilih, bukan server penyedia internet Anda.",
+      "resolversHeading": "Server DNS yang dipakai browser Anda",
+      "checking": "Mencari nama uji…",
+      "noResolvers": "Tidak ada server DNS yang sampai ke tes. Pemblokir konten atau browser itu sendiri mungkin menghentikan pencariannya; jalankan tes lagi.",
+      "resolverDetail": "{network} · {asn} · {country}",
+      "unknown": "tidak diketahui",
+      "readTitle": "Cara membaca hasilnya",
+      "readText": "Setiap baris adalah server yang mencari nama uji untuk Anda. Jika VPN aktif dan salah satunya milik penyedia internet Anda, kueri DNS Anda lewat di luar VPN: itulah kebocoran DNS. Yang seharusnya terlihat adalah server VPN Anda atau layanan DNS yang dipakainya. Tanpa VPN, server penyedia internet memang wajar muncul.",
+      "error": "Tes tidak dapat dijalankan. Periksa koneksi Anda, lalu coba lagi.",
+      "running": "Berjalan…",
+      "runAgain": "Jalankan lagi",
+      "howHeading": "Cara kerja tes ini",
+      "howStepCreate": "Halaman meminta tes baru ke layanan kami dan menerima beberapa nama sekali pakai di domain yang server namanya milik kami.",
+      "howStepLookup": "Browser Anda mencari setiap nama. Nama-nama itu belum pernah masuk cache mana pun, jadi server DNS yang dipakai perangkat atau browser Anda harus bertanya ke server nama kami, dan server nama kami mencatat alamat server tersebut.",
+      "howStepResult": "Halaman menanyakan ke layanan server mana saja yang datang, lalu menampilkan masing-masing dengan jaringan dan negaranya. Nama-nama itu tidak punya alamat, jadi browser Anda tidak terhubung ke tempat lain.",
+      "faqHeading": "Pertanyaan umum",
+      "storage": "Layanan tes menyimpan alamat server DNS dari sebuah tes di memori selama lima menit dan tidak mencatat alamat IP Anda.",
+      "attribution": "Data negara dan jaringan: <link>IP Geolocation by DB-IP</link>.",
+      "related": "Cek juga IP publik dan WebRTC Anda: <link>tes kebocoran IP</link>.",
+      "schema": {
+        "toolName": "Tes kebocoran DNS",
+        "toolDescription": "Alat gratis di browser yang menunjukkan server DNS mana yang mencari alamat situs untuk Anda, beserta jaringan dan negaranya.",
+        "leakQuestion": "Apa itu kebocoran DNS?",
+        "leakAnswer": "Sebelum membuka situs, browser meminta server DNS mengubah nama situs menjadi alamat. Kebocoran DNS terjadi saat kueri itu dikirim ke server DNS penyedia internet Anda padahal VPN sedang aktif. Penyedia lalu bisa melihat situs mana yang Anda buka, meski lalu lintasnya sendiri lewat VPN.",
+        "howQuestion": "Bagaimana tes kebocoran DNS ini bekerja?",
+        "howAnswer": "Browser Anda mencari beberapa nama sekali pakai yang server namanya milik kami. Server DNS yang melakukan pencarian itu untuk Anda harus bertanya ke server kami, yang mencatat alamat mereka untuk tes ini. Lalu halaman menampilkannya beserta jaringan dan negara asalnya.",
+        "dohQuestion": "Kenapa yang muncul Cloudflare, Google, atau layanan DNS lain?",
+        "dohAnswer": "Browser atau perangkat Anda mungkin memakai DNS aman (DNS over HTTPS), atau router maupun VPN Anda mengirim kueri ke layanan DNS publik. Tes ini menampilkan server yang benar-benar melakukan pencarian, di mana pun pengaturannya dibuat.",
+        "fixQuestion": "Bagaimana cara mengatasi kebocoran DNS?",
+        "fixAnswer": "Aktifkan perlindungan DNS di aplikasi VPN Anda jika ada, dan pastikan VPN mencakup seluruh perangkat, bukan hanya beberapa aplikasi. Matikan pengaturan DNS yang berjalan di luar VPN, misalnya server DNS yang diisi manual di adaptor jaringan. Setelah itu jalankan tes lagi.",
+        "storeQuestion": "Apakah hasilnya disimpan?",
+        "storeAnswer": "Layanan menyimpan alamat server DNS dari setiap tes di memori selama lima menit agar halaman bisa membacanya, lalu menghapusnya. Layanan tidak mencatat alamat IP Anda dan tidak menulis apa pun ke disk atau log."
       }
     },
     "Auth": {
@@ -7833,6 +8109,7 @@
       "vpnFor": "VPN حسب الجهاز",
       "vpnForCountry": "VPN حسب البلد",
       "ipLeakTest": "اختبار تسرّب IP",
+      "dnsLeakTest": "اختبار تسرّب DNS",
       "press": "الصحافة",
       "telegram": "افتح في Telegram",
       "partners": "ابدأ الربح معنا"
@@ -8119,6 +8396,14 @@
         "social": {
           "title": "اختبار تسرّب IP مجاني — Duality VPN",
           "description": "اعرف أي عنوان IP وأي بلد وأي معلومات WebRTC يكشفها متصفحك."
+        }
+      },
+      "dnsLeakTest": {
+        "title": "اختبار تسرّب DNS مجانًا | Duality VPN",
+        "description": "اختبار مجاني لتسرّب DNS. اعرف أيّ خوادم DNS تبحث عن عناوين المواقع نيابةً عنك وإلى أيّ شبكات تنتمي، لتتأكّد أن الـVPN يُبقي استعلامات DNS داخل النفق. دون تسجيل.",
+        "social": {
+          "title": "اختبار تسرّب DNS — Duality VPN",
+          "description": "اعرف خوادم DNS التي تبحث عن المواقع نيابةً عنك، مع شبكة كلٍّ منها وبلده."
         }
       }
     },
@@ -8628,6 +8913,7 @@
       "howWebrtcText": "تفتح الصفحة اتصال WebRTC مخفيًا، فيطلب المتصفح عناوينه المرشّحة من خادم STUN عام (خادم Google‏ stun.l.google.com). قد تكشف هذه العناوين عناوين شبكتك المحلية، وفي بعض الإعدادات عنوانًا عامًا يمكن الوصول إليه خارج نفق الـVPN.",
       "meaningHeading": "ما معنى التسرّب",
       "meaningText": "إن كنت لا تستخدم VPN، فسيُظهر الفحصان عنوانك العام الحقيقي، وهذا طبيعي. أما إن <em>كنت</em> تستخدم VPN، فالتسرّب هو أن يُظهر WebRTC العنوان الذي يمنحك إياه مزوّد الإنترنت، أي العنوان الذي تراه والـVPN متوقف. والعنوان المختلف لا يعني ذلك دائمًا: بعض تطبيقات VPN، ومنها Duality VPN، تمرّر الاتصالات عبر عدة خوادم في البلد نفسه، فقد ترى الصفحة وWebRTC عنوانين مختلفين للـVPN. لا يستطيع هذا الاختبار التمييز بين الحالتين نيابةً عنك، لكن مقارنتهما بعنوانك من دون VPN تكفي لذلك.",
+      "related": "اعرف خوادم DNS التي تستخدمها: <link>اختبار تسرّب DNS</link>.",
       "storage": "لا نحفظ عنوان IP ولا الـuser-agent ولا نتائج الاختبار. وتردّ النقطة بالترويسة <code>Cache-Control: no-store</code>.",
       "schema": {
         "toolName": "اختبار تسرّب IP",
@@ -8638,6 +8924,42 @@
         "howAnswer": "يجري فحصان في الوقت نفسه. الأول يسأل خادمنا عن عنوان IP العام الذي جاء منه طلبك. والثاني يستخدم واجهة WebRTC في متصفحك لسرد العناوين التي يمكن الوصول إليك عبرها. فإن أظهر WebRTC العنوان الذي يمنحك إياه مزوّد الإنترنت والـVPN يعمل، فمتصفحك يسرّب عنوانك خارج نفق الـVPN.",
         "storeQuestion": "هل تحفظون عنوان IP الذي أجريت به الاختبار؟",
         "storeAnswer": "لا. يُقرأ العنوان من ترويسات الطلب ويُعاد إلى متصفحك ولا يُحفظ. وتردّ النقطة بالترويسة Cache-Control: no-store."
+      }
+    },
+    "DnsLeakTest": {
+      "title": "اختبار تسرّب DNS",
+      "intro": "اعرف أيّ خوادم DNS تبحث عن عناوين المواقع نيابةً عنك وإلى أيّ شبكات تنتمي. عند تشغيل الـVPN ينبغي أن تكون خوادم الـVPN الذي تستخدمه أو خدمة DNS اخترتها، لا خوادم مزوّد الإنترنت.",
+      "resolversHeading": "خوادم DNS التي يستخدمها متصفحك",
+      "checking": "جارٍ الاستعلام عن أسماء الاختبار…",
+      "noResolvers": "لم يصل أيّ خادم DNS إلى الاختبار. ربما أوقف مانع المحتوى أو المتصفح نفسه الاستعلامات؛ أعد الاختبار.",
+      "resolverDetail": "{network} · {asn} · {country}",
+      "unknown": "غير معروف",
+      "readTitle": "كيف تقرأ النتيجة",
+      "readText": "كل سطر خادمٌ استعلم عن أسماء الاختبار نيابةً عنك. إذا كان الـVPN يعمل وكان أحدها تابعًا لمزوّد الإنترنت، فاستعلامات DNS تمرّ خارج الـVPN، وهذا هو تسرّب DNS. ما ينبغي أن تراه هو خوادم الـVPN أو خدمة DNS التي يستخدمها. أما دون VPN فظهور خوادم المزوّد أمر طبيعي.",
+      "error": "تعذّر إجراء الاختبار. تحقّق من اتصالك ثم أعد المحاولة.",
+      "running": "جارٍ الاختبار…",
+      "runAgain": "أعد الاختبار",
+      "howHeading": "كيف يعمل هذا الاختبار",
+      "howStepCreate": "تطلب الصفحة اختبارًا جديدًا من خدمتنا وتتلقّى بضعة أسماء تُستخدم مرة واحدة في نطاقٍ خادمُ أسمائه لنا.",
+      "howStepLookup": "يستعلم متصفحك عن كل اسم. لم يمرّ أيٌّ منها بذاكرة تخزين مؤقت من قبل، فيضطر خادم DNS الذي يستخدمه جهازك أو متصفحك إلى سؤال خادم أسمائنا، فيسجّل خادمنا عنوان ذلك الخادم.",
+      "howStepResult": "تسأل الصفحة الخدمة عن الخوادم التي وصلت إليها، وتعرض كلًّا منها مع شبكته وبلده. ليس لهذه الأسماء عنوان، فلا يتصل متصفحك بأيّ مكان آخر.",
+      "faqHeading": "أسئلة شائعة",
+      "storage": "تحتفظ خدمة الاختبار بعناوين خوادم DNS للاختبار في الذاكرة خمس دقائق، ولا تسجّل عنوان IP الخاص بك.",
+      "attribution": "بيانات البلد والشبكة: <link>IP Geolocation by DB-IP</link>.",
+      "related": "افحص أيضًا عنوان IP العام وWebRTC: <link>اختبار تسرّب IP</link>.",
+      "schema": {
+        "toolName": "اختبار تسرّب DNS",
+        "toolDescription": "أداة مجانية في المتصفح تعرض خوادم DNS التي تحلّ أسماء المواقع نيابةً عنك، مع شبكة كلٍّ منها وبلده.",
+        "leakQuestion": "ما هو تسرّب DNS؟",
+        "leakAnswer": "قبل أن يفتح متصفحك موقعًا، يطلب من خادم DNS تحويل اسم الموقع إلى عنوان. يحدث تسرّب DNS عندما تذهب هذه الاستعلامات إلى خادم DNS لدى مزوّد الإنترنت بينما الـVPN يعمل. عندها يرى المزوّد المواقع التي تفتحها، مع أن حركة البيانات نفسها تمرّ عبر الـVPN.",
+        "howQuestion": "كيف يعمل اختبار تسرّب DNS هذا؟",
+        "howAnswer": "يستعلم متصفحك عن عدة أسماء تُستخدم مرة واحدة، خادمُ أسمائها لنا. تضطر خوادم DNS التي تنفّذ هذه الاستعلامات نيابةً عنك إلى سؤال خادمنا، فيسجّل عناوينها لهذا الاختبار. ثم تعرضها الصفحة مع الشبكة والبلد اللذين تنتمي إليهما.",
+        "dohQuestion": "لماذا أرى Cloudflare أو Google أو خدمة DNS أخرى؟",
+        "dohAnswer": "قد يستخدم متصفحك أو جهازك DNS الآمن (DNS over HTTPS)، أو قد يرسل الراوتر أو الـVPN الاستعلامات إلى خدمة DNS عامة. يعرض الاختبار الخوادم التي نفّذت الاستعلامات فعلًا، أينما كان إعدادها.",
+        "fixQuestion": "كيف أصلح تسرّب DNS؟",
+        "fixAnswer": "فعّل حماية DNS في تطبيق الـVPN إن وُجدت، وتأكّد أن الـVPN يشمل الجهاز كله لا بعض التطبيقات فقط. أوقف إعدادات DNS التي تعمل خارج الـVPN، مثل خادم DNS مضبوط يدويًا في إعدادات محوّل الشبكة. ثم أعد الاختبار.",
+        "storeQuestion": "هل تحفظون النتائج؟",
+        "storeAnswer": "تحتفظ الخدمة بعناوين خوادم DNS لكل اختبار في الذاكرة خمس دقائق كي تقرأها الصفحة، ثم تحذفها. لا تسجّل عنوان IP الخاص بك، ولا تكتب شيئًا على القرص أو في السجلات."
       }
     },
     "Auth": {
@@ -9060,6 +9382,7 @@
       "vpnFor": "وی‌پی‌ان برای هر دستگاه",
       "vpnForCountry": "وی‌پی‌ان در هر کشور",
       "ipLeakTest": "تست نشت IP",
+      "dnsLeakTest": "تست نشت DNS",
       "press": "رسانه‌ها",
       "telegram": "باز کردن در Telegram",
       "partners": "با ما درآمد کسب کنید"
@@ -9346,6 +9669,14 @@
         "social": {
           "title": "تست رایگان نشت IP — Duality VPN",
           "description": "ببینید مرورگرتان کدام نشانی IP، کدام کشور و چه اطلاعاتی از WebRTC را لو می‌دهد."
+        }
+      },
+      "dnsLeakTest": {
+        "title": "تست رایگان نشت DNS | Duality VPN",
+        "description": "تست رایگان نشت DNS. ببینید کدام سرورهای DNS نشانی سایت‌ها را برای شما پیدا می‌کنند و متعلق به کدام شبکه‌ها هستند، تا مطمئن شوید VPN درخواست‌های DNS را داخل تونل نگه می‌دارد. بدون ثبت‌نام.",
+        "social": {
+          "title": "تست نشت DNS — Duality VPN",
+          "description": "سرورهای DNS که نشانی سایت‌ها را برای شما پیدا می‌کنند، همراه با شبکه و کشور هر کدام."
         }
       }
     },
@@ -9855,6 +10186,7 @@
       "howWebrtcText": "صفحه یک اتصال پنهان WebRTC باز می‌کند و مرورگر نشانی‌های نامزد خود را از یک سرور STUN عمومی (سرور Google، یعنی stun.l.google.com) می‌پرسد. این نشانی‌ها ممکن است IPهای شبکهٔ محلی شما و در برخی تنظیمات، IP عمومی‌ای را نشان دهند که بیرون از تونل VPN در دسترس است.",
       "meaningHeading": "نشت یعنی چه",
       "meaningText": "اگر از VPN استفاده نمی‌کنید، هر دو بررسی IP عمومی واقعی شما را نشان می‌دهند و این طبیعی است. اگر از VPN <em>استفاده می‌کنید</em>، نشت یعنی WebRTC نشانی‌ای را نشان دهد که اینترنت‌دهنده به شما داده است، همان نشانی‌ای که با VPN خاموش می‌بینید. نشانی متفاوت همیشه به این معنا نیست: برخی برنامه‌های VPN، از جمله Duality VPN، اتصال‌ها را از چند سرورِ یک کشور عبور می‌دهند، پس این صفحه و WebRTC ممکن است دو نشانی متفاوتِ VPN را ببینند. این تست نمی‌تواند این دو حالت را برای شما از هم جدا کند؛ مقایسه با نشانی‌تان بدون VPN می‌تواند.",
+      "related": "ببینید از کدام سرورهای DNS استفاده می‌کنید: <link>تست نشت DNS</link>.",
       "storage": "IP، user-agent و نتایج تست را ذخیره نمی‌کنیم. این نقطه با سرآیند <code>Cache-Control: no-store</code> پاسخ می‌دهد.",
       "schema": {
         "toolName": "تست نشت IP",
@@ -9865,6 +10197,42 @@
         "howAnswer": "دو بررسی هم‌زمان انجام می‌شود. اولی از سرور ما می‌پرسد درخواست شما از کدام IP عمومی آمده است. دومی با API مربوط به WebRTC در مرورگر، نشانی‌هایی را که از راه آن‌ها می‌شود به شما رسید فهرست می‌کند. اگر وقتی VPN روشن است WebRTC نشانی اینترنت‌دهندهٔ شما را نشان دهد، مرورگرتان بیرون از تونل VPN نشت دارد.",
         "storeQuestion": "آیا IP که با آن تست کردم را ذخیره می‌کنید؟",
         "storeAnswer": "نه. IP از سرآیندهای درخواست خوانده می‌شود، به مرورگر شما برگردانده می‌شود و ذخیره نمی‌شود. این نقطه با سرآیند Cache-Control: no-store پاسخ می‌دهد."
+      }
+    },
+    "DnsLeakTest": {
+      "title": "تست نشت DNS",
+      "intro": "ببینید کدام سرورهای DNS نشانی سایت‌ها را برای شما پیدا می‌کنند و متعلق به کدام شبکه‌ها هستند. وقتی VPN روشن است، این‌ها باید سرورهای VPN شما یا یک سرویس DNS انتخابی خودتان باشند، نه سرورهای ارائه‌دهندهٔ اینترنت.",
+      "resolversHeading": "سرورهای DNS که مرورگر شما از آن‌ها استفاده می‌کند",
+      "checking": "در حال جست‌وجوی نام‌های آزمایشی…",
+      "noResolvers": "هیچ سرور DNS به تست نرسید. شاید یک مسدودکنندهٔ محتوا یا خود مرورگر جلوی درخواست‌ها را گرفته باشد؛ تست را دوباره اجرا کنید.",
+      "resolverDetail": "{network} · {asn} · {country}",
+      "unknown": "نامشخص",
+      "readTitle": "نتیجه را چطور بخوانیم",
+      "readText": "هر سطر سروری است که نام‌های آزمایشی را به‌جای شما جست‌وجو کرده است. اگر VPN روشن است و یکی از آن‌ها متعلق به ارائه‌دهندهٔ اینترنت شماست، درخواست‌های DNS بیرون از VPN می‌روند؛ این یعنی نشت DNS. آنچه باید ببینید سرورهای VPN شما یا سرویس DNS مورد استفادهٔ آن است. بدون VPN، دیدن سرورهای ارائه‌دهنده طبیعی است.",
+      "error": "اجرای تست ممکن نشد. اتصال خود را بررسی کنید و دوباره امتحان کنید.",
+      "running": "در حال اجرا…",
+      "runAgain": "اجرای دوباره",
+      "howHeading": "این تست چطور کار می‌کند",
+      "howStepCreate": "صفحه از سرویس ما یک تست تازه می‌خواهد و چند نام یک‌بارمصرف در دامنه‌ای می‌گیرد که سرور نامش متعلق به ماست.",
+      "howStepLookup": "مرورگر شما هر نام را جست‌وجو می‌کند. این نام‌ها تا به حال در هیچ حافظهٔ نهانی نبوده‌اند، پس سرور DNS که دستگاه یا مرورگر شما از آن استفاده می‌کند باید از سرور نام ما بپرسد، و سرور ما نشانی آن سرور را یادداشت می‌کند.",
+      "howStepResult": "صفحه از سرویس می‌پرسد کدام سرورها سراغش آمده‌اند و هر کدام را با شبکه و کشورش نشان می‌دهد. این نام‌ها نشانی ندارند، پس مرورگر شما به هیچ جای دیگری وصل نمی‌شود.",
+      "faqHeading": "پرسش‌های رایج",
+      "storage": "سرویس تست نشانی سرورهای DNS یک تست را پنج دقیقه در حافظه نگه می‌دارد و نشانی IP شما را ثبت نمی‌کند.",
+      "attribution": "داده‌های کشور و شبکه: <link>IP Geolocation by DB-IP</link>.",
+      "related": "IP عمومی و WebRTC خود را هم بررسی کنید: <link>تست نشت IP</link>.",
+      "schema": {
+        "toolName": "تست نشت DNS",
+        "toolDescription": "ابزار رایگان در مرورگر که نشان می‌دهد کدام سرورهای DNS نام سایت‌ها را برای شما به نشانی تبدیل می‌کنند، همراه با شبکه و کشور هر کدام.",
+        "leakQuestion": "نشت DNS چیست؟",
+        "leakAnswer": "مرورگر پیش از باز کردن هر سایت از یک سرور DNS می‌خواهد نام سایت را به نشانی تبدیل کند. نشت DNS یعنی این درخواست‌ها در حالی که VPN روشن است به سرور DNS ارائه‌دهندهٔ اینترنت شما بروند. در این صورت ارائه‌دهنده می‌بیند چه سایت‌هایی باز می‌کنید، هرچند خود ترافیک از VPN می‌گذرد.",
+        "howQuestion": "این تست نشت DNS چطور کار می‌کند؟",
+        "howAnswer": "مرورگر شما چند نام یک‌بارمصرف را جست‌وجو می‌کند که سرور نامشان متعلق به ماست. سرورهای DNS که این جست‌وجو را برای شما انجام می‌دهند ناچارند از سرور ما بپرسند و سرور ما نشانی آن‌ها را برای همین تست یادداشت می‌کند. سپس صفحه آن‌ها را با شبکه و کشوری که به آن تعلق دارند نشان می‌دهد.",
+        "dohQuestion": "چرا Cloudflare، Google یا سرویس DNS دیگری می‌بینم؟",
+        "dohAnswer": "ممکن است مرورگر یا دستگاه شما از DNS امن (DNS over HTTPS) استفاده کند، یا روتر یا VPN شما درخواست‌ها را به یک سرویس DNS عمومی بفرستد. تست سرورهایی را نشان می‌دهد که واقعاً جست‌وجو را انجام داده‌اند، هر جا که تنظیم شده باشند.",
+        "fixQuestion": "نشت DNS را چطور برطرف کنم؟",
+        "fixAnswer": "اگر برنامهٔ VPN شما محافظت DNS دارد آن را روشن کنید و مطمئن شوید VPN کل دستگاه را پوشش می‌دهد، نه فقط چند برنامه را. تنظیمات DNS را که بیرون از VPN کار می‌کنند خاموش کنید، مثلاً سرور DNS که دستی روی کارت شبکه تنظیم شده است. سپس تست را دوباره اجرا کنید.",
+        "storeQuestion": "آیا نتایج را ذخیره می‌کنید؟",
+        "storeAnswer": "سرویس نشانی سرورهای DNS هر تست را پنج دقیقه در حافظه نگه می‌دارد تا صفحه بتواند آن‌ها را بخواند، و بعد پاکشان می‌کند. نشانی IP شما را ثبت نمی‌کند و چیزی روی دیسک یا در لاگ‌ها نمی‌نویسد."
       }
     },
     "Auth": {
