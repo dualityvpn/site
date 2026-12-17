@@ -1,0 +1,145 @@
+// The page of a leak test (IP, DNS): its layout, result cards, verdict and button.
+
+.article {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 64px 24px 96px;
+  line-height: 1.6;
+}
+
+.title {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.intro {
+  opacity: 0.75;
+  margin-bottom: 1.5rem;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.card {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 1.25rem 1.25rem 1rem;
+  min-width: 0;
+}
+
+.cardHeading {
+  font-size: 1.1rem;
+  margin: 0 0 0.5rem;
+}
+
+.pending {
+  opacity: 0.6;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  // An IPv6 address is longer than a narrow card.
+  overflow-wrap: anywhere;
+}
+
+.address {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+}
+
+.detail {
+  margin: 0;
+  opacity: 0.75;
+  font-size: 0.9rem;
+}
+
+.listLabel {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.list {
+  margin: 0 0 0.75rem 1rem;
+}
+
+.verdict {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border-radius: 12px;
+}
+
+.ok {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.warn {
+  background: rgba(234, 179, 8, 0.14);
+  border: 1px solid rgba(234, 179, 8, 0.45);
+}
+
+.info {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.verdictTitle {
+  font-size: 1.15rem;
+  margin: 0 0 0.35rem;
+}
+
+.verdictText {
+  margin: 0;
+}
+
+.error {
+  color: tomato;
+  margin-top: 1rem;
+}
+
+.actions {
+  margin-top: 1.5rem;
+}
+
+.button {
+  padding: 0.65rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: wait;
+  }
+}
+
+.body {
+  h2 {
+    font-size: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    margin: 1.5rem 0 0.35rem;
+  }
+}
+
+.related {
+  margin-top: 2rem;
+
+  a {
+    text-decoration: underline;
+  }
+}
+
+.note {
+  opacity: 0.7;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}

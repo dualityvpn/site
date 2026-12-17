@@ -10,10 +10,12 @@ const SERVER_ENV = {
   API_BASE_URL: `http://127.0.0.1:${MOCK_API_PORT}/v1`,
 };
 
-// The production build runs without the Windows download, so that both cases are tested:
-// with it on next dev (e2e/config.spec.ts), without it here (e2e/production.spec.ts).
+// The production build runs without the Windows download and without the DNS leak test service,
+// so that both cases are tested: with them on next dev (e2e/config.spec.ts), without them here
+// (e2e/production.spec.ts).
+const WITHOUT_IN_PRODUCTION: readonly string[] = ['NEXT_PUBLIC_WINDOWS_ZIP_URL', 'NEXT_PUBLIC_DNS_LEAK_API_URL'];
 const PRODUCTION_ENV = Object.fromEntries(
-  Object.entries(SERVER_ENV).filter(([name]) => name !== 'NEXT_PUBLIC_WINDOWS_ZIP_URL'),
+  Object.entries(SERVER_ENV).filter(([name]) => !WITHOUT_IN_PRODUCTION.includes(name)),
 );
 
 // e2e/production.spec.ts runs against a production build, every other spec against next dev.

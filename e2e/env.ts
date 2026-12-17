@@ -10,6 +10,7 @@ export const EXAMPLE_ENV = {
   NEXT_PUBLIC_WINDOWS_ZIP_URL: 'https://example.com/downloads/app-windows-x64.zip',
   NEXT_PUBLIC_SIDEQUEST_URL: 'https://example.com/sidequest/app',
   NEXT_PUBLIC_TELEGRAM_BOT_URL: 'https://t.me/example_vpn_bot',
+  NEXT_PUBLIC_DNS_LEAK_API_URL: 'https://example.com/dns-leak-api',
   NEXT_PUBLIC_SUPPORT_EMAIL: 'support@example.com',
   NEXT_PUBLIC_APP_DEVELOPER: 'Example Developer',
   ANDROID_CERT_SHA256:

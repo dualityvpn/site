@@ -88,3 +88,31 @@ test('apple-app-site-association is built from the environment', async ({ reques
   expect(body.applinks.details[0].appID).toBe(env.APPLE_APP_ID);
   expect(body.webcredentials.apps).toEqual([env.APPLE_APP_ID]);
 });
+
+test('the DNS leak test lists the resolvers its service saw, and the IP leak test links to it', async ({ page }) => {
+  const api = env.NEXT_PUBLIC_DNS_LEAK_API_URL;
+  const id = '0123456789abcdef';
+  await page.route(`${api}/v1/tests`, (route) =>
+    route.fulfill({ status: 201, json: { id, hosts: [`p0.${id}.leak.example.com`], expires_in: 300 } }),
+  );
+  // The lookup itself fails, as it does against the real service (the name has no address).
+  await page.route(`https://p0.${id}.leak.example.com/`, (route) => route.abort('namenotresolved'));
+  await page.route(`${api}/v1/tests/${id}`, (route) =>
+    route.fulfill({
+      json: { resolvers: [{ ip: '198.51.100.7', country: 'DE', asn: 64500, organization: 'Example Net' }] },
+    }),
+  );
+
+  await page.goto('/en/tools/dns-leak-test');
+  const main = page.locator('main');
+  await expect(main.getByRole('heading', { level: 1 })).toHaveText('DNS Leak Test');
+  await expect(main.getByText('198.51.100.7')).toBeVisible();
+  await expect(main.getByText('Example Net · AS64500 · Germany')).toBeVisible();
+  await expect(main.getByRole('link', { name: 'IP leak test' })).toHaveAttribute('href', '/en/tools/ip-leak-test');
+
+  await page.goto('/en/tools/ip-leak-test');
+  await expect(page.locator('main').getByRole('link', { name: 'DNS leak test' })).toHaveAttribute(
+    'href',
+    '/en/tools/dns-leak-test',
+  );
+});
