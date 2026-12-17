@@ -17,13 +17,12 @@ export type ServerLocation = {
 };
 
 /**
- * Countries where Duality VPN runs servers today.
- * Used to generate /servers/[country] pages and the /servers index, so a page exists
- * only for a location a user can actually pick in the app.
+ * Countries where Duality VPN runs servers today: the rows of /servers, so the page lists only a
+ * location a user can actually pick in the app.
  *
- * To extend, add an entry here once the node is live. Names and use cases live under
- * ServerPage.countries in i18n/messages.json, which already covers more countries than
- * are listed here. Slug becomes the URL segment.
+ * To extend, add an entry here once the node is live, with its row in the text of /servers
+ * (lib/servers/content.ts). Names live under ServerPage.countries in i18n/messages.json, which
+ * already covers more countries than are listed here. The slug is the row's anchor.
  */
 export const SERVER_LOCATIONS: ServerLocation[] = [
   // Europe
@@ -53,7 +52,7 @@ export const SERVER_LOCATIONS_BY_REGION = SERVER_LOCATIONS.reduce<
 
 /**
  * Countries that had a page until the list was cut to live servers (commit cfa9e47). Their
- * addresses were indexed, so they move to /servers for good; any other unknown slug is a 404.
+ * addresses were indexed, so they move to /servers for good.
  */
 const RETIRED_SERVER_SLUGS: ReadonlySet<string> = new Set([
   'argentina',
@@ -81,10 +80,13 @@ const RETIRED_SERVER_SLUGS: ReadonlySet<string> = new Set([
   'united-arab-emirates',
 ]);
 
-export function isRetiredServerSlug(slug: string): boolean {
-  return RETIRED_SERVER_SLUGS.has(slug);
-}
-
-export function getServerLocationBySlug(slug: string): ServerLocation | undefined {
-  return SERVER_LOCATIONS.find((l) => l.slug === slug);
+/**
+ * Where /servers/<slug>, a page of one country until the countries were folded into /servers, now
+ * leads inside the locale: a live location to its row (/servers#<slug>), a retired one to the list;
+ * undefined for a slug that never had a page.
+ */
+export function serverCountryRedirect(slug: string): string | undefined {
+  if (SERVER_LOCATIONS.some((loc) => loc.slug === slug)) return `/servers#${slug}`;
+  if (RETIRED_SERVER_SLUGS.has(slug)) return '/servers';
+  return undefined;
 }

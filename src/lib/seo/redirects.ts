@@ -1,4 +1,5 @@
 import { defaultLocale, locales } from '@/i18n/locales';
+import { serverCountryRedirect } from '@/data/server-locations';
 
 // The permanent redirects of the proxy (src/proxy.ts), apart from next-intl's. Kept free of
 // Next.js imports so that tests/hreflang.spec.ts checks the sitemap against them.
@@ -11,6 +12,7 @@ const SECTION_FIRST_PAGE: Record<string, string> = {
   legal: '/legal/tos',
 };
 const SECTION_INDEX = new RegExp(`^(?:/(${locales.join('|')}))?/(${Object.keys(SECTION_FIRST_PAGE).join('|')})/?$`);
+const SERVER_COUNTRY = new RegExp(`^(?:/(${locales.join('|')}))?/servers/([^/]+)/?$`);
 
 /**
  * Where a request goes for good (308), relative to the requested URL or absolute; undefined when
@@ -33,6 +35,14 @@ export function permanentRedirect(pathname: string, search: string, host: string
   const sectionIndex = SECTION_INDEX.exec(pathname);
   if (sectionIndex) {
     return `/${sectionIndex[1] ?? defaultLocale}${SECTION_FIRST_PAGE[sectionIndex[2]]}`;
+  }
+
+  // The pages of one server country were folded into /servers: each goes to its row there, in one
+  // step, with or without a locale prefix (data/server-locations.ts).
+  const serverCountry = SERVER_COUNTRY.exec(pathname);
+  const serverTarget = serverCountry && serverCountryRedirect(serverCountry[2]);
+  if (serverCountry && serverTarget) {
+    return `/${serverCountry[1] ?? defaultLocale}${serverTarget}`;
   }
 
   // Content pages without a locale prefix go to the default locale. next-intl would answer 307
