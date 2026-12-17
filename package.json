@@ -14,7 +14,8 @@
     "lint": "npm run check:prices && eslint .",
     "check:prices": "node .github/scripts/check-no-hardcoded-prices.mjs",
     "postbuild": "next-sitemap --config src/next-sitemap.config.js",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:static": "playwright test -c playwright.static.config.ts"
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.16",

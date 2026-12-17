@@ -67,5 +67,9 @@ src/
 ## Scripts & gap
 
 - `dev` (turbopack), `build`, `start`, `lint` (`check:prices` + `eslint .`), `postbuild` (robots.txt, `src/next-sitemap.config.js`).
+- `test:e2e`: Playwright smoke tests (`e2e/`) against next dev and a production build.
+  `test:static`: checks that need no server or browser (`tests/`, `playwright.static.config.ts`), such as the
+  sitemap's hreflang map; they import the code, so what they import stays free of `next-intl/navigation`
+  (data modules take the locales from `i18n/locales`, not `i18n/routing`).
 - **No test setup yet** (no jest/vitest) → add a test runner + a smoke test (tracked in the
   central enforcement doc).
