@@ -1,6 +1,5 @@
 import { MetadataRoute } from 'next';
-import { routing } from '@/i18n/routing';
-import { defaultLocale, type Locale } from '@/i18n/locales';
+import { defaultLocale, locales, type Locale } from '@/i18n/locales';
 import { pageTextLocales } from '@/i18n/page-text-locales';
 import { getAllPosts } from '@/lib/blog/getAllPosts';
 import { getPostLocales } from '@/lib/blog/getPostBySlug';
@@ -63,7 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Blog posts, under the locales each one is written in (a locale without posts of its own lists
   // the English ones, whose addresses there open the English article: no entries for them)
-  const blogEntries = routing.locales.flatMap((locale) =>
+  const blogEntries = locales.flatMap((locale) =>
     getAllPosts(locale)
       .filter((post) => getPostLocales(post.slug).includes(locale))
       .map((post) => {
@@ -79,14 +78,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
 
   // /servers/[country] under every locale
-  const serverEntries = routing.locales.flatMap((locale) =>
+  const serverEntries = locales.flatMap((locale) =>
     SERVER_LOCATIONS.map((loc) => {
       const path = `/servers/${loc.slug}`;
       return {
         url: localizedUrl(locale, path),
         changeFrequency: 'monthly' as const,
         priority: 0.6,
-        alternates: alternates(path, routing.locales),
+        alternates: alternates(path, locales),
       };
     }),
   );
