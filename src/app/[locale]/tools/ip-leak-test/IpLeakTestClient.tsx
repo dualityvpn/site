@@ -2,6 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import clsx from 'clsx';
+import { Link } from '@/i18n/routing';
+import LeakTest from '@/components/LeakTest/LeakTest';
+import ResultCard from '@/components/LeakTest/ResultCard';
+import Verdict from '@/components/LeakTest/Verdict';
+import styles from '@/components/LeakTest/LeakTest.module.scss';
+import { DNS_LEAK_TEST_ENABLED, DNS_LEAK_TEST_PATH } from '@/data/tools';
 
 type WhoamiResponse = {
   ip: string;
@@ -135,143 +142,76 @@ export default function IpLeakTestClient() {
     !!publicIp && publicWebRtc.length > 0 && !publicWebRtc.some((ip) => ip === publicIp) && !rotating;
 
   return (
-    <article
-      style={{
-        maxWidth: 880,
-        margin: '0 auto',
-        padding: '64px 24px 96px',
-        lineHeight: 1.6,
-      }}
-    >
-      <h1 style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>{t('title')}</h1>
-      <p style={{ opacity: 0.75, marginBottom: '1.5rem' }}>{t('intro')}</p>
+    <LeakTest
+      title={t('title')}
+      intro={t('intro')}
+      results={
+        <>
+          <ResultCard heading={t('serverHeading')}>
+            {loading && <p className={styles.pending}>{t('checking')}</p>}
+            {!loading && data && (
+              <>
+                <p className={clsx(styles.mono, styles.address)}>{data.ip}</p>
+                <p className={styles.detail}>
+                  {t('location', {
+                    country: data.country || '—',
+                    region: data.region || '—',
+                    city: data.city || '—',
+                  })}
+                </p>
+              </>
+            )}
+          </ResultCard>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          gap: '1rem',
-          marginTop: '1.5rem',
-        }}
-      >
-        <section
-          style={{
-            border: '1px solid rgba(255,255,255,0.12)',
-            borderRadius: 12,
-            padding: '1.25rem 1.25rem 1rem',
-          }}
-        >
-          <h2 style={{ fontSize: '1.1rem', margin: '0 0 0.5rem' }}>{t('serverHeading')}</h2>
-          {loading && <p style={{ opacity: 0.6 }}>{t('checking')}</p>}
-          {!loading && data && (
-            <>
-              <p
-                style={{
-                  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
-                  fontSize: '1.25rem',
-                  margin: '0 0 0.5rem',
-                }}
-              >
-                {data.ip}
-              </p>
-              <p style={{ margin: 0, opacity: 0.75, fontSize: '0.9rem' }}>
-                {t('location', {
-                  country: data.country || '—',
-                  region: data.region || '—',
-                  city: data.city || '—',
-                })}
-              </p>
-            </>
-          )}
-        </section>
-
-        <section
-          style={{
-            border: '1px solid rgba(255,255,255,0.12)',
-            borderRadius: 12,
-            padding: '1.25rem 1.25rem 1rem',
-          }}
-        >
-          <h2 style={{ fontSize: '1.1rem', margin: '0 0 0.5rem' }}>{t('webrtcHeading')}</h2>
-          {loading && <p style={{ opacity: 0.6 }}>{t('probing')}</p>}
-          {!loading && webrtcIps && webrtcIps.length === 0 && <p style={{ opacity: 0.6 }}>{t('webrtcNone')}</p>}
-          {!loading && publicWebRtc.length > 0 && (
-            <>
-              <strong style={{ display: 'block', marginBottom: '0.25rem' }}>{t('publicIps')}</strong>
-              <ul
-                style={{
-                  margin: '0 0 0.75rem 1rem',
-                  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
-                }}
-              >
-                {publicWebRtc.map((ip) => (
-                  <li key={ip}>{ip}</li>
-                ))}
-              </ul>
-            </>
-          )}
-          {!loading && localWebRtc.length > 0 && (
-            <>
-              <strong style={{ display: 'block', marginBottom: '0.25rem' }}>{t('localIps')}</strong>
-              <ul
-                style={{
-                  margin: '0 0 0 1rem',
-                  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
-                  opacity: 0.85,
-                }}
-              >
-                {localWebRtc.map((ip) => (
-                  <li key={ip}>{ip}</li>
-                ))}
-              </ul>
-            </>
-          )}
-        </section>
-      </div>
-
-      {!loading && (
-        <section
-          style={{
-            marginTop: '1.5rem',
-            padding: '1.25rem',
-            borderRadius: 12,
-            background: leakDetected ? 'rgba(234,179,8,0.14)' : 'rgba(34,197,94,0.10)',
-            border: `1px solid ${leakDetected ? 'rgba(234,179,8,0.45)' : 'rgba(34,197,94,0.35)'}`,
-          }}
-        >
-          <h2 style={{ fontSize: '1.15rem', margin: '0 0 0.35rem' }}>
-            {leakDetected ? t('leakTitle') : rotating ? t('rotatingTitle') : t('cleanTitle')}
-          </h2>
-          <p style={{ margin: 0 }}>
+          <ResultCard heading={t('webrtcHeading')}>
+            {loading && <p className={styles.pending}>{t('probing')}</p>}
+            {!loading && webrtcIps && webrtcIps.length === 0 && <p className={styles.pending}>{t('webrtcNone')}</p>}
+            {!loading && publicWebRtc.length > 0 && (
+              <>
+                <strong className={styles.listLabel}>{t('publicIps')}</strong>
+                <ul className={clsx(styles.list, styles.mono)}>
+                  {publicWebRtc.map((ip) => (
+                    <li key={ip}>{ip}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {!loading && localWebRtc.length > 0 && (
+              <>
+                <strong className={styles.listLabel}>{t('localIps')}</strong>
+                <ul className={clsx(styles.list, styles.mono)}>
+                  {localWebRtc.map((ip) => (
+                    <li key={ip}>{ip}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </ResultCard>
+        </>
+      }
+      verdict={
+        !loading && (
+          <Verdict
+            tone={leakDetected ? 'warn' : 'ok'}
+            title={leakDetected ? t('leakTitle') : rotating ? t('rotatingTitle') : t('cleanTitle')}
+          >
             {leakDetected
               ? t('leakText')
               : rotating
                 ? t('rotatingText', { probes: WEBRTC_PROBES, count: publicWebRtcV4.length })
                 : t('cleanText')}
-          </p>
-        </section>
-      )}
-
-      {failed && <p style={{ color: 'tomato', marginTop: '1rem' }}>{t('error')}</p>}
-
-      <div style={{ marginTop: '1.5rem' }}>
-        <button
-          onClick={run}
-          disabled={loading}
-          style={{
-            padding: '0.65rem 1.1rem',
-            borderRadius: 8,
-            border: '1px solid rgba(255,255,255,0.2)',
-            background: 'rgba(255,255,255,0.06)',
-            color: 'inherit',
-            cursor: loading ? 'wait' : 'pointer',
-          }}
-        >
-          {loading ? t('running') : t('runAgain')}
-        </button>
-      </div>
-
-      <h2 style={{ fontSize: '1.5rem', marginTop: '2.5rem' }}>{t('howHeading')}</h2>
+          </Verdict>
+        )
+      }
+      error={failed ? t('error') : undefined}
+      run={{ onClick: run, running: loading, label: t('runAgain'), runningLabel: t('running') }}
+      related={
+        DNS_LEAK_TEST_ENABLED &&
+        t.rich('related', { link: (chunks) => <Link href={DNS_LEAK_TEST_PATH}>{chunks}</Link> })
+      }
+      note={t.rich('storage', { code: (chunks) => <code>{chunks}</code> })}
+    >
+      <h2>{t('howHeading')}</h2>
       <p>{t('howIntro')}</p>
       <ol>
         <li>
@@ -282,12 +222,8 @@ export default function IpLeakTestClient() {
         </li>
       </ol>
 
-      <h2 style={{ fontSize: '1.5rem', marginTop: '2rem' }}>{t('meaningHeading')}</h2>
+      <h2>{t('meaningHeading')}</h2>
       <p>{t.rich('meaningText', { em: (chunks) => <em>{chunks}</em> })}</p>
-
-      <p style={{ opacity: 0.7, marginTop: '2rem', fontSize: '0.9rem' }}>
-        {t.rich('storage', { code: (chunks) => <code>{chunks}</code> })}
-      </p>
-    </article>
+    </LeakTest>
   );
 }

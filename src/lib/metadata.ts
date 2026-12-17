@@ -16,7 +16,8 @@ type PageKey =
   | 'blog'
   | 'home'
   | 'pricing'
-  | 'ipLeakTest';
+  | 'ipLeakTest'
+  | 'dnsLeakTest';
 
 const BASE_URL = SITE_URL;
 const OG_IMAGES: Partial<Record<PageKey, string>> = {

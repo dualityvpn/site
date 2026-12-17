@@ -2,52 +2,26 @@ import IpLeakTestClient from './IpLeakTestClient';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { canonicalUrl } from '@/lib/seo/urls';
 import { getPageMetadata } from '@/lib/metadata';
-
-const PAGE_PATH = '/tools/ip-leak-test';
+import { toolSchema } from '@/lib/seo/tool-schema';
+import { IP_LEAK_FAQ_TOPICS, IP_LEAK_TEST_PATH } from '@/data/tools';
 
 export const generateMetadata = () => getPageMetadata('ipLeakTest');
 
 export default async function IpLeakTestPage() {
-  const pageUrl = canonicalUrl(await getLocale(), PAGE_PATH);
+  const pageUrl = canonicalUrl(await getLocale(), IP_LEAK_TEST_PATH);
   const t = await getTranslations('IpLeakTest.schema');
-  const faq = (['leak', 'how', 'store'] as const).map((topic) => ({
-    '@type': 'Question',
-    name: t(`${topic}Question`),
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: t(`${topic}Answer`),
-    },
+  const faq = IP_LEAK_FAQ_TOPICS.map((topic) => ({
+    question: t(`${topic}Question`),
+    answer: t(`${topic}Answer`),
   }));
-  const toolSchema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebApplication',
-        '@id': `${pageUrl}#tool`,
-        name: t('toolName'),
-        url: pageUrl,
-        applicationCategory: 'SecurityApplication',
-        operatingSystem: 'Web Browser',
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'USD',
-        },
-        description: t('toolDescription'),
-      },
-      {
-        '@type': 'FAQPage',
-        mainEntity: faq,
-      },
-    ],
-  };
+  const schema = toolSchema(pageUrl, { name: t('toolName'), description: t('toolDescription') }, faq);
 
   return (
     <>
       <IpLeakTestClient />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(toolSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
     </>
   );

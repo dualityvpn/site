@@ -8,6 +8,7 @@ import TitleBlurredText from '@/components/TitleBlurredText/TitleBlurredText';
 import LanguageSelector from '@/components/LanguageSelector/LanguageSelector';
 import { useLocale, useTranslations } from 'next-intl';
 import { TELEGRAM_BOT_URL } from '@/lib/config/config';
+import { DNS_LEAK_TEST_ENABLED, DNS_LEAK_TEST_PATH, IP_LEAK_TEST_PATH } from '@/data/tools';
 import type { LandingKind } from '@/data/landing-pages';
 import type { LandingLink } from '@/lib/landing/content';
 import { canonicalLocale } from '@/i18n/page-text-locales';
@@ -60,7 +61,8 @@ const Footer = ({ landingHubs, partners, featuredLanding }: Props) => {
             {hasHub('not-working') && <FooterLink href={'/not-working'}>{t('notWorking')}</FooterLink>}
             <FooterLink href={'/contact-us'}>{t('contactUs')}</FooterLink>
             <FooterLink href={'/abuse'}>{t('abuse')}</FooterLink>
-            <FooterLink href={'/tools/ip-leak-test'}>{t('ipLeakTest')}</FooterLink>
+            <FooterLink href={IP_LEAK_TEST_PATH}>{t('ipLeakTest')}</FooterLink>
+            {DNS_LEAK_TEST_ENABLED && <FooterLink href={DNS_LEAK_TEST_PATH}>{t('dnsLeakTest')}</FooterLink>}
             <FooterLink
               href={'/press'}
               locale={textLocale('/press')}

@@ -10,6 +10,7 @@ import { isPartnersPublished, isPartnerTermsPublished } from '@/lib/partners/con
 import { isCreatorsPublished } from '@/lib/creators/content';
 import { isRouterGuidePublished } from '@/lib/router/content';
 import { localizedUrl } from '@/lib/seo/urls';
+import { DNS_LEAK_TEST_ENABLED, DNS_LEAK_TEST_PATH, IP_LEAK_TEST_PATH } from '@/data/tools';
 
 /** hreflang of a page: each locale it is written in, and x-default (English, or its first locale). */
 function alternates(pagePath: string, pageLocales: readonly Locale[]) {
@@ -37,7 +38,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/white-paper', priority: 0.8, changefreq: 'weekly' as const },
     { path: '/press', priority: 0.7, changefreq: 'monthly' as const },
     { path: '/servers', priority: 0.8, changefreq: 'weekly' as const },
-    { path: '/tools/ip-leak-test', priority: 0.7, changefreq: 'monthly' as const },
+    { path: IP_LEAK_TEST_PATH, priority: 0.7, changefreq: 'monthly' as const },
+    // The DNS leak test once its service is configured (data/tools.ts)
+    ...(DNS_LEAK_TEST_ENABLED ? [{ path: DNS_LEAK_TEST_PATH, priority: 0.7, changefreq: 'monthly' as const }] : []),
     // The hubs of the landing pages that have pages (none without the private assets)
     ...publishedLandingKinds().map((kind) => ({ path: `/${kind}`, priority: 0.7, changefreq: 'monthly' as const })),
     // The partner page once its text is in place (lib/partners/content.ts)
