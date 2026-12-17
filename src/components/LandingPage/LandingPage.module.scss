@@ -159,3 +159,63 @@
     }
   }
 }
+
+// The dated reports under the lead of a not-working page (LandingStatus).
+.status {
+  @extend .section;
+  margin-top: 32px;
+}
+
+.article .checked {
+  font-size: 14px;
+  color: v.$colorHint;
+}
+
+.article .reports {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    background: v.$colorLightGrey;
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin: 0;
+  }
+
+  p {
+    margin: 4px 0 0;
+  }
+}
+
+.reportHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chip {
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: v.$colorWhite;
+
+  &.ongoing {
+    color: v.$colorError;
+  }
+
+  &.lifted,
+  &.unknown {
+    color: v.$colorHint;
+  }
+}
+
+.article .sources {
+  font-size: 14px;
+  opacity: 0.8;
+}

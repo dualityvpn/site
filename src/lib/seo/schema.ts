@@ -102,6 +102,25 @@ export async function getFaqJsonLd(locale: string) {
   return faqPageJsonLd(entries);
 }
 
+/**
+ * A WebPage node for a page in `locale` (`path` inside the locale): its title, description and
+ * language, and `dateModified` when the page states the day its content last changed.
+ */
+export function webPageJsonLd(
+  locale: string,
+  path: string,
+  page: { name: string; description: string; inLanguage: string; dateModified?: string },
+) {
+  const { dateModified, ...rest } = page;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    url: localizedUrl(locale, path),
+    ...rest,
+    ...(dateModified && { dateModified }),
+  };
+}
+
 /** A BreadcrumbList from the page's trail in `locale`, first item first; `path` is the page inside the locale ('/', '/vpn-for'). */
 export function breadcrumbJsonLd(locale: string, trail: { name: string; path: string }[]) {
   return {
