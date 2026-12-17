@@ -43,6 +43,9 @@ const nextConfig: NextConfig = {
     '/**': ['./node_modules/duality-config/**/*'],
   },
   trailingSlash: false, // Enforce no trailing slashes for consistent URLs
+  // The proxy drops the trailing slash itself, in the same 308 as its other redirects
+  // (lib/seo/redirects.ts): Next's own redirect ran first and made a second hop.
+  skipTrailingSlashRedirect: true,
   // Metadata (title, canonical, hreflang, Open Graph) in <head> for every client. With Next's default
   // streaming metadata Googlebot got it in <body>, where Google ignores canonical and hreflang.
   htmlLimitedBots: /.*/,
