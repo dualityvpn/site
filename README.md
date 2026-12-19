@@ -18,7 +18,7 @@ and the Mini App that the Telegram bot opens.
 
 [Website](https://dualityvpn.io/?utm_source=github&utm_medium=readme&utm_campaign=open-source&utm_content=site) ·
 [App Store](https://apps.apple.com/app/apple-store/id6752567973?pt=128119500&ct=github-site&mt=8) ·
-[Google Play](https://dualityvpn.io/download?utm_source=github&utm_medium=readme&utm_campaign=open-source&utm_content=site)
+[Google Play](https://play.google.com/store/apps/details?id=com.fprojects.duality&referrer=utm_source%3Dgithub%26utm_medium%3Dreadme%26utm_campaign%3Dopen-source%26utm_content%3Dsite)
 
 [Backend](https://github.com/dualityvpn/backend) ·
 **Site** ·
