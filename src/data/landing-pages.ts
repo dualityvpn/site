@@ -111,7 +111,6 @@ export const LANDING_PAGES: LandingPage[] = [
     ...notWorking('claude'),
     related: [notWorking('chatgpt'), vpnFor('mac'), vpnFor('iphone')],
     blog: ['vpn-vs-proxy-vs-tor'],
-    locales: ['en', 'ru'],
   },
   {
     ...notWorking('pubg-mobile'),
