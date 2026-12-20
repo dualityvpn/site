@@ -5,6 +5,7 @@ import Image from 'next/image';
 import styles from './download-our-app-now.module.scss';
 import useIsMobile from '@/lib/hooks/useIsMobile';
 import { useTranslations } from 'next-intl';
+import { USER_COUNT } from '@/lib/config/config';
 
 export default function DownloadOurAppNowSection() {
   const t = useTranslations('Home.DownloadApp');
@@ -33,7 +34,7 @@ export default function DownloadOurAppNowSection() {
 
           <div className={styles.textContainer}>
             <h2 className={styles.title}>{t('title')}</h2>
-            <p className={styles.text}>{t('text')}</p>
+            <p className={styles.text}>{t('text', { users: USER_COUNT })}</p>
 
             {!isMobile && (
               <ButtonLink

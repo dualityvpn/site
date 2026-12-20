@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getLocale } from 'next-intl/server';
 import { getPricingCatalog } from '@/lib/pricing/catalog';
 import { formatUsd } from '@/lib/pricing/format';
-import { ORGANIZATION_SAME_AS, SITE_URL, SOURCE_CODE_URL } from '@/lib/config/config';
+import { ORGANIZATION_SAME_AS, SITE_URL, SOURCE_CODE_URL, USER_COUNT } from '@/lib/config/config';
 import { locales } from '@/i18n/locales';
 import { ORGANIZATION_COMPANY, ORGANIZATION_LOGO } from '@/lib/seo/schema';
 import { buildPageMetadata } from '@/lib/metadata';
@@ -122,7 +122,7 @@ export default async function PressPage() {
           law and the EU General Data Protection Regulation (GDPR).
         </p>
         <p>
-          More than 18,000 users worldwide use the apps for iPhone, iPad, Mac and Android, available
+          More than {USER_COUNT.toLocaleString('en')} users worldwide use the apps for iPhone, iPad, Mac and Android, available
           on the App Store and Google Play.
         </p>
         <p>

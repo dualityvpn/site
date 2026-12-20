@@ -17,6 +17,30 @@
   }
 }
 
+/* A row of a list: no card, a line under it */
+.line {
+  background: none;
+  border-radius: 0;
+  padding: 16px 0;
+  border-bottom: 1px solid v.$colorLightGrey;
+
+  &:hover {
+    box-shadow: none;
+  }
+
+  .title {
+    font-size: 18px;
+
+    @include m.mobile {
+      font-size: v.$textSizeXS;
+    }
+  }
+
+  @include m.mobile {
+    padding: 14px 0;
+  }
+}
+
 /* Header row */
 .header {
   width: 100%;

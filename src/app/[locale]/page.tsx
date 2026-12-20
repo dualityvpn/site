@@ -1,38 +1,30 @@
 import React from 'react';
 import HeroSection from './sections/hero';
-import TrustAndSecureVpnSection from './sections/trust-and-secure-vpn';
-import OurTransparency from './sections/our-transparency';
 import FeaturesSection from './sections/features';
-import PricingCTASection from './sections/pricing-cta';
-import PartnersCTASection from './sections/partners-cta';
-import DownloadOurAppNowSection from './sections/download-our-app-now';
-import FrequentlyAskedQuestions from './sections/frequently-asked-questions';
+import PlansOverviewSection from './sections/plans-overview';
+import OpenSourceSection from './sections/open-source';
+import QuestionsSection from './sections/questions';
 import { getPageMetadata } from '@/lib/metadata';
-import { getFaqJsonLd } from '@/lib/seo/schema';
-import { isPartnersPublished } from '@/lib/partners/content';
-import { isRouterGuidePublished } from '@/lib/router/content';
+import { faqPageJsonLd, getFaqEntries } from '@/lib/seo/schema';
 import { getLocale } from 'next-intl/server';
+import styles from './sections/home.module.scss';
 
 export const generateMetadata = () => getPageMetadata('home');
 
 export default async function Home() {
-  const faqSchema = await getFaqJsonLd(await getLocale());
+  const questions = await getFaqEntries(await getLocale(), 'Home.Questions');
   return (
-    <>
-      <HeroSection withRouterGuide={isRouterGuidePublished()} />
-      <TrustAndSecureVpnSection />
-      <OurTransparency />
+    <div className={styles.bento}>
+      <HeroSection />
       <FeaturesSection />
-      <PricingCTASection />
-      {/* Only once /partners is published: the band leads there. */}
-      {isPartnersPublished() && <PartnersCTASection />}
-      <DownloadOurAppNowSection />
-      {/* The questions of the FAQPage data below (Home.FAQ): structured data describes what the page shows. */}
-      <FrequentlyAskedQuestions />
+      <PlansOverviewSection />
+      <OpenSourceSection />
+      {/* The questions of the FAQPage data below: structured data describes what the page shows. */}
+      <QuestionsSection items={questions} />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd(questions)) }}
       />
-    </>
+    </div>
   );
 }
