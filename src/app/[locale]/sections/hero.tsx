@@ -5,7 +5,7 @@ import Card from '@/ui/Card/Card';
 import ButtonLink from '@/ui/Button/ButtonLink';
 import TitleBlurredText from '@/components/TitleBlurredText/TitleBlurredText';
 import { Link } from '@/i18n/routing';
-import { USER_COUNT } from '@/lib/config/config';
+import { SITE_FACTS } from '@/lib/config/site-facts';
 import { PLATFORM_LIST_PARAMS, storeLinksFor } from '@/lib/download/store-links';
 import { countryFlag } from '@/data/server-locations';
 import styles from './home.module.scss';
@@ -92,7 +92,7 @@ const HeroSection = () => {
         </span>
         <span className={clsx(styles.chip, styles.chipNoLogs)}>{t('noLogs')}</span>
         <p className={styles.statCard}>
-          <span className={styles.statValue}>{t('users', { users: USER_COUNT })}</span>
+          <span className={styles.statValue}>{t('users', { users: SITE_FACTS.users })}</span>
           <span className={styles.statLabel}>{t('usersLabel')}</span>
         </p>
       </Card>
