@@ -52,7 +52,7 @@
           "text": "Our servers keep no access, connection or DNS logs. The code is on GitHub."
         },
         "servers": {
-          "title": "Servers in {count, plural, one {# country} other {# countries}}",
+          "title": "Servers in {count}+ countries",
           "text": "Pick the country your traffic comes out in, and switch whenever you like."
         },
         "routing": {
@@ -1367,7 +1367,7 @@
           "text": "Nuestros servidores no guardan registros de acceso, de conexión ni de DNS. El código está en GitHub."
         },
         "servers": {
-          "title": "Servidores en {count, plural, one {# país} other {# países}}",
+          "title": "Servidores en {count}+ países",
           "text": "Elige el país por el que sale tu tráfico y cámbialo cuando quieras."
         },
         "routing": {
@@ -2456,7 +2456,7 @@
           "text": "Os nossos servidores não guardam registos de acesso, de ligação nem de DNS. O código está no GitHub."
         },
         "servers": {
-          "title": "Servidores em {count, plural, one {# país} other {# países}}",
+          "title": "Servidores em {count}+ países",
           "text": "Escolhe o país por onde sai o teu tráfego e muda quando quiseres."
         },
         "routing": {
@@ -3545,7 +3545,7 @@
           "text": "Наши серверы не ведут журналов доступа, подключений и DNS-запросов. Код открыт на GitHub."
         },
         "servers": {
-          "title": "Серверы в {count, plural, one {# стране} few {# странах} many {# странах} other {# страны}}",
+          "title": "Серверы в {count}+ странах",
           "text": "Выберите страну, через которую пойдёт трафик, и меняйте её когда угодно."
         },
         "routing": {
@@ -4634,7 +4634,7 @@
           "text": "Sunucularımız erişim, bağlantı veya DNS kaydı tutmaz. Kod GitHub’da."
         },
         "servers": {
-          "title": "{count} ülkede sunucu",
+          "title": "{count}+ ülkede sunucu",
           "text": "Trafiğinizin hangi ülkeden çıkacağını seçin, istediğiniz zaman değiştirin."
         },
         "routing": {
@@ -5723,7 +5723,7 @@
           "text": "Server kami tidak menyimpan log akses, koneksi, maupun DNS. Kodenya ada di GitHub."
         },
         "servers": {
-          "title": "Server di {count} negara",
+          "title": "Server di {count}+ negara",
           "text": "Pilih negara tempat lalu lintas Anda keluar, dan ganti kapan saja."
         },
         "routing": {
@@ -6812,7 +6812,7 @@
           "text": "لا تحتفظ خوادمنا بسجلات الوصول أو الاتصال أو DNS. والكود منشور على GitHub."
         },
         "servers": {
-          "title": "خوادم في {count, plural, zero {# بلد} one {بلد واحد} two {بلدين} few {# بلدان} many {# بلدًا} other {# بلد}}",
+          "title": "خوادم في أكثر من {count} بلدًا",
           "text": "اختر البلد الذي تخرج منه حركة بياناتك، وغيّره متى شئت."
         },
         "routing": {
@@ -7901,7 +7901,7 @@
           "text": "سرورهای ما هیچ لاگ دسترسی، اتصال یا DNS نگه نمی‌دارند. کدش روی GitHub است."
         },
         "servers": {
-          "title": "سرور در {count} کشور",
+          "title": "سرور در بیش از {count} کشور",
           "text": "کشوری را که ترافیک‌تان از آن خارج می‌شود انتخاب کنید و هر وقت خواستید عوضش کنید."
         },
         "routing": {

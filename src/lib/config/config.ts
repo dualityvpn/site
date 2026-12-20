@@ -10,7 +10,10 @@ export const SITE_URL = (publicEnv.NEXT_PUBLIC_SITE_URL ?? 'https://dualityvpn.i
 export const SOURCE_CODE_URL = 'https://github.com/dualityvpn';
 
 /** How many people use the apps, as the site states it ("18,000+"): the home page and the press page. */
-export const USER_COUNT = 18000;
+export const USER_COUNT = 50000;
+
+/** The server-country figure the home page headlines (the full list is SERVER_LOCATIONS). */
+export const SERVER_COUNTRY_COUNT = 15;
 
 export const SUPPORT_EMAIL = publicEnv.NEXT_PUBLIC_SUPPORT_EMAIL;
 
