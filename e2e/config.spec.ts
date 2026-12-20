@@ -43,7 +43,7 @@ test('the Windows note is shown in a right-to-left locale', async ({ page }) => 
 });
 
 test('the FAQ names Windows when its download is configured', async ({ page }) => {
-  await page.goto('/en');
+  await page.goto('/en/pricing');
   await expect(page.getByText('available on iOS, Android, macOS, and Windows (beta)')).toBeAttached();
 });
 

@@ -62,6 +62,22 @@
           "imageAlt": "A country routing rule in the Duality VPN app"
         }
       },
+      "Trust": {
+        "features": [
+          {
+            "title": "Fast Connections and Modern Technologies",
+            "text": "Between the app and our servers, your traffic travels inside a TLS connection handled by the open-source Xray-core"
+          },
+          {
+            "title": "No browsing history logs",
+            "text": "Our VPN servers do not log the sites you visit or the IP address you connect from, so there is no browsing history to hand over to anyone"
+          },
+          {
+            "title": "Global Access",
+            "text": "Use the latest technologies for a stable, private connection wherever you are in the world"
+          }
+        ]
+      },
       "DownloadApp": {
         "title": "Download Our App Now",
         "text": "Become a digital explorer – download our app and enjoy a stable, secure connection wherever you go. Join over {users, number} users worldwide",
@@ -1361,6 +1377,22 @@
           "imageAlt": "Una regla de enrutamiento por país en la app Duality VPN"
         }
       },
+      "Trust": {
+        "features": [
+          {
+            "title": "Conexiones rápidas y tecnologías modernas",
+            "text": "Entre la app y nuestros servidores, tu tráfico viaja dentro de una conexión TLS que gestiona Xray-core, de código abierto"
+          },
+          {
+            "title": "Sin registro de navegación",
+            "text": "Nuestros servidores VPN no registran los sitios que visitas ni la IP desde la que te conectas, así que no hay historial de navegación que entregar a nadie"
+          },
+          {
+            "title": "Acceso global",
+            "text": "Usa las últimas tecnologías para tener una conexión estable y privada estés donde estés"
+          }
+        ]
+      },
       "DownloadApp": {
         "title": "Descarga nuestra app ahora",
         "text": "Conviértete en un explorador digital: descarga nuestra app y disfruta de una conexión estable y segura dondequiera que estés. Únete a más de {users, number} usuarios en todo el mundo",
@@ -2433,6 +2465,22 @@
           "cta": "Como funciona",
           "imageAlt": "Uma regra de encaminhamento por país na app Duality VPN"
         }
+      },
+      "Trust": {
+        "features": [
+          {
+            "title": "Ligações rápidas e tecnologias modernas",
+            "text": "Entre a app e os nossos servidores, o teu tráfego segue dentro de uma ligação TLS gerida pelo Xray-core, de código aberto"
+          },
+          {
+            "title": "Sem registo de navegação",
+            "text": "Os nossos servidores VPN não registam os sites que visitas nem o IP a partir do qual te ligas, por isso não há histórico de navegação para entregar a ninguém"
+          },
+          {
+            "title": "Acesso global",
+            "text": "Usa as tecnologias mais recentes para teres uma ligação estável e privada onde quer que estejas"
+          }
+        ]
       },
       "DownloadApp": {
         "title": "Faz download da nossa app agora",
@@ -3507,6 +3555,22 @@
           "imageAlt": "Правило маршрутизации по стране в приложении Duality VPN"
         }
       },
+      "Trust": {
+        "features": [
+          {
+            "title": "Быстрые подключения и современные технологии",
+            "text": "Между приложением и нашими серверами трафик идёт внутри TLS-соединения, которое обслуживает открытый Xray-core"
+          },
+          {
+            "title": "Конфиденциальность",
+            "text": "Мы защищаем вашу конфиденциальность и обеспечиваем безопасное соединение"
+          },
+          {
+            "title": "Глобальный доступ",
+            "text": "Передовые технологии дают стабильное и приватное соединение, где бы вы ни были"
+          }
+        ]
+      },
       "DownloadApp": {
         "title": "Скачайте наше приложение",
         "text": "Станьте цифровым исследователем: скачайте приложение и пользуйтесь стабильным, безопасным соединением где бы вы ни были. Присоединяйтесь к более чем {users, number} пользователей по всему миру",
@@ -4579,6 +4643,22 @@
           "cta": "Nasıl çalışır",
           "imageAlt": "Duality VPN uygulamasında ülkeye göre yönlendirme kuralı"
         }
+      },
+      "Trust": {
+        "features": [
+          {
+            "title": "Hızlı bağlantılar ve modern teknolojiler",
+            "text": "Uygulama ile sunucularımız arasındaki trafik, açık kaynaklı Xray-core'un yönettiği bir TLS bağlantısının içinden geçer"
+          },
+          {
+            "title": "Tarama geçmişi kaydı yok",
+            "text": "VPN sunucularımız ziyaret ettiğiniz siteleri ve bağlandığınız IP adresini kaydetmez; bu yüzden kimseye verilecek bir tarama geçmişi yoktur"
+          },
+          {
+            "title": "Küresel erişim",
+            "text": "Dünyanın neresinde olursanız olun, en yeni teknolojilerle kararlı ve gizli bir bağlantı"
+          }
+        ]
       },
       "DownloadApp": {
         "title": "Uygulamamızı hemen indirin",
@@ -5653,6 +5733,22 @@
           "imageAlt": "Aturan routing per negara di aplikasi Duality VPN"
         }
       },
+      "Trust": {
+        "features": [
+          {
+            "title": "Koneksi Cepat dan Teknologi Modern",
+            "text": "Trafik antara aplikasi dan server kami berjalan di dalam koneksi TLS yang ditangani Xray-core, perangkat lunak open source"
+          },
+          {
+            "title": "Tanpa log riwayat penjelajahan",
+            "text": "Server VPN kami tidak mencatat situs yang Anda kunjungi maupun alamat IP yang Anda pakai untuk terhubung, jadi tidak ada riwayat penjelajahan untuk diserahkan kepada siapa pun"
+          },
+          {
+            "title": "Akses Global",
+            "text": "Teknologi terbaru untuk koneksi yang stabil dan privat di mana pun Anda berada"
+          }
+        ]
+      },
       "DownloadApp": {
         "title": "Unduh Aplikasi Kami Sekarang",
         "text": "Jadilah penjelajah digital – unduh aplikasi kami dan nikmati koneksi yang stabil dan aman ke mana pun Anda pergi. Bergabunglah dengan lebih dari {users, number} pengguna di seluruh dunia",
@@ -6726,6 +6822,22 @@
           "imageAlt": "قاعدة توجيه حسب البلد في تطبيق Duality VPN"
         }
       },
+      "Trust": {
+        "features": [
+          {
+            "title": "اتصال سريع وتقنيات حديثة",
+            "text": "تنتقل بياناتك بين التطبيق وخوادمنا داخل اتصال TLS يديره Xray-core مفتوح المصدر"
+          },
+          {
+            "title": "لا نسجّل سجل التصفح",
+            "text": "لا تسجّل خوادم VPN لدينا المواقع التي تزورها ولا عنوان IP الذي تتصل منه، لذلك لا يوجد سجل تصفح نسلّمه لأي جهة"
+          },
+          {
+            "title": "وصول عالمي",
+            "text": "أحدث التقنيات لاتصال مستقر وخاص أينما كنت في العالم"
+          }
+        ]
+      },
       "DownloadApp": {
         "title": "نزّل تطبيقنا الآن",
         "text": "كن مستكشفًا رقميًا: نزّل تطبيقنا واحصل على اتصال مستقر وآمن أينما ذهبت. انضم إلى أكثر من {users, number} مستخدم حول العالم",
@@ -7798,6 +7910,22 @@
           "cta": "چطور کار می‌کند",
           "imageAlt": "یک قانون مسیریابی بر اساس کشور در برنامه Duality VPN"
         }
+      },
+      "Trust": {
+        "features": [
+          {
+            "title": "اتصال سریع و فناوری‌های روز",
+            "text": "ترافیک بین برنامه و سرورهای ما داخل یک اتصال TLS جابه‌جا می‌شود که Xray-core متن‌باز آن را مدیریت می‌کند"
+          },
+          {
+            "title": "بدون ثبت تاریخچه مرور",
+            "text": "سرورهای وی‌پی‌ان ما سایت‌هایی را که باز می‌کنید و IPای را که از آن وصل می‌شوید ثبت نمی‌کنند؛ پس تاریخچه مروری وجود ندارد که به کسی تحویل بدهیم"
+          },
+          {
+            "title": "پوشش جهانی",
+            "text": "با فناوری‌های روز، هر جای دنیا که باشید اتصالی پایدار و خصوصی داشته باشید"
+          }
+        ]
       },
       "DownloadApp": {
         "title": "دانلود و نصب وی پی ان",
