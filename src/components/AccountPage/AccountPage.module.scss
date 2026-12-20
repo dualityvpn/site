@@ -1,0 +1,38 @@
+@use '@/styles/variables' as v;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 15px;
+  color: v.$colorBlack;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  font-size: 14px;
+  color: v.$colorHint;
+  text-decoration: none;
+
+  &::before {
+    content: '←';
+
+    :global(html[dir='rtl']) & {
+      content: '→';
+    }
+  }
+
+  &:hover {
+    color: v.$colorBlack;
+  }
+}
+
+.title {
+  margin: 0 0 4px;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+}

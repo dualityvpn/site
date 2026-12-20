@@ -5,10 +5,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useTranslations } from 'next-intl';
 import { useChangeEmail } from '@/lib/hooks/useProfile';
+import AccountPage from '@/components/AccountPage/AccountPage';
+import Card from '@/ui/Card/Card';
 import InputField from '@/ui/Input/InputField';
 import Button from '@/ui/Button/Button';
 import { emailSchema } from '@/lib/types/auth';
-import styles from './form.module.scss';
+import account from '@/styles/account.module.scss';
 
 const emailFormSchema = z.object({
   email: emailSchema,
@@ -31,25 +33,37 @@ const ChangeEmailForm = () => {
   };
 
   return (
-    <div className={styles.root}>
-      <h1 className={styles.title}>{t('email.title')}</h1>
-      <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
-        <InputField
-          label={t('email.label')}
-          type="email"
-          placeholder={t('email.placeholder')}
-          error={errors.email?.message && tErrors(errors.email.message)}
-          {...register('email')}
-        />
-        <Button
-          type={'submit'}
-          disabled={isSubmitting}
-          size={'medium'}
+    <AccountPage
+      title={t('email.title')}
+      back
+    >
+      <Card
+        theme="white"
+        className={account.panel}
+      >
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className={account.form}
         >
-          {t('update')}
-        </Button>
-      </form>
-    </div>
+          <InputField
+            compact
+            label={t('email.label')}
+            type="email"
+            placeholder={t('email.placeholder')}
+            error={errors.email?.message && tErrors(errors.email.message)}
+            {...register('email')}
+          />
+          <Button
+            type={'submit'}
+            disabled={isSubmitting}
+            size="xsmall"
+            className={account.submit}
+          >
+            {t('update')}
+          </Button>
+        </form>
+      </Card>
+    </AccountPage>
   );
 };
 

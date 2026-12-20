@@ -15,6 +15,21 @@
   }
 }
 
+// The account pages' field: a small grey label, a slimmer box.
+.compact {
+  gap: 6px;
+
+  .label {
+    font-size: 13px;
+    color: variables.$colorHint;
+  }
+
+  .inputWrap {
+    padding: 10px 16px;
+    font-size: 15px;
+  }
+}
+
 .inputWrap {
   position: relative;
   display: flex;
@@ -46,7 +61,7 @@
 
 .eye {
   position: absolute;
-  right: 12px;
+  inset-inline-end: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;

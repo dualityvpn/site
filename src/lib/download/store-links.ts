@@ -10,11 +10,11 @@ export type StoreLink = {
 };
 
 /**
- * The page a download link sits on: the home page, the download page, or a landing page
+ * The page a download link sits on: the home page, the download page, the account page, or a landing page
  * (`<kind>-<slug>`). Google Play's install referrer carries it as `utm_campaign`, so the Play
  * Console tells which page an install came from.
  */
-export type DownloadPlacement = 'home' | 'download' | `${LandingKind}-${string}`;
+export type DownloadPlacement = 'home' | 'download' | 'account' | `${LandingKind}-${string}`;
 
 /** The Google Play listing with the install referrer of a placement; undefined without a package. */
 export const googlePlayFrom = (placement: DownloadPlacement): string | undefined =>

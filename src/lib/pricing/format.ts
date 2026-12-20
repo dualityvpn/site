@@ -22,10 +22,15 @@ export const formatMoney = (amount: number, currency: string, locale: string): s
   }).format(amount);
 };
 
+const BYTES_PER_MB = 1024 ** 2;
 const BYTES_PER_GB = 1024 ** 3;
 
-/** Data usage in bytes as gigabytes, in the page's locale. */
+/** Data usage in bytes, in the page's locale: megabytes below a gigabyte, gigabytes from there. */
 export const formatBytes = (bytes: number, locale: string): string =>
-  new Intl.NumberFormat(locale, { style: 'unit', unit: 'gigabyte', maximumFractionDigits: 1 }).format(
-    bytes / BYTES_PER_GB,
-  );
+  bytes < BYTES_PER_GB
+    ? new Intl.NumberFormat(locale, { style: 'unit', unit: 'megabyte', maximumFractionDigits: 0 }).format(
+        bytes / BYTES_PER_MB,
+      )
+    : new Intl.NumberFormat(locale, { style: 'unit', unit: 'gigabyte', maximumFractionDigits: 1 }).format(
+        bytes / BYTES_PER_GB,
+      );

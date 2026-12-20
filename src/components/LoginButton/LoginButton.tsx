@@ -1,15 +1,14 @@
 'use client';
 
-import Button from '@/ui/Button/Button';
 import clsx from 'clsx';
-import styles from './LoginButton.module.scss';
-import Link from 'next/link';
-import React from 'react';
 import { useTranslations } from 'next-intl';
-import { usePathname } from 'next/navigation';
+import { usePathname } from '@/i18n/routing';
+import ButtonLink from '@/ui/Button/ButtonLink';
 import AccountDropdown from '@/components/AccountDropdown/AccountDropdown';
 import { useProfile, useSession } from '@/lib/hooks/useProfile';
+import styles from './LoginButton.module.scss';
 
+// The header's account button: "Log in" when signed out, the account menu when signed in.
 const LoginButton = () => {
   const pathname = usePathname();
   const t = useTranslations('Auth');
@@ -17,23 +16,16 @@ const LoginButton = () => {
   const { data } = useProfile(session?.authenticated === true);
 
   return data ? (
-    <AccountDropdown label={data.email} />
+    <AccountDropdown email={data.email} />
   ) : (
-    <Link href="/signin">
-      <Button
-        className={clsx(styles.login, pathname === '/signin' ? styles.activeLogin : '')}
-        theme="white"
-      >
-        {t('logIn')}
-        <div className={styles.iconContainer}>
-          <img
-            className={styles.icon}
-            src={'/assets/icons/account-icon-hollow.svg'}
-            alt={''}
-          />
-        </div>
-      </Button>
-    </Link>
+    <ButtonLink
+      href="/signin"
+      theme="black"
+      size="xsmall"
+      className={clsx(styles.login, pathname === '/signin' && styles.activeLogin)}
+    >
+      {t('logIn')}
+    </ButtonLink>
   );
 };
 

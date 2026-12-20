@@ -1,21 +1,27 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
+import clsx from 'clsx';
 import { useProducts, useSubscriptions } from '@/lib/hooks/useProducts';
 import styles from './page.module.scss';
 import { normalizeStripeProducts } from '@/lib/utils/stripe';
-import { AccessTier, planFromProfile, canSelectPlan } from '@/lib/utils/profile';
+import { planFromProfile, canSelectPlan } from '@/lib/utils/profile';
 import { useProfile, useProfileLimits } from '@/lib/hooks/useProfile';
 import { useCheckoutDiscount, useSubscriptionCheckout } from '@/lib/hooks/useCheckout';
 import SubscriptionCard from '@/components/SubscriptionCard/SubscriptionCard';
+import AccountPage from '@/components/AccountPage/AccountPage';
+import PricingSwitch from '@/components/PricingSwitch/PricingSwitch';
+import { usePricing } from '@/components/PricingProvider/PricingProvider';
 import Button from '@/ui/Button/Button';
+import account from '@/styles/account.module.scss';
 import { BillingCycle } from '@/lib/types/payment';
 import { useLocale, useTranslations } from 'next-intl';
 import { convertToUsd } from '@/lib/utils/price';
 import { formatMoney, formatUsd } from '@/lib/pricing/format';
 import { discountedCents } from '@/lib/pricing/discount';
 import { useFormatDate } from '@/lib/hooks/useFormatDate';
-import { usePlanCopy } from '@/lib/hooks/usePlanCopy';
+import { usePlanName } from '@/lib/hooks/usePlanName';
+import { Plan } from '@/lib/types/profile';
 import type { StripeProduct } from '@/lib/api/stripe';
 import { methodPrice, useExternalPayment, usePaymentMethods } from '@/lib/hooks/usePaymentMethods';
 import PaymentMethodIcon from '@/components/PaymentMethodIcon/PaymentMethodIcon';
@@ -30,7 +36,9 @@ export default function PlansPage() {
   const { data: limits } = useProfileLimits();
   const { data: subscriptions } = useSubscriptions();
   const tPlans = useTranslations('Home.Plans');
-  const planCopy = usePlanCopy();
+  const { planCopy } = usePricing();
+  const planName = usePlanName();
+  const payWithId = useId();
   const tCard = useTranslations('PlanCard');
   const tBilling = useTranslations('Common.billing');
   const formatDate = useFormatDate();
@@ -54,14 +62,28 @@ export default function PlansPage() {
   const subscriptionCheckout = useSubscriptionCheckout();
   const isCheckoutLoading = subscriptionCheckout.isPending;
 
-  const tier: AccessTier | null = profile ? planFromProfile(profile, limits) : null;
+  const tier = profile ? planFromProfile(profile, limits) : null;
 
   if (isProductsLoading || isMeLoading || !tier) {
-    return <div style={{ padding: 24 }}>{t('loading')}</div>;
+    return (
+      <AccountPage
+        title={t('title')}
+        back
+      >
+        <p className={account.state}>{t('loading')}</p>
+      </AccountPage>
+    );
   }
 
   if (error) {
-    return <div style={{ padding: 24, color: 'red' }}>{t('loadFailed')}</div>;
+    return (
+      <AccountPage
+        title={t('title')}
+        back
+      >
+        <p className={account.error}>{t('loadFailed')}</p>
+      </AccountPage>
+    );
   }
 
   // Stripe price of a plan for the selected cycle in cents; null hides its card.
@@ -99,6 +121,12 @@ export default function PlansPage() {
     setExternalMethodId(externalId);
   };
 
+  // The chosen plan and cycle with what it costs by the chosen method, next to the Subscribe button.
+  const selectedCard = cards.find((card) => card.plan === selectedPlan);
+  const selectedPrice = externalPrice
+    ? formatMoney(externalPrice.price, externalPrice.currency, locale)
+    : selectedCard && formatUsd(selectedCard.usd);
+
   const togglePlan = (plan: PlanType) => {
     setSelectedPlan((prev) => (prev === plan ? null : plan));
   };
@@ -118,31 +146,27 @@ export default function PlansPage() {
   };
 
   return (
-    <div className={styles.wrap}>
+    <AccountPage
+      title={t('title')}
+      back
+    >
       {subscriptions && (
-        <div className={styles.block}>
-          <div className={styles.subHeader}>
-            <h2 className={styles.subsTitle}>{t('subscription')}</h2>
-            <div className={styles.switch}>
-              <button
-                type="button"
-                onClick={() => setCycle('monthly')}
-                className={cycle === 'monthly' ? styles.switchBtnActive : styles.switchBtn}
-              >
-                {tBilling('monthly')}
-              </button>
-              <button
-                type="button"
-                onClick={() => setCycle('yearly')}
-                className={cycle === 'yearly' ? styles.switchBtnActive : styles.switchBtn}
-              >
-                {tBilling('yearly')}
-              </button>
-            </div>
-          </div>
+        <>
+          <section className={styles.strip}>
+            <span>
+              {tier === Plan.Free
+                ? t.rich('currentFree', { ...planCopy.free, plan: planName(tier), b: (chunks) => <b>{chunks}</b> })
+                : t.rich('current', { plan: planName(tier), b: (chunks) => <b>{chunks}</b> })}
+            </span>
+            <PricingSwitch
+              size="small"
+              value={cycle}
+              onChange={setCycle}
+            />
+          </section>
 
           <div
-            className={styles.subGrid}
+            className={styles.tiles}
             role="radiogroup"
             aria-label={tPlans('title')}
           >
@@ -150,7 +174,7 @@ export default function PlansPage() {
               <SubscriptionCard
                 key={plan}
                 name={tPlans(`${plan}.title`)}
-                subtitle={planCopy[plan].subtitle}
+                summary={t(`summary.${plan}`, planCopy[plan])}
                 price={formatUsd(usd)}
                 fullPrice={discount ? formatUsd(discount.fullUsd) : undefined}
                 period={period}
@@ -160,9 +184,9 @@ export default function PlansPage() {
                     : undefined
                 }
                 priceNote={cycle === 'yearly' ? tCard('perMonthEquivalent', { price: formatUsd(usd / 12) }) : undefined}
-                renewal={tCard('renewsEvery', { period })}
-                features={planCopy[plan].points}
                 current={current}
+                dark={plan === 'premium'}
+                tag={plan === 'premium' ? t('routingTag') : undefined}
                 selection={{
                   selected: selectedPlan === plan,
                   onSelect: () => togglePlan(plan),
@@ -171,93 +195,109 @@ export default function PlansPage() {
               />
             ))}
 
-            {!normalizedSubscriptions && (
-              <p className={styles.emptyNote}>{t('empty')}</p>
-            )}
+            {!normalizedSubscriptions && <p className={account.state}>{t('empty')}</p>}
           </div>
 
-          <div className={styles.paymentSection}>
-            <h3 className={styles.paymentTitle}>{t('paymentMethod')}</h3>
-            <div className={styles.paymentMethods} role="radiogroup" aria-label={t('paymentMethod')}>
-              <label
-                className={paymentMethod === 'card' ? styles.paymentOptionActive : styles.paymentOption}
+          <section className={styles.payBar}>
+            <div className={styles.methods}>
+              <span
+                id={payWithId}
+                className={styles.payWith}
               >
-                <input
-                  type="radio"
-                  name="paymentMethod"
-                  value="card"
-                  checked={paymentMethod === 'card'}
-                  onChange={() => chooseMethod('card')}
-                  className={styles.paymentRadioInput}
-                />
-                <span className={styles.radioCircle} />
-                <img src="/assets/icons/cards.svg" alt="" height={20} />
-                {t('payWithCard')}
-              </label>
-              {externalMethods?.map((method) => {
-                const price = selectedPlan ? methodPrice(method, selectedPlan, cycleMonths) : undefined;
-                const isChosen = method.method_id === externalMethodId;
-                // A chosen plan the method does not sell cannot be paid with it.
-                const isDisabled = Boolean(selectedPlan) && !price;
-                return (
-                  <label
-                    key={method.method_id}
-                    className={
-                      isDisabled
-                        ? styles.paymentOptionDisabled
-                        : isChosen
-                          ? styles.paymentOptionActive
-                          : styles.paymentOption
-                    }
-                  >
-                    <input
-                      type="radio"
-                      name="paymentMethod"
-                      value={method.method_id}
-                      checked={isChosen}
-                      onChange={() => chooseMethod(null, method.method_id)}
-                      disabled={isDisabled}
-                      className={styles.paymentRadioInput}
-                    />
-                    <span className={styles.radioCircle} />
-                    {price
-                      ? tMethods('priced', {
-                          method: method.label,
-                          price: formatMoney(price.price, price.currency, locale),
-                        })
-                      : method.label}
-                    <PaymentMethodIcon src={method.icon} />
-                  </label>
-                );
-              })}
+                {t('payWith')}
+              </span>
+              <div
+                className={styles.methodList}
+                role="radiogroup"
+                aria-labelledby={payWithId}
+              >
+                <label className={clsx(styles.method, paymentMethod === 'card' && styles.methodActive)}>
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="card"
+                    checked={paymentMethod === 'card'}
+                    onChange={() => chooseMethod('card')}
+                    className={styles.methodInput}
+                  />
+                  {t('card')}
+                </label>
+                {externalMethods?.map((method) => {
+                  const price = selectedPlan ? methodPrice(method, selectedPlan, cycleMonths) : undefined;
+                  const isChosen = method.method_id === externalMethodId;
+                  // A chosen plan the method does not sell cannot be paid with it.
+                  const isDisabled = Boolean(selectedPlan) && !price;
+                  return (
+                    <label
+                      key={method.method_id}
+                      className={clsx(
+                        styles.method,
+                        isChosen && styles.methodActive,
+                        isDisabled && styles.methodDisabled,
+                      )}
+                    >
+                      <input
+                        type="radio"
+                        name="paymentMethod"
+                        value={method.method_id}
+                        checked={isChosen}
+                        onChange={() => chooseMethod(null, method.method_id)}
+                        disabled={isDisabled}
+                        className={styles.methodInput}
+                      />
+                      <PaymentMethodIcon
+                        src={method.icon}
+                        height={16}
+                      />
+                      {price
+                        ? tMethods('priced', {
+                            method: method.label,
+                            price: formatMoney(price.price, price.currency, locale),
+                          })
+                        : method.label}
+                    </label>
+                  );
+                })}
+              </div>
             </div>
-          </div>
 
-          <Button
-            theme="black"
-            size="small"
-            fullwidth
-            disabled={
-              !selectedPlan ||
-              (externalMethod ? !externalPrice : !paymentMethod) ||
-              isCheckoutLoading ||
-              externalPayment.isPending
-            }
-            className={styles.subscribeBtn}
-            onClick={handleSubscribe}
-          >
-            {isCheckoutLoading || externalPayment.isPending
-              ? tCommon('processing')
-              : externalPrice
-                ? tMethods('pay', { price: formatMoney(externalPrice.price, externalPrice.currency, locale) })
-                : t('subscribe')}
-          </Button>
+            <div className={styles.checkout}>
+              {selectedPlan && selectedPrice && (
+                <span className={styles.total}>
+                  {t.rich('total', {
+                    plan: tPlans(`${selectedPlan}.title`),
+                    cycle,
+                    price: selectedPrice,
+                    b: (chunks) => <b>{chunks}</b>,
+                  })}
+                </span>
+              )}
+              <Button
+                theme="black"
+                size="xsmall"
+                disabled={
+                  !selectedPlan ||
+                  (externalMethod ? !externalPrice : !paymentMethod) ||
+                  isCheckoutLoading ||
+                  externalPayment.isPending
+                }
+                className={styles.subscribeBtn}
+                onClick={handleSubscribe}
+              >
+                {isCheckoutLoading || externalPayment.isPending
+                  ? tCommon('processing')
+                  : externalPrice
+                    ? tMethods('pay', { price: formatMoney(externalPrice.price, externalPrice.currency, locale) })
+                    : t('subscribe')}
+              </Button>
+            </div>
+          </section>
           <PaymentUnavailableModal
             method={externalPayment.unavailable}
             onClose={externalPayment.close}
           />
-        </div>
+        </>
       )}
-    </div>
+    </AccountPage>
   );
 }

@@ -1,0 +1,76 @@
+@use '@/styles/variables' as v;
+@use '@/styles/mixins' as m;
+
+// Shared by the account pages (/profile and the pages under it): the bordered card, the forms in it,
+// their messages. The frame (way back, title) is components/AccountPage.
+
+$border: #eceef1;
+
+// The bordered card (ui/Card theme="white" + this class).
+.panel.panel {
+  padding: 20px;
+  border-color: $border;
+  border-radius: 20px;
+
+  @include m.mobile {
+    padding: 16px;
+  }
+}
+
+// The same card holding rows (label and value on one side, an action on the other).
+.rows.rows {
+  padding: 4px 20px;
+  border-color: $border;
+  border-radius: 20px;
+
+  @include m.mobile {
+    padding: 4px 16px;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+
+  & + & {
+    border-top: 1px solid $border;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 520px;
+}
+
+// The primary pill of a form, as wide as its text.
+.submit {
+  align-self: flex-start;
+}
+
+.text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.hint {
+  margin: 0;
+  font-size: 13px;
+  color: v.$colorHint;
+}
+
+.error {
+  margin: 0;
+  color: v.$colorError;
+  font-size: 14px;
+}
+
+.state {
+  font-size: 15px;
+  color: v.$colorHint;
+}

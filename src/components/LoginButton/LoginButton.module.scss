@@ -1,34 +1,19 @@
 @use '@/styles/variables.scss' as variables;
 @use '@/styles/mixins.scss' as mixins;
 
+// Doubled: wins over the button's own size on phones.
 .login.login {
-  height: 52px;
-  font-size: variables.$textSizeS;
-  margin-inline-start: 36px;
-  position: relative;
-  padding-inline-end: 50px;
-  padding-inline-start: 30px;
+  height: 44px;
+  padding: 0 22px;
+  font-size: variables.$textSizeXS;
 
   @include mixins.mobile {
-    margin-inline-start: 0;
-    height: 48px;
+    height: 40px;
+    padding: 0 18px;
+    font-size: 15px;
   }
 }
 
 .activeLogin {
   font-weight: 700;
-}
-
-.iconContainer {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: variables.$colorGrey;
-  position: absolute;
-  top: 50%;
-  inset-inline-end: 8px;
-  transform: translateY(-50%);
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }

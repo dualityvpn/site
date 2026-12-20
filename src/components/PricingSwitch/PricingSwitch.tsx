@@ -12,6 +12,8 @@ type Props = {
   onChange: (v: BillingCycle) => void;
   className?: string;
   yearlyBadge?: string; // e.g., "-25%"
+  /** small: the compact switch of the account pages. */
+  size?: 'regular' | 'small';
 };
 
 export default function PricingSwitch({
@@ -19,6 +21,7 @@ export default function PricingSwitch({
   onChange,
   className,
   yearlyBadge = '',
+  size = 'regular',
 }: Props) {
   const t = useTranslations('Common.billing');
   const setMonthly = useCallback(() => onChange('monthly'), [onChange]);
@@ -42,7 +45,7 @@ export default function PricingSwitch({
       aria-label={t('aria')}
       tabIndex={0}
       onKeyDown={onKeyDown}
-      className={clsx(styles.switch, className)}
+      className={clsx(styles.switch, size === 'small' && styles.small, className)}
       data-value={value}
     >
       <div

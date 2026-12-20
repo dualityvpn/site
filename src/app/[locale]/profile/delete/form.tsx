@@ -3,9 +3,12 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import AccountPage from '@/components/AccountPage/AccountPage';
+import Card from '@/ui/Card/Card';
 import Button from '@/ui/Button/Button';
 import ConfirmationModal from '@/components/ConfirmationModal/ConfirmationModal';
 import { useDeleteAccount } from '@/lib/hooks/useProfile';
+import account from '@/styles/account.module.scss';
 import styles from './form.module.scss';
 
 export default function DeleteAccountForm() {
@@ -27,9 +30,7 @@ export default function DeleteAccountForm() {
         router.push('/');
       },
       onError: (error) => {
-        const errorMessage = typeof error === 'string'
-          ? error
-          : error?.message || error?.error || t('failed');
+        const errorMessage = typeof error === 'string' ? error : error?.message || error?.error || t('failed');
         setFormError(errorMessage);
         setIsModalOpen(false);
       },
@@ -42,35 +43,45 @@ export default function DeleteAccountForm() {
   };
 
   return (
-    <div className={styles.root}>
-      <h1 className={styles.title}>{t('title')}</h1>
-
-      <div className={styles.warningSection}>
-        <h2 className={styles.warningTitle}>{t('warningTitle')}</h2>
-        <p className={styles.warningText}>{t('warningIntro')}</p>
-        <ul className={styles.warningList}>
-          <li>{t('lossAccount')}</li>
-          <li>{t('lossData')}</li>
-          <li>{t('lossSubscription')}</li>
-          <li>{t('lossSession')}</li>
-        </ul>
-        <p className={styles.warningText}>{t('warningNote')}</p>
-      </div>
-
-      {formError && (
-        <p role="alert" className={styles.error}>
-          {formError}
-        </p>
-      )}
-
-      <Button
-        theme="black"
-        size="medium"
-        onClick={handleDeleteClick}
-        disabled={isPending}
+    <AccountPage
+      title={t('title')}
+      back
+    >
+      <Card
+        theme="white"
+        className={account.panel}
       >
-        {t('submit')}
-      </Button>
+        <div className={account.form}>
+          <h2 className={styles.warningTitle}>{t('warningTitle')}</h2>
+          <p className={account.text}>{t('warningIntro')}</p>
+          <ul className={styles.warningList}>
+            <li>{t('lossAccount')}</li>
+            <li>{t('lossData')}</li>
+            <li>{t('lossSubscription')}</li>
+            <li>{t('lossSession')}</li>
+          </ul>
+          <p className={account.text}>{t('warningNote')}</p>
+
+          {formError && (
+            <p
+              role="alert"
+              className={account.error}
+            >
+              {formError}
+            </p>
+          )}
+
+          <Button
+            theme="black"
+            size="xsmall"
+            className={account.submit}
+            onClick={handleDeleteClick}
+            disabled={isPending}
+          >
+            {t('submit')}
+          </Button>
+        </div>
+      </Card>
 
       <ConfirmationModal
         isOpen={isModalOpen}
@@ -83,7 +94,6 @@ export default function DeleteAccountForm() {
         isLoading={isPending}
         variant="danger"
       />
-    </div>
+    </AccountPage>
   );
 }
-
