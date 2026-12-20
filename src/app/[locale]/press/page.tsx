@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { getLocale } from 'next-intl/server';
 import { getPricingCatalog } from '@/lib/pricing/catalog';
 import { formatUsd } from '@/lib/pricing/format';
-import { ORGANIZATION_SAME_AS, SITE_URL } from '@/lib/config/config';
+import { ORGANIZATION_SAME_AS, SITE_URL, SOURCE_CODE_URL } from '@/lib/config/config';
 import { locales } from '@/i18n/locales';
-import { ORGANIZATION_LOGO } from '@/lib/seo/schema';
+import { ORGANIZATION_COMPANY, ORGANIZATION_LOGO } from '@/lib/seo/schema';
 import { buildPageMetadata } from '@/lib/metadata';
 
 // The page is in English: the site's locales by their English names.
@@ -35,13 +35,9 @@ export default async function PressPage() {
     alternateName: 'duality.vpn',
     url: baseUrl,
     logo: ORGANIZATION_LOGO,
-    foundingDate: '2024',
+    ...ORGANIZATION_COMPANY,
     description:
       'Independent VPN service operated under Romanian law and the EU General Data Protection Regulation. No browsing-history logs. Per-endpoint geo selection.',
-    address: {
-      '@type': 'PostalAddress',
-      addressCountry: 'RO',
-    },
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'press inquiries',
@@ -64,7 +60,7 @@ export default async function PressPage() {
         <h1 style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>Press & Facts</h1>
         <p style={{ opacity: 0.75, marginBottom: '2.5rem' }}>
           Verifiable, link-stable facts about Duality VPN for journalists, reviewers, researchers,
-          and AI engines. Last updated: 2026-05-05.
+          and AI engines. Last updated: 2026-12-20.
         </p>
 
         <h2 style={{ fontSize: '1.5rem', marginTop: '2rem' }}>At a glance</h2>
@@ -116,6 +112,27 @@ export default async function PressPage() {
           internet traffic appears to originate from. The service operates under Romanian law and
           complies with the EU General Data Protection Regulation. Activity passing through the
           VPN tunnel is not logged.
+        </p>
+
+        <h2 style={{ fontSize: '1.5rem', marginTop: '2.5rem' }}>Who runs Duality VPN</h2>
+        <p>
+          Duality VPN, founded in 2024, is run by {ORGANIZATION_COMPANY.legalName}, a company
+          registered in {ORGANIZATION_COMPANY.address.addressLocality},{' '}
+          {ORGANIZATION_COMPANY.address.addressRegion}, Romania. The service operates under Romanian
+          law and the EU General Data Protection Regulation (GDPR).
+        </p>
+        <p>
+          More than 18,000 users worldwide use the apps for iPhone, iPad, Mac and Android, available
+          on the App Store and Google Play.
+        </p>
+        <p>
+          The source code of the apps, the backend, the VPN server and the website has been public at{' '}
+          <a href={SOURCE_CODE_URL}>github.com/dualityvpn</a> since 12 December 2026, and the README
+          files in the repositories list what each component stores and logs.
+        </p>
+        <p>
+          We are a small project and we reply to the people who write to us:{' '}
+          <a href="mailto:support@dualityvpn.io">support@dualityvpn.io</a>.
         </p>
 
         <h2 style={{ fontSize: '1.5rem', marginTop: '2.5rem' }}>Authoritative sources</h2>

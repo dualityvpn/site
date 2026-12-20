@@ -347,6 +347,28 @@ $bodyColor: #3c3c43;
   }
 }
 
+// The direct answer under the hero: a heading and a few paragraphs of plain text.
+.answer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 880px;
+  font-size: v.$textSizeM;
+
+  h2 {
+    font-size: v.$textSizeL;
+    font-weight: 600;
+
+    @include m.mobile {
+      font-size: v.$textSizeM;
+    }
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
 .more {
   display: flex;
   flex-direction: column;

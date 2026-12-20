@@ -14,7 +14,7 @@ import BreadcrumbSchema from '@/components/BreadcrumbSchema/BreadcrumbSchema';
 import shared from '@/styles/shared.module.scss';
 import { headers } from 'next/headers';
 import { Metadata } from 'next';
-import { getAggregateOfferJsonLd, ORGANIZATION_LOGO } from '@/lib/seo/schema';
+import { getAggregateOfferJsonLd, ORGANIZATION_COMPANY, ORGANIZATION_LOGO } from '@/lib/seo/schema';
 import { canonicalUrl, getRequestPagePath, localizedUrl } from '@/lib/seo/urls';
 import { defaultLocale } from '@/i18n/locales';
 import { APP_STORE_ID, ORGANIZATION_SAME_AS, SITE_URL } from '@/lib/config/config';
@@ -92,6 +92,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         sameAs: ORGANIZATION_SAME_AS,
         description:
           'Privacy-focused VPN service providing encrypted internet connections. Browsing history is not logged.',
+        ...ORGANIZATION_COMPANY,
       },
       {
         '@type': 'WebSite',

@@ -5,6 +5,7 @@ import { landingPageLocales, landingPath, type LandingKind } from '@/data/landin
 import { getLandingContent, getLandingUi, landingTextLocale, publishedLandingPages } from '@/lib/landing/content';
 import { breadcrumbJsonLd } from '@/lib/seo/schema';
 import { localizedUrl } from '@/lib/seo/urls';
+import LandingSection from './LandingSection';
 import NextSteps from './NextSteps';
 import styles from './LandingPage.module.scss';
 
@@ -56,6 +57,12 @@ export default async function LandingHub({ kind, locale }: Props) {
           <Link href="/">{ui.home}</Link> › <span>{hub.navLabel}</span>
         </nav>
         <h1 className={styles.title}>{hub.h1}</h1>
+        {hub.answer && (
+          <LandingSection
+            section={hub.answer}
+            locale={textLocale}
+          />
+        )}
         <p className={styles.lead}>{hub.intro}</p>
         <ul className={styles.cards}>
           {pages.map((page) => (

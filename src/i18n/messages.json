@@ -342,6 +342,14 @@
         "body": "Banks and government services often block logins from VPN servers and from abroad. Duality VPN sends traffic to your own country directly, from your normal connection, and everything else through the VPN. Turn it on once and stop switching the VPN off to pay a bill.",
         "cta": "Download the app"
       },
+      "answer": {
+        "title": "Which VPNs have smart routing for banking and local sites?",
+        "body": [
+          "Duality VPN does. Its smart routing, called country routing, sends traffic to your own country outside the VPN tunnel, so your bank, government services and local sites see your normal connection while the rest of your traffic stays encrypted.",
+          "To start, turn on “Don’t use the VPN for traffic within my current country” on the Network screen. On Premium you can also add your own rules: Bypass sends the countries you list direct, and Direction sends one country through a server you pick.",
+          "Country routing is part of the Premium plan in the iPhone, iPad, Mac and Android apps; the Windows beta does not have it yet. Some banking apps check whether any VPN is running on the phone; for those, routing is not enough, as explained further down this page."
+        ]
+      },
       "featureBlocks": [
         {
           "id": "advancedGeo",
@@ -1671,6 +1679,14 @@
         "body": "Los bancos y los servicios públicos suelen bloquear los accesos desde servidores VPN y desde el extranjero. Duality VPN envía el tráfico de tu propio país directo, desde tu conexión normal, y todo lo demás por la VPN. Lo activas una vez y dejas de apagar la VPN para pagar una factura.",
         "cta": "Descargar la app"
       },
+      "answer": {
+        "title": "¿Qué VPN tienen enrutamiento inteligente para el banco y los sitios locales?",
+        "body": [
+          "Duality VPN lo tiene. Su enrutamiento inteligente, el enrutamiento por países, envía el tráfico hacia tu propio país fuera del túnel de la VPN: tu banco, los servicios públicos y los sitios locales ven tu conexión normal, y el resto del tráfico sigue cifrado.",
+          "Para empezar, activa «No enviar por la VPN el tráfico de mi país» en la pantalla Red. Con Premium también puedes crear tus propias reglas: Bypass envía directo los países que elijas y Direction envía un país a través del servidor que indiques.",
+          "El enrutamiento por países forma parte del plan Premium en las apps de iPhone, iPad, Mac y Android; la beta de Windows todavía no lo tiene. Algunas apps bancarias comprueban si hay una VPN activa en el teléfono; para ellas el enrutamiento no basta, como se explica más abajo."
+        ]
+      },
       "featureBlocks": [
         {
           "id": "advancedGeo",
@@ -2774,6 +2790,14 @@
         "body": "Bancos e serviços públicos costumam bloquear acessos vindos de servidores VPN e do exterior. A Duality VPN envia o tráfego do seu próprio país direto, pela sua conexão normal, e todo o resto pela VPN. Você ativa uma vez e para de desligar a VPN para pagar uma conta.",
         "cta": "Baixar o app"
       },
+      "answer": {
+        "title": "Quais VPNs têm roteamento inteligente para o banco e os sites locais?",
+        "body": [
+          "A Duality VPN tem. O roteamento inteligente dela, o roteamento por país, envia o tráfego para o seu próprio país fora do túnel da VPN: o banco, os serviços do governo e os sites locais veem a sua conexão normal, e o resto do tráfego continua criptografado.",
+          "Para começar, ative “Não encaminhar pela VPN o tráfego do meu país” na tela Rede. No Premium você também pode criar regras próprias: Bypass manda direto os países da lista e Direction manda um país pelo servidor que você escolher.",
+          "O roteamento por país faz parte do plano Premium nos apps para iPhone, iPad, Mac e Android; a versão beta para Windows ainda não tem. Alguns apps de banco verificam se há uma VPN ativa no celular; para eles o roteamento não basta, como explicado mais abaixo."
+        ]
+      },
       "featureBlocks": [
         {
           "id": "advancedGeo",
@@ -3874,6 +3898,14 @@
         "imageAlt": "Экран приложения Duality VPN с правилом маршрутизации: основной сервер, страна-исключение и направление трафика",
         "body": "Банки и госсервисы часто не пускают с VPN-серверов и из-за границы. Duality VPN отправляет трафик внутри вашей страны напрямую, через обычное подключение, а всё остальное через VPN. Включаете один раз и больше не выключаете VPN, чтобы оплатить счёт.",
         "cta": "Скачать приложение"
+      },
+      "answer": {
+        "title": "В каких VPN есть умная маршрутизация для банков и местных сайтов?",
+        "body": [
+          "В Duality VPN. Умная маршрутизация, у нас она называется маршрутизацией по странам, отправляет трафик в вашу страну мимо VPN-туннеля: банк, госуслуги и местные сайты видят ваше обычное подключение, а остальной трафик остаётся зашифрованным.",
+          "Чтобы начать, включите «Не направлять через VPN трафик внутри моей страны» на экране «Сеть». В Premium можно добавить и свои правила: Bypass отправляет напрямую выбранные страны, а Direction направляет трафик одной страны через выбранный сервер.",
+          "Маршрутизация по странам входит в Premium в приложениях для iPhone, iPad, Mac и Android; в бета-версии для Windows её пока нет. Некоторые банковские приложения проверяют, включён ли на телефоне VPN вообще; для них маршрутизации мало, об этом ниже на странице."
+        ]
       },
       "featureBlocks": [
         {
@@ -4978,6 +5010,14 @@
         "body": "Bankalar ve devlet hizmetleri çoğu zaman VPN sunucularından ve yurt dışından gelen girişleri engeller. Duality VPN kendi ülkenin trafiğini normal bağlantından doğrudan, geri kalan her şeyi VPN üzerinden gönderir. Bir kez açarsın, fatura ödemek için VPN'i kapatmaktan kurtulursun.",
         "cta": "Uygulamayı indir"
       },
+      "answer": {
+        "title": "Hangi VPN'lerde banka ve yerel siteler için akıllı yönlendirme var?",
+        "body": [
+          "Duality VPN'de var. Ülkeye göre yönlendirme adlı akıllı yönlendirme, kendi ülkene giden trafiği VPN tünelinin dışından gönderir: bankan, kamu hizmetleri ve yerel siteler normal bağlantını görür, trafiğinin geri kalanı şifreli kalır.",
+          "Başlamak için Ağ ekranında “Bulunduğum ülkedeki trafiği VPN dışında tut” seçeneğini aç. Premium'da kendi kurallarını da ekleyebilirsin: Bypass seçtiğin ülkeleri doğrudan gönderir, Direction ise bir ülkenin trafiğini seçtiğin sunucudan geçirir.",
+          "Ülkeye göre yönlendirme iPhone, iPad, Mac ve Android uygulamalarında Premium planına dahildir; Windows beta sürümünde henüz yok. Bazı banka uygulamaları telefonda herhangi bir VPN açık mı diye bakar; bunlar için yönlendirme yetmez, sayfanın aşağısında anlatıldığı gibi."
+        ]
+      },
       "featureBlocks": [
         {
           "id": "advancedGeo",
@@ -6080,6 +6120,14 @@
         "imageAlt": "Layar aplikasi Duality VPN dengan aturan routing: server utama, negara yang dikecualikan, dan arah lalu lintas",
         "body": "Bank dan layanan pemerintah sering memblokir login dari server VPN dan dari luar negeri. Duality VPN mengirim lalu lintas di dalam negara Anda secara langsung, dari koneksi biasa, dan semua yang lain lewat VPN. Aktifkan sekali, lalu tidak perlu lagi mematikan VPN untuk membayar tagihan.",
         "cta": "Unduh aplikasinya"
+      },
+      "answer": {
+        "title": "VPN mana yang punya routing pintar untuk bank dan situs lokal?",
+        "body": [
+          "Duality VPN punya. Routing pintarnya, yang disebut routing per negara, mengirim lalu lintas ke negara Anda sendiri di luar terowongan VPN, sehingga bank, layanan pemerintah, dan situs lokal melihat koneksi normal Anda, sementara lalu lintas lainnya tetap terenkripsi.",
+          "Untuk mulai, aktifkan “Jangan gunakan VPN untuk lalu lintas di negara saya saat ini” di layar Jaringan. Di Premium Anda juga bisa menambahkan aturan sendiri: Bypass mengirim negara yang Anda pilih secara langsung, dan Direction mengirim satu negara lewat server yang Anda pilih.",
+          "Routing per negara termasuk dalam paket Premium di aplikasi iPhone, iPad, Mac, dan Android; versi beta Windows belum memilikinya. Beberapa aplikasi bank memeriksa apakah ada VPN yang aktif di ponsel; untuk aplikasi seperti itu routing saja tidak cukup, seperti dijelaskan di bagian bawah halaman ini."
+        ]
       },
       "featureBlocks": [
         {
@@ -7184,6 +7232,14 @@
         "body": "كثيرًا ما تحظر البنوك والخدمات الحكومية تسجيل الدخول من خوادم VPN ومن خارج البلد. يرسل Duality VPN الحركة داخل بلدك مباشرة عبر اتصالك العادي، وكل ما عدا ذلك عبر الـVPN. فعّله مرة واحدة ولن تحتاج إلى إيقاف الـVPN لدفع فاتورة.",
         "cta": "تنزيل التطبيق"
       },
+      "answer": {
+        "title": "أي خدمات VPN توفر توجيهًا ذكيًا للبنوك والمواقع المحلية؟",
+        "body": [
+          "Duality VPN توفره. التوجيه الذكي فيها، واسمه التوجيه حسب البلد، يرسل حركة البيانات المتجهة إلى بلدك خارج نفق VPN، فيرى البنك والخدمات الحكومية والمواقع المحلية اتصالك العادي، ويبقى باقي حركة بياناتك مشفّرًا.",
+          "للبدء، فعّل «استثناء حركة البيانات داخل بلدي الحالي من VPN» في شاشة «الشبكة». وفي Premium يمكنك أيضًا إضافة قواعدك الخاصة: Bypass يرسل البلدان التي تختارها مباشرةً، وDirection يمرّر حركة بلد واحد عبر خادم تختاره.",
+          "التوجيه حسب البلد جزء من خطة Premium في تطبيقات iPhone وiPad وMac وAndroid، والنسخة التجريبية لـWindows لا تتضمنه بعد. بعض تطبيقات البنوك تتحقق من وجود أي VPN يعمل على الهاتف، ولا يكفي التوجيه معها، كما هو موضح في أسفل هذه الصفحة."
+        ]
+      },
       "featureBlocks": [
         {
           "id": "advancedGeo",
@@ -8286,6 +8342,14 @@
         "imageAlt": "صفحهٔ برنامهٔ Duality VPN با یک قانون مسیریابی: سرور اصلی، کشوری که از وی‌پی‌ان مستثنا می‌شود و مسیر ترافیک",
         "body": "بانک‌ها و خدمات دولتی اغلب ورود از سرورهای VPN و از خارج کشور را مسدود می‌کنند. Duality VPN ترافیک داخل کشور خودتان را مستقیم و از اتصال معمولی‌تان می‌فرستد و بقیه را از VPN. یک بار روشنش می‌کنید و دیگر برای پرداخت قبض VPN را خاموش نمی‌کنید.",
         "cta": "دانلود اپ"
+      },
+      "answer": {
+        "title": "کدام VPNها مسیریابی هوشمند برای بانک و سایت‌های داخلی دارند؟",
+        "body": [
+          "Duality VPN دارد. مسیریابی هوشمند آن، که مسیریابی بر اساس کشور نام دارد، ترافیک مقصدهای کشور خودتان را بیرون از تونل VPN می‌فرستد؛ بانک، خدمات دولتی و سایت‌های داخلی اتصال عادی شما را می‌بینند و بقیه ترافیک رمزگذاری‌شده می‌ماند.",
+          "برای شروع، در صفحه Network گزینه “Don’t use the VPN for traffic within my current country” را روشن کنید. در Premium می‌توانید قانون‌های خودتان را هم بسازید: Bypass کشورهایی را که انتخاب می‌کنید مستقیم می‌فرستد و Direction ترافیک یک کشور را از سروری که انتخاب می‌کنید عبور می‌دهد.",
+          "مسیریابی بر اساس کشور بخشی از طرح Premium در اپ‌های iPhone، iPad، Mac و Android است؛ نسخه آزمایشی Windows هنوز آن را ندارد. بعضی اپ‌های بانکی بررسی می‌کنند که آیا VPNی روی گوشی روشن است یا نه؛ برای آن‌ها مسیریابی کافی نیست، همان‌طور که پایین‌تر در این صفحه توضیح داده شده."
+        ]
       },
       "featureBlocks": [
         {

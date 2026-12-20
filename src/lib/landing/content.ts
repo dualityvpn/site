@@ -34,6 +34,9 @@ export const blockSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('ol'), items: z.array(text).min(1) }),
 ]);
 
+/** A titled part of an operator's text: an h2 and its blocks. */
+const sectionSchema = z.object({ heading: text, blocks: z.array(blockSchema).min(1) });
+
 export const faqEntrySchema = z.object({ question: text, answer: text });
 
 const landingContentSchema = z.object({
@@ -45,13 +48,21 @@ const landingContentSchema = z.object({
   metaDescription: text,
   h1: text,
   lead: z.array(text).min(1),
-  sections: z.array(z.object({ heading: text, blocks: z.array(blockSchema).min(1) })).min(1),
+  sections: z.array(sectionSchema).min(1),
   faq: z.array(faqEntrySchema).min(1),
   /** The day the text last changed in substance (YYYY-MM-DD): the page's lastmod in the sitemap. */
   updated: z.iso.date().optional(),
 });
 
-const hubSchema = z.object({ navLabel: text, metaTitle: text, metaDescription: text, h1: text, intro: text });
+const hubSchema = z.object({
+  navLabel: text,
+  metaTitle: text,
+  metaDescription: text,
+  h1: text,
+  /** A direct answer under the heading, above the intro. */
+  answer: sectionSchema.optional(),
+  intro: text,
+});
 
 const featuredSchema = z.object({ kind: z.enum(LANDING_KINDS), slug: text, label: text });
 
@@ -73,6 +84,7 @@ const landingUiSchema = z.object({
 });
 
 export type LandingBlock = z.infer<typeof blockSchema>;
+export type LandingSection = z.infer<typeof sectionSchema>;
 export type LandingFaqEntry = z.infer<typeof faqEntrySchema>;
 export type LandingContent = z.infer<typeof landingContentSchema>;
 export type LandingUi = z.infer<typeof landingUiSchema>;
