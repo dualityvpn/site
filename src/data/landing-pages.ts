@@ -104,8 +104,14 @@ export const LANDING_PAGES: LandingPage[] = [
   },
   {
     ...notWorking('chatgpt'),
-    related: [notWorking('discord'), vpnFor('mac'), vpnFor('iphone')],
+    related: [notWorking('claude'), notWorking('discord'), vpnFor('mac'), vpnFor('iphone')],
     blog: ['vpn-vs-proxy-vs-tor'],
+  },
+  {
+    ...notWorking('claude'),
+    related: [notWorking('chatgpt'), vpnFor('mac'), vpnFor('iphone')],
+    blog: ['vpn-vs-proxy-vs-tor'],
+    locales: ['en', 'ru'],
   },
   {
     ...notWorking('pubg-mobile'),
