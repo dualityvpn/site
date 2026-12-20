@@ -4,6 +4,9 @@ import createNextIntlPlugin from 'next-intl/plugin';
 import path from 'path';
 import { locales } from './src/i18n/locales';
 import { MINI_APP_PATH, TELEGRAM_WEB_ORIGIN } from './src/lib/config/config';
+import { readSiteFacts } from './src/lib/content/site-facts';
+
+const siteFacts = readSiteFacts();
 
 const securityHeaders = [
   {
@@ -34,6 +37,11 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  // The operator's figures from the private assets (lib/config/site-facts.ts reads them).
+  env: {
+    SITE_FACT_USERS: String(siteFacts.users),
+    SITE_FACT_SERVER_COUNTRIES: String(siteFacts.serverCountries),
+  },
   // duality-config reads its JSON with node:fs at runtime: the catalogue named by
   // DUALITY_CONFIG_CATALOG (the image copies catalog/ next to the server), else its
   // own. Keep it out of the bundle and copy its files into the standalone output
