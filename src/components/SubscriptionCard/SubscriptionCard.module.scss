@@ -1,43 +1,56 @@
 @use '@/styles/variables' as v;
 @use '@/styles/mixins';
 
-// --card-* are set in the Mini App (globals.scss); the website uses the fallbacks.
+$border: #eceef1;
+$hintOnDark: #9ca3af;
+
 .card {
-  flex: 1 1 280px;
+  position: relative;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 20px;
+  gap: 6px;
+  padding: 18px 22px;
   border-radius: 20px;
-  border: 2px solid var(--card-border, #{v.$colorGrey});
-  background: var(--card-bg, #{v.$colorWhite});
-  color: var(--card-text, #{v.$colorBlack});
+  border: 2px solid $border;
+  background: v.$colorWhite;
+  color: v.$colorBlack;
   transition:
     border-color 0.15s ease,
-    transform 0.15s ease;
+    box-shadow 0.15s ease;
 
   @include mixins.smallMobile {
     padding: 16px;
   }
 }
 
-.offer,
-.selected,
-.current {
-  border-color: var(--card-accent, #{v.$colorBlack});
+.dark {
+  border-color: v.$colorBlack;
+  background: v.$colorBlack;
+  color: v.$colorWhite;
+}
+
+.selected {
+  border-color: v.$colorBlack;
+}
+
+// A black tile cannot show a black edge: a ring around it instead.
+.dark.selected {
+  box-shadow:
+    0 0 0 3px v.$colorWhite,
+    0 0 0 5px v.$colorBlack;
 }
 
 .selectable {
   cursor: pointer;
 
   &:hover {
-    transform: translateY(-2px);
+    border-color: v.$colorBlack;
   }
 
   &:focus-visible {
-    outline: 3px solid var(--card-accent, #{v.$colorBlack});
-    outline-offset: 2px;
+    outline: 3px solid v.$colorBlack;
+    outline-offset: 3px;
   }
 }
 
@@ -46,11 +59,43 @@
   cursor: not-allowed;
 }
 
+.tag {
+  position: absolute;
+  top: -16px;
+  inset-inline-end: 18px;
+  padding: 4px 10px;
+  line-height: 1.2;
+  border-radius: 999px;
+  background: v.$colorWhite;
+  color: v.$colorBlack;
+  font-size: v.$textSizeXXS;
+  font-weight: 500;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 15%);
+  transform: rotate(6deg);
+
+  :global(html[dir='rtl']) & {
+    transform: rotate(-6deg);
+  }
+}
+
+.main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
 .head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
 }
 
@@ -62,80 +107,69 @@
 }
 
 .badge {
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-radius: 999px;
-  background: var(--card-accent, #{v.$colorBlack});
-  color: var(--card-accent-text, #{v.$colorWhite});
+  background: v.$colorBlack;
+  color: v.$colorWhite;
   font-size: v.$textSizeXXS;
-  font-weight: 600;
-  line-height: 1.4;
+  font-weight: 500;
   white-space: nowrap;
+
+  .dark & {
+    background: v.$colorWhite;
+    color: v.$colorBlack;
+  }
 }
 
-.subtitle {
-  margin: -6px 0 0;
-  font-size: 14px;
+.summary {
+  margin: 0;
+  font-size: 13px;
   line-height: 1.4;
-  color: var(--card-hint, #{v.$colorHint});
-}
+  color: v.$colorHint;
 
-.priceBlock {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  .dark & {
+    color: $hintOnDark;
+  }
 }
 
 .price {
   margin: 0;
+  flex-shrink: 0;
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px;
+  flex-direction: column;
+  align-items: flex-end;
 }
 
 .amount {
-  font-size: 34px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 26px;
   font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.01em;
+}
 
-  @include mixins.smallMobile {
-    font-size: 30px;
+.per,
+.note {
+  font-size: v.$textSizeXXS;
+  color: v.$colorHint;
+
+  .dark & {
+    color: $hintOnDark;
   }
 }
 
-.per {
-  font-size: v.$textSizeXS;
-  color: var(--card-hint, #{v.$colorHint});
-}
-
 .fullPrice {
-  font-size: v.$textSizeS;
-  color: var(--card-hint, #{v.$colorHint});
-}
+  font-size: 15px;
+  font-weight: 400;
+  color: v.$colorHint;
 
-.offer {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.4;
-  font-weight: 600;
+  .dark & {
+    color: $hintOnDark;
+  }
 }
 
 .note {
   margin: 0;
   font-size: 13px;
-  line-height: 1.4;
-  color: var(--card-hint, #{v.$colorHint});
-}
-
-.status {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.statusDetail {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
 }

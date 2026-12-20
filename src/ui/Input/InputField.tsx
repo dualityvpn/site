@@ -18,6 +18,8 @@ export interface InputFieldProps extends Omit<React.InputHTMLAttributes<HTMLInpu
   onValueChange?: (value: string) => void;
   /** Validate with Zod on each change (default: only onBlur) */
   validateOnChange?: boolean;
+  /** The small field of the account pages: a 13px grey label, a slimmer box. */
+  compact?: boolean;
   className?: string;
 }
 
@@ -60,6 +62,7 @@ const InputField = React.forwardRef<HTMLInputElement, InputFieldProps>(
       error: errorProp,
       onValueChange,
       validateOnChange = false,
+      compact = false,
       className,
       id,
       onChange, // external
@@ -101,7 +104,7 @@ const InputField = React.forwardRef<HTMLInputElement, InputFieldProps>(
     const actualType = isPassword ? (showPassword ? 'text' : 'password') : type;
 
     return (
-      <div className={clsx(styles.field, className)}>
+      <div className={clsx(styles.field, compact && styles.compact, className)}>
         {label ? (
           <label
             htmlFor={inputId}

@@ -1,52 +1,31 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
-import {
-  useFloating,
-  offset,
-  flip,
-  shift,
-  size,
-  useClick,
-  useDismiss,
-  useRole,
-  useInteractions,
-} from '@floating-ui/react';
+import { useFloating, offset, flip, shift, useClick, useDismiss, useRole, useInteractions } from '@floating-ui/react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { useSignOut } from '@/lib/hooks/useProfile';
-import styles from './AccountDropdown.module.scss';
 import clsx from 'clsx';
-import Button from '@/ui/Button/Button';
-import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/routing';
+import { useLogOut } from '@/lib/hooks/useProfile';
+import Button from '@/ui/Button/Button';
+import styles from './AccountDropdown.module.scss';
 
 type AccountDropdownProps = {
-  label: string;
+  /** The account's e-mail: only its first letter is shown. */
+  email: string;
 };
 
-export default function AccountDropdown({ label }: AccountDropdownProps) {
+export default function AccountDropdown({ email }: AccountDropdownProps) {
   const t = useTranslations('Account.menu');
   const [open, setOpen] = useState(false);
-  const [floatingWidth, setFloatingWidth] = useState<number | undefined>(undefined);
   const prefersReducedMotion = useReducedMotion();
-  const router = useRouter();
-  const { mutate: signOut, isPending: isSigningOut } = useSignOut();
+  const { logOut, isPending: isSigningOut } = useLogOut();
 
   const { refs, context } = useFloating({
     open,
     onOpenChange: setOpen,
     placement: 'bottom-end',
-    middleware: [
-      offset(8),
-      flip(),
-      shift(),
-      size({
-        apply({ rects }) {
-          setFloatingWidth(rects.reference.width);
-        },
-      }),
-    ],
+    middleware: [offset(8), flip(), shift()],
   });
 
   const click = useClick(context);
@@ -63,21 +42,22 @@ export default function AccountDropdown({ label }: AccountDropdownProps) {
   return (
     <div className={styles.wrapper}>
       <Button
-        theme={'white'}
+        theme="black"
+        size="xsmall"
         className={styles.trigger}
         ref={refs.setReference}
         {...getReferenceProps()}
         aria-haspopup="menu"
         aria-expanded={open}
+        aria-label={t('account')}
       >
-        <span className={styles.label}>{label}</span>
-        <div className={styles.iconContainer}>
-          <img
-            className={styles.icon}
-            src={'/assets/icons/account-icon.svg'}
-            alt=""
-          />
-        </div>
+        <span
+          className={styles.initial}
+          aria-hidden
+        >
+          {email.charAt(0).toUpperCase()}
+        </span>
+        <span className={styles.label}>{t('account')}</span>
       </Button>
 
       <AnimatePresence>
@@ -85,8 +65,7 @@ export default function AccountDropdown({ label }: AccountDropdownProps) {
           <motion.div
             ref={refs.setFloating}
             {...getFloatingProps()}
-            className={clsx(styles.dropdown, open && styles.open)}
-            style={{ width: floatingWidth }}
+            className={styles.dropdown}
             initial={prefersReducedMotion ? false : 'hidden'}
             animate={prefersReducedMotion ? undefined : 'visible'}
             exit={prefersReducedMotion ? undefined : 'exit'}
@@ -102,6 +81,14 @@ export default function AccountDropdown({ label }: AccountDropdownProps) {
             >
               {t('profile')}
             </Link>
+            <Link
+              href="/profile/plans"
+              className={styles.item}
+              role="menuitem"
+              onClick={() => setOpen(false)}
+            >
+              {t('plans')}
+            </Link>
 
             <button
               type="button"
@@ -110,12 +97,7 @@ export default function AccountDropdown({ label }: AccountDropdownProps) {
               disabled={isSigningOut}
               onClick={() => {
                 setOpen(false);
-                signOut(undefined, {
-                  onSuccess: () => {
-                    router.push('/');
-                    router.refresh();
-                  },
-                });
+                logOut();
               }}
             >
               {isSigningOut ? t('loggingOut') : t('logOut')}

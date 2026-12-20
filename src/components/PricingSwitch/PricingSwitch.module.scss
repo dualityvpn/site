@@ -27,7 +27,7 @@
   position: absolute;
   top: var(--pad);
   bottom: var(--pad);
-  left: var(--pad);
+  inset-inline-start: var(--pad);
   width: calc(50% - var(--pad));
   background: #fff;
   border-radius: 9999px;
@@ -39,6 +39,36 @@
 /* Move thumb when yearly selected */
 .switch[data-value='yearly'] .thumb {
   transform: translateX(100%);
+
+  :global(html[dir='rtl']) & {
+    transform: translateX(-100%);
+  }
+}
+
+/* Compact: the account pages */
+.small {
+  --h: 40px;
+  --pad: 4px;
+  background: v.$colorWhite;
+
+  .thumb {
+    background: v.$colorBlack;
+    box-shadow: none;
+  }
+
+  .option {
+    padding: 0 16px;
+    font-size: 14px;
+    transition: color 220ms ease;
+  }
+
+  .active {
+    color: v.$colorWhite;
+  }
+
+  @include m.mobile {
+    width: auto;
+  }
 }
 
 /* Options */

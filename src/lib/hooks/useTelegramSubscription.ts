@@ -47,7 +47,11 @@ export function useRedeemCode() {
   return useMutation({
     mutationFn: redeemCode,
     // The plan (a voucher, written by the Adapty webhook) or the traffic (a referral) is read
-    // again from the backend, not taken from the answer.
-    onSuccess: () => qc.invalidateQueries({ queryKey: SUBSCRIPTION_QUERY_KEY }),
+    // again from the backend, not taken from the answer: the Mini App's subscription and the
+    // account page's profile and limits (lib/hooks/useProfile).
+    onSuccess: () =>
+      Promise.all(
+        [SUBSCRIPTION_QUERY_KEY, ['profile'], ['profile-limits']].map((queryKey) => qc.invalidateQueries({ queryKey })),
+      ),
   });
 }

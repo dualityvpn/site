@@ -1,49 +1,16 @@
 'use client';
 
 import clsx from 'clsx';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
 import Button from '@/ui/Button/Button';
-import { useRedeemCode } from '@/lib/hooks/useTelegramSubscription';
-import { useFormatDate } from '@/lib/hooks/useFormatDate';
-import { usePlanName } from '@/lib/hooks/usePlanName';
-import { haptic } from '@/lib/telegram/webapp';
-import { codeErrorKey } from '@/lib/utils/code';
-import { accessLevelPlan } from '@/lib/utils/profile';
-import { CODE_MAX_LENGTH, redeemCodeSchema, type RedeemCodeValues, type RedeemedCode } from '@/lib/types/code';
+import { useRedeemCodeForm } from '@/lib/hooks/useRedeemCodeForm';
+import { CODE_MAX_LENGTH } from '@/lib/types/code';
 import screen from '@/styles/telegram-screen.module.scss';
 
 // One field for a voucher key, a referral code or a promo code: user-api tells them apart.
 export default function RedeemCode() {
   const t = useTranslations('Code');
-  const tCommon = useTranslations('TelegramMiniApp.common');
-  const planName = usePlanName();
-  const date = useFormatDate();
-  const redeem = useRedeemCode();
-  const { register, handleSubmit, reset, watch } = useForm<RedeemCodeValues>({
-    resolver: zodResolver(redeemCodeSchema),
-    defaultValues: { code: '' },
-  });
-  const typed = watch('code').trim() !== '';
-
-  const onSubmit = ({ code }: RedeemCodeValues) =>
-    redeem.mutate(code, {
-      onSuccess: () => {
-        haptic('success');
-        reset();
-      },
-      onError: () => haptic('error'),
-    });
-
-  const redeemedText = (redeemed: RedeemedCode) =>
-    redeemed.kind === 'voucher'
-      ? t('Voucher.Redeemed', {
-          plan: planName(accessLevelPlan(redeemed.access_level)),
-          date: date(redeemed.access_until),
-        })
-      : t('Referral.Applied');
-  const errorKey = redeem.isError ? codeErrorKey(redeem.error) : null;
+  const { field, onSubmit, canSubmit, outcome } = useRedeemCodeForm();
 
   return (
     <section className={screen.section}>
@@ -51,7 +18,7 @@ export default function RedeemCode() {
       <p className={screen.hint}>{t('Description')}</p>
       <form
         className={screen.row}
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={onSubmit}
       >
         <input
           className={screen.field}
@@ -61,21 +28,18 @@ export default function RedeemCode() {
           autoComplete="off"
           autoCapitalize="off"
           spellCheck={false}
-          {...register('code')}
+          {...field}
         />
         <Button
           type="submit"
           theme="black"
           className={screen.smallButton}
-          disabled={!typed || redeem.isPending}
+          disabled={!canSubmit}
         >
           {t('Redeem')}
         </Button>
       </form>
-      {redeem.isSuccess && <p className={screen.notice}>{redeemedText(redeem.data.redeemed)}</p>}
-      {redeem.isError && (
-        <p className={clsx(screen.notice, screen.danger)}>{errorKey ? t(`Error.${errorKey}`) : tCommon('error')}</p>
-      )}
+      {outcome && <p className={clsx(screen.notice, outcome.kind === 'error' && screen.danger)}>{outcome.text}</p>}
     </section>
   );
 }

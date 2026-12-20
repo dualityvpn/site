@@ -71,7 +71,7 @@ body:has([data-telegram-mini-app]) {
   --tma-button-text: var(--tg-theme-button-text-color, #{variables.$colorWhite});
   --tma-danger: var(--tg-theme-destructive-text-color, #{variables.$colorError});
 
-  // Site-wide variables and the shared plan card (components/SubscriptionCard).
+  // Site-wide variables and the plan features list (components/PlanFeatures).
   --background: var(--tma-bg);
   --foreground: var(--tma-text);
   --card-bg: var(--tma-section);

@@ -1,4 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useRouter } from 'next/navigation';
 import {
   changeEmail,
   changePassword,
@@ -44,6 +45,20 @@ export function useSignOut() {
       qc.removeQueries({ queryKey: ['profile'] });
     },
   });
+}
+
+/** Signs out and goes to the home page (the header's menu, the account page). */
+export function useLogOut() {
+  const router = useRouter();
+  const { mutate: signOut, isPending } = useSignOut();
+  const logOut = () =>
+    signOut(undefined, {
+      onSuccess: () => {
+        router.push('/');
+        router.refresh();
+      },
+    });
+  return { logOut, isPending };
 }
 
 export function useProfileLimits() {

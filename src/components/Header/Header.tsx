@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 import styles from './Header.module.scss';
 import BurgerButton from '@/components/BurgerButton/BurgerButton';
 import { useTranslations } from 'next-intl';
-import Button from '@/ui/Button/Button';
 import LoginButton from '@/components/LoginButton/LoginButton';
 import OpenSourceBadge from '@/components/OpenSourceBadge/OpenSourceBadge';
 
@@ -14,7 +13,6 @@ const paths = ['home', 'download', 'pricing', 'routing', 'blog'] as const;
 
 const Header = () => {
   const t = useTranslations('Nav');
-  const tAuth = useTranslations('Auth');
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -68,8 +66,12 @@ const Header = () => {
             {t(path)}
           </Link>
         ))}
-        <LoginButton />
       </nav>
+
+      {/* Log in / the account menu: in the nav row on desktop, next to the burger on phones */}
+      <div className={styles.account}>
+        <LoginButton />
+      </div>
 
       {/* Burger (mobile only) */}
       <BurgerButton
@@ -90,17 +92,6 @@ const Header = () => {
               {t(path)}
             </Link>
           ))}
-          <Link
-            href="/signin"
-            onClick={() => setOpen(false)}
-          >
-            <Button
-              className={styles.login}
-              theme="white"
-            >
-              {tAuth('logIn')}
-            </Button>
-          </Link>
         </nav>
       </div>
 

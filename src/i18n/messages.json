@@ -1163,27 +1163,39 @@
       "acceptPrivacy": "You must accept the Privacy Policy"
     },
     "Account": {
-      "nav": {
-        "account": "My account",
-        "plans": "Plans",
-        "delete": "Delete account"
-      },
+      "back": "Account",
       "menu": {
         "profile": "Profile",
         "logOut": "Log out",
-        "loggingOut": "Logging out…"
+        "loggingOut": "Logging out…",
+        "account": "Account",
+        "plans": "Plans"
       },
       "update": "Update",
       "profile": {
+        "title": "Account",
         "loading": "Loading profile…",
         "loadFailed": "Failed to load profile. Please try again later.",
         "empty": "No profile data.",
         "email": "Email address",
-        "changeEmail": "Change email",
         "password": "Password",
-        "changePassword": "Change password",
-        "currentPlan": "Current plan",
-        "managePlans": "Manage plans"
+        "plan": "Plan",
+        "upgrade": "Upgrade",
+        "lifetime": "Lifetime access",
+        "leftToday": "Left today",
+        "dataLeft": "Data left",
+        "noLimit": "No data limit",
+        "resets": "Resets {when}",
+        "apps": "Apps",
+        "getApp": "Get the app",
+        "iphone": "iPhone",
+        "android": "Android",
+        "mac": "Mac",
+        "code": "Code",
+        "codeHint": "Gift, partner or promo code",
+        "change": "Change",
+        "enter": "Enter",
+        "deleteAccount": "Delete account"
       },
       "email": {
         "title": "Change Email",
@@ -1216,13 +1228,21 @@
         "failed": "Failed to delete account. Please try again."
       },
       "plans": {
+        "title": "Plans",
         "loading": "Loading…",
         "loadFailed": "Could not load the plans. Please try again later.",
-        "subscription": "Subscription",
         "empty": "No plans are available right now.",
-        "paymentMethod": "Payment method",
-        "payWithCard": "Pay with card",
-        "subscribe": "Subscribe"
+        "subscribe": "Subscribe",
+        "current": "You are on <b>{plan}</b>.",
+        "currentFree": "You are on <b>{plan}</b>: {freeRecurringMb} MB {freeRecurringDays, plural, =1 {a day} other {every # days}}, {maxDevices, plural, one {# device} other {# devices}}.",
+        "summary": {
+          "basic": "No data limit · {maxDevices, plural, one {# device} other {# devices}}",
+          "premium": "Country routing · {maxDevices, plural, one {# device} other {# devices}}"
+        },
+        "routingTag": "routing",
+        "payWith": "Pay with",
+        "card": "Card",
+        "total": "{plan}, {cycle, select, yearly {yearly} other {monthly}} · <b>{price}</b>"
       }
     },
     "Checkout": {
@@ -2252,27 +2272,39 @@
       "acceptPrivacy": "Debes aceptar la Política de privacidad"
     },
     "Account": {
-      "nav": {
-        "account": "Mi cuenta",
-        "plans": "Planes",
-        "delete": "Eliminar cuenta"
-      },
+      "back": "Cuenta",
       "menu": {
         "profile": "Perfil",
         "logOut": "Cerrar sesión",
-        "loggingOut": "Cerrando sesión…"
+        "loggingOut": "Cerrando sesión…",
+        "account": "Cuenta",
+        "plans": "Planes"
       },
       "update": "Guardar",
       "profile": {
+        "title": "Cuenta",
         "loading": "Cargando perfil…",
         "loadFailed": "No se pudo cargar el perfil. Inténtalo más tarde.",
         "empty": "No hay datos del perfil.",
         "email": "Correo electrónico",
-        "changeEmail": "Cambiar correo",
         "password": "Contraseña",
-        "changePassword": "Cambiar contraseña",
-        "currentPlan": "Plan actual",
-        "managePlans": "Gestionar planes"
+        "plan": "Plan",
+        "upgrade": "Mejorar",
+        "lifetime": "Acceso de por vida",
+        "leftToday": "Te queda hoy",
+        "dataLeft": "Datos restantes",
+        "noLimit": "Sin límite de datos",
+        "resets": "Se renueva {when}",
+        "apps": "Apps",
+        "getApp": "Descarga la app",
+        "iphone": "iPhone",
+        "android": "Android",
+        "mac": "Mac",
+        "code": "Código",
+        "codeHint": "Código de regalo, de socio o promocional",
+        "change": "Cambiar",
+        "enter": "Introducir",
+        "deleteAccount": "Eliminar cuenta"
       },
       "email": {
         "title": "Cambiar correo",
@@ -2305,13 +2337,21 @@
         "failed": "No se pudo eliminar la cuenta. Inténtalo de nuevo."
       },
       "plans": {
+        "title": "Planes",
         "loading": "Cargando…",
         "loadFailed": "No se pudieron cargar los planes. Inténtalo más tarde.",
-        "subscription": "Suscripción",
         "empty": "Ahora mismo no hay planes disponibles.",
-        "paymentMethod": "Método de pago",
-        "payWithCard": "Pagar con tarjeta",
-        "subscribe": "Suscribirme"
+        "subscribe": "Suscribirme",
+        "current": "Tu plan es <b>{plan}</b>.",
+        "currentFree": "Tu plan es <b>{plan}</b>: {freeRecurringMb} MB {freeRecurringDays, plural, =1 {al día} other {cada # días}}, {maxDevices, plural, one {# dispositivo} other {# dispositivos}}.",
+        "summary": {
+          "basic": "Sin límite de datos · {maxDevices, plural, one {# dispositivo} other {# dispositivos}}",
+          "premium": "Enrutamiento por país · {maxDevices, plural, one {# dispositivo} other {# dispositivos}}"
+        },
+        "routingTag": "enrutamiento",
+        "payWith": "Pagar con",
+        "card": "Tarjeta",
+        "total": "{plan}, {cycle, select, yearly {anual} other {mensual}} · <b>{price}</b>"
       }
     },
     "Checkout": {
@@ -3341,27 +3381,39 @@
       "acceptPrivacy": "Tens de aceitar a Política de privacidade"
     },
     "Account": {
-      "nav": {
-        "account": "A minha conta",
-        "plans": "Planos",
-        "delete": "Eliminar conta"
-      },
+      "back": "Conta",
       "menu": {
         "profile": "Perfil",
         "logOut": "Sair",
-        "loggingOut": "A sair…"
+        "loggingOut": "A sair…",
+        "account": "Conta",
+        "plans": "Planos"
       },
       "update": "Guardar",
       "profile": {
+        "title": "Conta",
         "loading": "A carregar o perfil…",
         "loadFailed": "Não foi possível carregar o perfil. Tenta mais tarde.",
         "empty": "Sem dados de perfil.",
         "email": "Email",
-        "changeEmail": "Alterar email",
         "password": "Palavra-passe",
-        "changePassword": "Alterar palavra-passe",
-        "currentPlan": "Plano atual",
-        "managePlans": "Gerir planos"
+        "plan": "Plano",
+        "upgrade": "Fazer upgrade",
+        "lifetime": "Acesso vitalício",
+        "leftToday": "Resta hoje",
+        "dataLeft": "Dados restantes",
+        "noLimit": "Sem limite de dados",
+        "resets": "Renova {when}",
+        "apps": "Apps",
+        "getApp": "Baixe o app",
+        "iphone": "iPhone",
+        "android": "Android",
+        "mac": "Mac",
+        "code": "Código",
+        "codeHint": "Código de presente, de parceiro ou promocional",
+        "change": "Alterar",
+        "enter": "Inserir",
+        "deleteAccount": "Excluir conta"
       },
       "email": {
         "title": "Alterar email",
@@ -3394,13 +3446,21 @@
         "failed": "Não foi possível eliminar a conta. Tenta outra vez."
       },
       "plans": {
+        "title": "Planos",
         "loading": "A carregar…",
         "loadFailed": "Não foi possível carregar os planos. Tenta mais tarde.",
-        "subscription": "Subscrição",
         "empty": "De momento não há planos disponíveis.",
-        "paymentMethod": "Método de pagamento",
-        "payWithCard": "Pagar com cartão",
-        "subscribe": "Subscrever"
+        "subscribe": "Subscrever",
+        "current": "Seu plano é <b>{plan}</b>.",
+        "currentFree": "Seu plano é <b>{plan}</b>: {freeRecurringMb} MB {freeRecurringDays, plural, =1 {por dia} other {a cada # dias}}, {maxDevices, plural, one {# dispositivo} other {# dispositivos}}.",
+        "summary": {
+          "basic": "Sem limite de dados · {maxDevices, plural, one {# dispositivo} other {# dispositivos}}",
+          "premium": "Routing por país · {maxDevices, plural, one {# dispositivo} other {# dispositivos}}"
+        },
+        "routingTag": "routing",
+        "payWith": "Pagar com",
+        "card": "Cartão",
+        "total": "{plan}, {cycle, select, yearly {anual} other {mensal}} · <b>{price}</b>"
       }
     },
     "Checkout": {
@@ -4430,27 +4490,39 @@
       "acceptPrivacy": "Нужно принять Политику конфиденциальности"
     },
     "Account": {
-      "nav": {
-        "account": "Мой аккаунт",
-        "plans": "Тарифы",
-        "delete": "Удалить аккаунт"
-      },
+      "back": "Аккаунт",
       "menu": {
         "profile": "Профиль",
         "logOut": "Выйти",
-        "loggingOut": "Выходим…"
+        "loggingOut": "Выходим…",
+        "account": "Аккаунт",
+        "plans": "Тарифы"
       },
       "update": "Сохранить",
       "profile": {
+        "title": "Аккаунт",
         "loading": "Загружаем профиль…",
         "loadFailed": "Не удалось загрузить профиль. Попробуйте позже.",
         "empty": "Нет данных профиля.",
         "email": "Email",
-        "changeEmail": "Изменить email",
         "password": "Пароль",
-        "changePassword": "Изменить пароль",
-        "currentPlan": "Текущий тариф",
-        "managePlans": "Управлять тарифами"
+        "plan": "Тариф",
+        "upgrade": "Улучшить",
+        "lifetime": "Бессрочный доступ",
+        "leftToday": "Осталось сегодня",
+        "dataLeft": "Осталось трафика",
+        "noLimit": "Без лимита трафика",
+        "resets": "Обновится {when}",
+        "apps": "Приложения",
+        "getApp": "Скачайте приложение",
+        "iphone": "iPhone",
+        "android": "Android",
+        "mac": "Mac",
+        "code": "Код",
+        "codeHint": "Подарочный, партнёрский или промокод",
+        "change": "Изменить",
+        "enter": "Ввести",
+        "deleteAccount": "Удалить аккаунт"
       },
       "email": {
         "title": "Изменение email",
@@ -4483,13 +4555,21 @@
         "failed": "Не удалось удалить аккаунт. Попробуйте ещё раз."
       },
       "plans": {
+        "title": "Тарифы",
         "loading": "Загрузка…",
         "loadFailed": "Не удалось загрузить тарифы. Попробуйте позже.",
-        "subscription": "Подписка",
         "empty": "Сейчас нет доступных тарифов.",
-        "paymentMethod": "Способ оплаты",
-        "payWithCard": "Оплатить картой",
-        "subscribe": "Оформить подписку"
+        "subscribe": "Оформить подписку",
+        "current": "Ваш тариф: <b>{plan}</b>.",
+        "currentFree": "Ваш тариф: <b>{plan}</b>, {freeRecurringMb} МБ {freeRecurringDays, plural, =1 {в день} one {раз в # день} few {раз в # дня} other {раз в # дней}}, {maxDevices, plural, one {# устройство} few {# устройства} other {# устройств}}.",
+        "summary": {
+          "basic": "Без лимита трафика · {maxDevices, plural, one {# устройство} few {# устройства} other {# устройств}}",
+          "premium": "Маршрутизация по странам · {maxDevices, plural, one {# устройство} few {# устройства} other {# устройств}}"
+        },
+        "routingTag": "маршрутизация",
+        "payWith": "Оплата",
+        "card": "Карта",
+        "total": "{plan}, {cycle, select, yearly {на год} other {на месяц}} · <b>{price}</b>"
       }
     },
     "Checkout": {
@@ -5519,27 +5599,39 @@
       "acceptPrivacy": "Gizlilik politikasını kabul etmeniz gerekiyor"
     },
     "Account": {
-      "nav": {
-        "account": "Hesabım",
-        "plans": "Planlar",
-        "delete": "Hesabı sil"
-      },
+      "back": "Hesap",
       "menu": {
         "profile": "Profil",
         "logOut": "Çıkış yap",
-        "loggingOut": "Çıkış yapılıyor…"
+        "loggingOut": "Çıkış yapılıyor…",
+        "account": "Hesap",
+        "plans": "Planlar"
       },
       "update": "Kaydet",
       "profile": {
+        "title": "Hesap",
         "loading": "Profil yükleniyor…",
         "loadFailed": "Profil yüklenemedi. Lütfen daha sonra tekrar deneyin.",
         "empty": "Profil bilgisi yok.",
         "email": "E-posta adresi",
-        "changeEmail": "E-postayı değiştir",
         "password": "Parola",
-        "changePassword": "Parolayı değiştir",
-        "currentPlan": "Mevcut plan",
-        "managePlans": "Planları yönet"
+        "plan": "Plan",
+        "upgrade": "Yükselt",
+        "lifetime": "Ömür boyu erişim",
+        "leftToday": "Bugün kalan",
+        "dataLeft": "Kalan veri",
+        "noLimit": "Veri sınırı yok",
+        "resets": "{when} yenilenir",
+        "apps": "Uygulamalar",
+        "getApp": "Uygulamayı indir",
+        "iphone": "iPhone",
+        "android": "Android",
+        "mac": "Mac",
+        "code": "Kod",
+        "codeHint": "Hediye, ortak veya promosyon kodu",
+        "change": "Değiştir",
+        "enter": "Gir",
+        "deleteAccount": "Hesabı sil"
       },
       "email": {
         "title": "E-postayı değiştir",
@@ -5572,13 +5664,21 @@
         "failed": "Hesap silinemedi. Lütfen tekrar deneyin."
       },
       "plans": {
+        "title": "Planlar",
         "loading": "Yükleniyor…",
         "loadFailed": "Planlar yüklenemedi. Lütfen daha sonra tekrar deneyin.",
-        "subscription": "Abonelik",
         "empty": "Şu anda kullanılabilir plan yok.",
-        "paymentMethod": "Ödeme yöntemi",
-        "payWithCard": "Kartla öde",
-        "subscribe": "Abone ol"
+        "subscribe": "Abone ol",
+        "current": "Planınız: <b>{plan}</b>.",
+        "currentFree": "Planınız: <b>{plan}</b>, {freeRecurringDays, plural, =1 {günde} other {# günde bir}} {freeRecurringMb} MB, {maxDevices, plural, other {# cihaz}}.",
+        "summary": {
+          "basic": "Veri sınırı yok · {maxDevices, plural, other {# cihaz}}",
+          "premium": "Ülkeye göre yönlendirme · {maxDevices, plural, other {# cihaz}}"
+        },
+        "routingTag": "yönlendirme",
+        "payWith": "Ödeme",
+        "card": "Kart",
+        "total": "{plan}, {cycle, select, yearly {yıllık} other {aylık}} · <b>{price}</b>"
       }
     },
     "Checkout": {
@@ -6608,27 +6708,39 @@
       "acceptPrivacy": "Anda harus menyetujui Kebijakan Privasi"
     },
     "Account": {
-      "nav": {
-        "account": "Akun saya",
-        "plans": "Paket",
-        "delete": "Hapus akun"
-      },
+      "back": "Akun",
       "menu": {
         "profile": "Profil",
         "logOut": "Keluar",
-        "loggingOut": "Sedang keluar…"
+        "loggingOut": "Sedang keluar…",
+        "account": "Akun",
+        "plans": "Paket"
       },
       "update": "Simpan",
       "profile": {
+        "title": "Akun",
         "loading": "Memuat profil…",
         "loadFailed": "Profil gagal dimuat. Coba lagi nanti.",
         "empty": "Tidak ada data profil.",
         "email": "Alamat email",
-        "changeEmail": "Ubah email",
         "password": "Kata sandi",
-        "changePassword": "Ubah kata sandi",
-        "currentPlan": "Paket saat ini",
-        "managePlans": "Kelola paket"
+        "plan": "Paket",
+        "upgrade": "Tingkatkan",
+        "lifetime": "Akses seumur hidup",
+        "leftToday": "Sisa hari ini",
+        "dataLeft": "Sisa data",
+        "noLimit": "Tanpa batas data",
+        "resets": "Direset {when}",
+        "apps": "Aplikasi",
+        "getApp": "Unduh aplikasinya",
+        "iphone": "iPhone",
+        "android": "Android",
+        "mac": "Mac",
+        "code": "Kode",
+        "codeHint": "Kode hadiah, mitra, atau promo",
+        "change": "Ubah",
+        "enter": "Masukkan",
+        "deleteAccount": "Hapus akun"
       },
       "email": {
         "title": "Ubah email",
@@ -6661,13 +6773,21 @@
         "failed": "Akun gagal dihapus. Coba lagi."
       },
       "plans": {
+        "title": "Paket",
         "loading": "Memuat…",
         "loadFailed": "Paket gagal dimuat. Coba lagi nanti.",
-        "subscription": "Langganan",
         "empty": "Saat ini tidak ada paket yang tersedia.",
-        "paymentMethod": "Metode pembayaran",
-        "payWithCard": "Bayar dengan kartu",
-        "subscribe": "Berlangganan"
+        "subscribe": "Berlangganan",
+        "current": "Paket Anda: <b>{plan}</b>.",
+        "currentFree": "Paket Anda: <b>{plan}</b>, {freeRecurringMb} MB {freeRecurringDays, plural, =1 {per hari} other {setiap # hari}}, {maxDevices, plural, other {# perangkat}}.",
+        "summary": {
+          "basic": "Tanpa batas data · {maxDevices, plural, other {# perangkat}}",
+          "premium": "Routing per negara · {maxDevices, plural, other {# perangkat}}"
+        },
+        "routingTag": "routing",
+        "payWith": "Bayar dengan",
+        "card": "Kartu",
+        "total": "{plan}, {cycle, select, yearly {tahunan} other {bulanan}} · <b>{price}</b>"
       }
     },
     "Checkout": {
@@ -7697,27 +7817,39 @@
       "acceptPrivacy": "يجب الموافقة على سياسة الخصوصية"
     },
     "Account": {
-      "nav": {
-        "account": "حسابي",
-        "plans": "الخطط",
-        "delete": "حذف الحساب"
-      },
+      "back": "الحساب",
       "menu": {
         "profile": "الملف الشخصي",
         "logOut": "تسجيل الخروج",
-        "loggingOut": "جارٍ تسجيل الخروج…"
+        "loggingOut": "جارٍ تسجيل الخروج…",
+        "account": "الحساب",
+        "plans": "الخطط"
       },
       "update": "حفظ",
       "profile": {
+        "title": "الحساب",
         "loading": "جارٍ تحميل الملف الشخصي…",
         "loadFailed": "تعذّر تحميل الملف الشخصي. حاول مرة أخرى لاحقًا.",
         "empty": "لا توجد بيانات للملف الشخصي.",
         "email": "البريد الإلكتروني",
-        "changeEmail": "تغيير البريد الإلكتروني",
         "password": "كلمة المرور",
-        "changePassword": "تغيير كلمة المرور",
-        "currentPlan": "الخطة الحالية",
-        "managePlans": "إدارة الخطط"
+        "plan": "الخطة",
+        "upgrade": "ترقية",
+        "lifetime": "وصول مدى الحياة",
+        "leftToday": "المتبقي اليوم",
+        "dataLeft": "البيانات المتبقية",
+        "noLimit": "بلا حد للبيانات",
+        "resets": "يتجدد {when}",
+        "apps": "التطبيقات",
+        "getApp": "حمّل التطبيق",
+        "iphone": "iPhone",
+        "android": "Android",
+        "mac": "Mac",
+        "code": "الرمز",
+        "codeHint": "رمز هدية أو شريك أو عرض ترويجي",
+        "change": "تغيير",
+        "enter": "إدخال",
+        "deleteAccount": "حذف الحساب"
       },
       "email": {
         "title": "تغيير البريد الإلكتروني",
@@ -7750,13 +7882,21 @@
         "failed": "تعذّر حذف الحساب. حاول مرة أخرى."
       },
       "plans": {
+        "title": "الخطط",
         "loading": "جارٍ التحميل…",
         "loadFailed": "تعذّر تحميل الخطط. حاول مرة أخرى لاحقًا.",
-        "subscription": "الاشتراك",
         "empty": "لا توجد خطط متاحة حاليًا.",
-        "paymentMethod": "طريقة الدفع",
-        "payWithCard": "الدفع بالبطاقة",
-        "subscribe": "اشترك"
+        "subscribe": "اشترك",
+        "current": "خطتك: <b>{plan}</b>.",
+        "currentFree": "خطتك: <b>{plan}</b>، {freeRecurringMb} MB {freeRecurringDays, plural, =1 {يوميًا} =2 {كل يومين} few {كل # أيام} many {كل # يومًا} other {كل # يوم}}، {maxDevices, plural, one {جهاز واحد} two {جهازان} few {# أجهزة} many {# جهازًا} other {# جهاز}}.",
+        "summary": {
+          "basic": "بلا حد للبيانات · {maxDevices, plural, one {جهاز واحد} two {جهازان} few {# أجهزة} many {# جهازًا} other {# جهاز}}",
+          "premium": "توجيه حسب الدولة · {maxDevices, plural, one {جهاز واحد} two {جهازان} few {# أجهزة} many {# جهازًا} other {# جهاز}}"
+        },
+        "routingTag": "توجيه",
+        "payWith": "الدفع عبر",
+        "card": "بطاقة",
+        "total": "{plan}، {cycle, select, yearly {سنوي} other {شهري}} · <b>{price}</b>"
       }
     },
     "Checkout": {
@@ -8786,27 +8926,39 @@
       "acceptPrivacy": "باید سیاست حریم خصوصی را بپذیرید"
     },
     "Account": {
-      "nav": {
-        "account": "حساب من",
-        "plans": "طرح‌ها",
-        "delete": "حذف حساب"
-      },
+      "back": "حساب",
       "menu": {
         "profile": "نمایه",
         "logOut": "خروج",
-        "loggingOut": "در حال خروج…"
+        "loggingOut": "در حال خروج…",
+        "account": "حساب",
+        "plans": "طرح‌ها"
       },
       "update": "ذخیره",
       "profile": {
+        "title": "حساب",
         "loading": "در حال بارگذاری نمایه…",
         "loadFailed": "بارگذاری نمایه ممکن نشد. لطفاً بعداً دوباره امتحان کنید.",
         "empty": "اطلاعاتی برای نمایه نیست.",
         "email": "نشانی ایمیل",
-        "changeEmail": "تغییر ایمیل",
         "password": "رمز عبور",
-        "changePassword": "تغییر رمز عبور",
-        "currentPlan": "طرح فعلی",
-        "managePlans": "مدیریت طرح‌ها"
+        "plan": "طرح",
+        "upgrade": "ارتقا",
+        "lifetime": "دسترسی مادام‌العمر",
+        "leftToday": "باقی‌مانده امروز",
+        "dataLeft": "حجم باقی‌مانده",
+        "noLimit": "بدون محدودیت حجم",
+        "resets": "بازنشانی {when}",
+        "apps": "اپلیکیشن‌ها",
+        "getApp": "دریافت اپلیکیشن",
+        "iphone": "iPhone",
+        "android": "Android",
+        "mac": "Mac",
+        "code": "کد",
+        "codeHint": "کد هدیه، همکاری یا تخفیف",
+        "change": "تغییر",
+        "enter": "وارد کردن",
+        "deleteAccount": "حذف حساب"
       },
       "email": {
         "title": "تغییر ایمیل",
@@ -8839,13 +8991,21 @@
         "failed": "حذف حساب ممکن نشد. لطفاً دوباره امتحان کنید."
       },
       "plans": {
+        "title": "طرح‌ها",
         "loading": "در حال بارگذاری…",
         "loadFailed": "بارگذاری طرح‌ها ممکن نشد. لطفاً بعداً دوباره امتحان کنید.",
-        "subscription": "اشتراک",
         "empty": "در حال حاضر طرحی در دسترس نیست.",
-        "paymentMethod": "روش پرداخت",
-        "payWithCard": "پرداخت با کارت",
-        "subscribe": "خرید اشتراک"
+        "subscribe": "خرید اشتراک",
+        "current": "طرح شما: <b>{plan}</b>.",
+        "currentFree": "طرح شما: <b>{plan}</b>، {freeRecurringMb} مگابایت {freeRecurringDays, plural, =1 {در روز} other {هر # روز}}، {maxDevices, plural, other {# دستگاه}}.",
+        "summary": {
+          "basic": "بدون محدودیت حجم · {maxDevices, plural, other {# دستگاه}}",
+          "premium": "مسیریابی بر اساس کشور · {maxDevices, plural, other {# دستگاه}}"
+        },
+        "routingTag": "مسیریابی",
+        "payWith": "پرداخت با",
+        "card": "کارت",
+        "total": "{plan}، {cycle, select, yearly {سالانه} other {ماهانه}} · <b>{price}</b>"
       }
     },
     "Checkout": {

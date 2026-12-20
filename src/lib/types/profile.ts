@@ -30,7 +30,7 @@ export interface GetProfileLimits {
   is_suspended: boolean;
   limits: {
     current_usage: number;
-    max_usage: number;
+    max_usage: number | null; // bytes, null = no limit
     next_reset: string | null;
   };
 }

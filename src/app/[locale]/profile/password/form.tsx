@@ -8,9 +8,11 @@ import { useTranslations } from 'next-intl';
 import { useChangePassword } from '@/lib/hooks/useProfile';
 import { currentPasswordSchema, newPasswordSchema } from '@/lib/types/auth';
 import { extractErrorMessage } from '@/lib/utils/auth';
-import styles from './form.module.scss';
+import AccountPage from '@/components/AccountPage/AccountPage';
+import Card from '@/ui/Card/Card';
 import InputField from '@/ui/Input/InputField';
 import Button from '@/ui/Button/Button';
+import account from '@/styles/account.module.scss';
 
 const passwordFormSchema = z
   .object({
@@ -54,50 +56,61 @@ const ChangePasswordForm = () => {
     );
   };
   return (
-    <div className={styles.root}>
-      <h1 className={styles.title}>{t('password.title')}</h1>
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className={styles.form}
+    <AccountPage
+      title={t('password.title')}
+      back
+    >
+      <Card
+        theme="white"
+        className={account.panel}
       >
-        <InputField
-          label={t('password.current')}
-          type="password"
-          placeholder={t('password.currentPlaceholder')}
-          error={errors.currentPassword?.message && tErrors(errors.currentPassword.message)}
-          {...register('currentPassword')}
-        />
-        <InputField
-          label={t('password.new')}
-          type="password"
-          placeholder={t('password.newPlaceholder')}
-          error={errors.newPassword?.message && tPassword(errors.newPassword.message)}
-          {...register('newPassword')}
-        />
-        <InputField
-          label={t('password.confirm')}
-          type="password"
-          placeholder={t('password.confirmPlaceholder')}
-          error={errors.confirmedPassword?.message && tErrors(errors.confirmedPassword.message)}
-          {...register('confirmedPassword')}
-        />
-        {formError && (
-          <p
-            role="alert"
-            className={styles.formError}
-          >
-            {formError}
-          </p>
-        )}
-        <Button
-          type={'submit'}
-          disabled={isSubmitting}
-          size={'medium'}
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className={account.form}
         >
-          {t('update')}
-        </Button>
-      </form>
-    </div>
+          <InputField
+            compact
+            label={t('password.current')}
+            type="password"
+            placeholder={t('password.currentPlaceholder')}
+            error={errors.currentPassword?.message && tErrors(errors.currentPassword.message)}
+            {...register('currentPassword')}
+          />
+          <InputField
+            compact
+            label={t('password.new')}
+            type="password"
+            placeholder={t('password.newPlaceholder')}
+            error={errors.newPassword?.message && tPassword(errors.newPassword.message)}
+            {...register('newPassword')}
+          />
+          <InputField
+            compact
+            label={t('password.confirm')}
+            type="password"
+            placeholder={t('password.confirmPlaceholder')}
+            error={errors.confirmedPassword?.message && tErrors(errors.confirmedPassword.message)}
+            {...register('confirmedPassword')}
+          />
+          {formError && (
+            <p
+              role="alert"
+              className={account.error}
+            >
+              {formError}
+            </p>
+          )}
+          <Button
+            type={'submit'}
+            disabled={isSubmitting}
+            size="xsmall"
+            className={account.submit}
+          >
+            {t('update')}
+          </Button>
+        </form>
+      </Card>
+    </AccountPage>
   );
 };
 

@@ -1,30 +1,12 @@
 @use 'styles/mixins' as m;
-@use 'styles/variables' as v;
 
+// Inside the page container (styles/shared.module.scss), which keeps the header's space.
 .wrap {
-  max-width: 1332px;
-  margin-inline: auto;
-  margin-top: 80px;
-}
+  width: 100%;
+  max-width: 1120px;
+  margin: 24px auto 64px;
 
-.frame {
-  display: grid;
-  grid-template-columns: 260px 1fr;
-  gap: 24px;
-  padding: 24px;
-
-  @include m.tablet {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 16px;
-  }
-}
-
-.content {
-  color: v.$colorBlack;
-  padding: 24px;
-
-  @include m.tablet {
-    padding: 16px;
+  @include m.mobile {
+    margin-top: 32px;
   }
 }

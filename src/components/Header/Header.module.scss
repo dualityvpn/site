@@ -55,27 +55,16 @@
 
 .activeLink { font-weight: 700; }
 
-.login.login {
-  height: 52px;
-  font-size: variables.$textSizeS;
+// The account button: after the nav on desktop, before the burger on phones.
+.account {
+  display: flex;
+  align-items: center;
   margin-inline-start: 36px;
-  position: relative;
-  padding-inline-end: 50px;
-}
 
-.activeLogin {
-  font-weight: 700;
-}
-
-.iconContainer {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: variables.$colorGrey;
-  position: absolute;
-  top: 50%;
-  inset-inline-end: 8px;
-  transform: translateY(-50%);
+  @include mixins.mobile {
+    margin-inline-start: 0;
+    margin-inline-end: 14px;
+  }
 }
 
 /* Mobile menu panel (only on mobile) */
@@ -100,11 +89,6 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-
-  .login {
-    margin-inline-start: 0;
-    height: 48px;
-  }
 }
 
 /* Overlay (only on mobile) */

@@ -6,57 +6,63 @@
   display: inline-block;
 }
 
-.trigger {
-  height: 52px;
-  font-size: variables.$textSizeS;
-  margin-left: 36px;
-  position: relative;
-  max-width: 260px;
-  padding-right: 50px;
-  padding-left: 30px;
+// A black pill: the e-mail's first letter in a white circle, then the word. Doubled: wins over the
+// button's own size on phones.
+.trigger.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding-block: 0;
+  padding-inline: 6px 18px;
+  font-size: variables.$textSizeXS;
 
   @include mixins.mobile {
-    margin-left: 0;
-    height: 48px;
-    max-width: 180px;
+    height: 40px;
+    padding-inline: 5px 14px;
+    font-size: 15px;
+  }
+
+  // The smallest phones: the letter alone (the button keeps its aria-label).
+  @include mixins.smallMobile {
+    padding-inline: 5px;
+  }
+}
+
+.initial {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: variables.$colorWhite;
+  color: variables.$colorBlack;
+  font-size: 15px;
+  font-weight: 600;
+
+  @include mixins.mobile {
+    width: 30px;
+    height: 30px;
   }
 }
 
 .label {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.iconContainer {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: variables.$colorGrey;
-  position: absolute;
-  top: 50%;
-  right: 8px;
-  transform: translateY(-50%);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.icon {
-  width: 24px;
-  height: 24px;
+  @include mixins.smallMobile {
+    display: none;
+  }
 }
 
 .dropdown {
   position: absolute;
   top: calc(100% + 8px);
-  right: 0;
-  min-width: 160px;
+  inset-inline-end: 0;
+  min-width: 180px;
   background: #fff;
   border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 12px;
-  padding: 6px 0;
+  border-radius: 16px;
+  padding: 6px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
   z-index: 50;
   will-change: opacity, transform;
@@ -66,9 +72,10 @@
 .item {
   display: block;
   width: 100%;
-  text-align: left;
+  text-align: start;
   color: #111;
-  padding: 10px 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
   font-size: 15px;
   cursor: pointer;
   background: none;
@@ -79,7 +86,7 @@
   }
 
   &.logout {
-    color: #f87171;
+    color: #b91c1c;
 
     &:hover {
       background: rgba(239, 68, 68, 0.08);

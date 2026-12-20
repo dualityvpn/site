@@ -4,7 +4,7 @@ import clsx from 'clsx';
 
 export type ButtonStyleProps = {
   theme?: 'black' | 'white';
-  size?: 'small' | 'medium' | 'large';
+  size?: 'xsmall' | 'small' | 'medium' | 'large';
   fullwidth?: boolean;
   className?: string;
 };
