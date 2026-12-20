@@ -1,126 +1,102 @@
-'use client';
-
-import TitleBlurredText from '@/components/TitleBlurredText/TitleBlurredText';
-
-import styles from './hero.module.scss';
-import SmartDownloadButton from '@/components/SmartDownloadButton/SmartDownloadButton';
-
 import Image from 'next/image';
-import useIsMobile from '@/lib/hooks/useIsMobile';
+import clsx from 'clsx';
 import { useTranslations } from 'next-intl';
-import { DEVICES, type Device } from '@/lib/utils/devices';
+import Card from '@/ui/Card/Card';
+import ButtonLink from '@/ui/Button/ButtonLink';
+import TitleBlurredText from '@/components/TitleBlurredText/TitleBlurredText';
+import { Link } from '@/i18n/routing';
+import { USER_COUNT } from '@/lib/config/config';
+import { PLATFORM_LIST_PARAMS, storeLinksFor } from '@/lib/download/store-links';
+import { countryFlag } from '@/data/server-locations';
+import styles from './home.module.scss';
 
-const getImgSrc = (device: Device) => `/icons/${device}-small.svg`;
+/** The country of the "Connected" chip: one of the server locations. */
+const CONNECTED_COUNTRY = 'NL';
 
-type HeroSectionProps = {
-  withRouterGuide: boolean;
-};
-
-const HeroSection = ({ withRouterGuide }: HeroSectionProps) => {
+/**
+ * The first row of the home page: the wordmark, the page's heading and the store buttons on the
+ * left, the app in a hand with floating chips on the right.
+ */
+const HeroSection = () => {
   const t = useTranslations('Home.Hero');
-  const isMobile = useIsMobile();
+  const tDownload = useTranslations('Download');
+  // The App Store (iPhone and Mac) and Google Play; a store without a configured link is left out.
+  const stores = [storeLinksFor('ios', 'home')[0], storeLinksFor('android', 'home')[0]].filter(
+    (store) => store !== undefined,
+  );
 
   return (
-    <section>
-      <TitleBlurredText
-        text={'duality.vpn'}
-        startIndex={1}
-        maxBlur={10}
-        easing={'cubic'}
-        className={styles.heroTitle}
-        isHeading={false}
-      />
-      {isMobile ? (
-        <div className={styles.grid}>
-          <div className={styles.imgWrap}>
-            <Image
-              src="/assets/images/sections/hero/main.png"
-              alt={t('imageAlt')}
-              fill
-              priority
-              fetchPriority="high"
-              sizes="(max-width: 768px) 100vw, 50vw"
-              style={{ objectFit: 'contain', objectPosition: 'center' }}
-              className={styles.image}
-            />
-          </div>
+    <>
+      <Card
+        theme="gray"
+        className={clsx(styles.card, styles.span7, styles.heroIntro)}
+      >
+        <Image
+          src="/assets/images/sections/hide/map.png"
+          alt=""
+          width={1301}
+          height={640}
+          sizes="620px"
+          className={styles.heroMap}
+        />
+        <div className={styles.heroCopy}>
+          <TitleBlurredText
+            text={'duality.vpn'}
+            startIndex={1}
+            maxBlur={10}
+            easing={'cubic'}
+            size="medium"
+            className={styles.wordmark}
+            isHeading={false}
+          />
+          <h1 className={styles.heroTitle}>{t('heading')}</h1>
+          <p className={styles.heroLead}>{t('lead')}</p>
+        </div>
+        <div className={styles.stores}>
+          {stores.map((store, i) => (
+            <ButtonLink
+              key={store.label}
+              href={store.href}
+              theme={i === 0 ? 'black' : 'white'}
+              className={clsx(styles.storeButton, i > 0 && styles.storeButtonLight)}
+            >
+              {tDownload(store.label)}
+            </ButtonLink>
+          ))}
+          <Link
+            href="/download"
+            className={styles.storesHint}
+          >
+            {t('otherPlatforms', PLATFORM_LIST_PARAMS)}
+          </Link>
+        </div>
+      </Card>
 
-          <h1 className={styles.heading}>{t('heading')}</h1>
-          <p>
-            {t('taglineLine1')}
-            <br />
-            {t('taglineLine2')}
-          </p>
-          <div className={styles.downloadButton}>
-            <SmartDownloadButton
-              placement="home"
-              withRouterGuide={withRouterGuide}
-            />
-          </div>
-          <div className={styles.devices}>
-            <p className={styles.text}>{t('availableLabel')}</p>
-            <div className={styles.deviceGrid}>
-              {DEVICES.map((device) => (
-                <img
-                  src={getImgSrc(device)}
-                  alt={device}
-                  key={device}
-                  width={32}
-                  height={32}
-                  loading="lazy"
-                  decoding="async"
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      ) : (
-        <div className={styles.grid}>
-          <div>
-            <h1 className={styles.heading}>{t('heading')}</h1>
-            <p>
-              {t('taglineLine1')}
-              <br />
-              {t('taglineLine2')}
-            </p>
-            <div className={styles.downloadButton}>
-              <SmartDownloadButton
-                placement="home"
-                withRouterGuide={withRouterGuide}
-              />
-            </div>
-            <div className={styles.devices}>
-              <p className={styles.text}>{t('availableLabel')}</p>
-              <div className={styles.deviceGrid}>
-                {DEVICES.map((device) => (
-                  <img
-                    src={getImgSrc(device)}
-                    alt={device}
-                    key={device}
-                    width={32}
-                    height={32}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className={styles.imgWrap}>
-            <Image
-              src="/assets/images/sections/hero/main.png"
-              alt={t('imageAlt')}
-              fill
-              priority
-              fetchPriority="high"
-              sizes="(max-width: 1024px) 50vw, 600px"
-              style={{ objectFit: 'contain', objectPosition: 'right' }}
-              className={styles.image}
-            />
-          </div>
-        </div>
-      )}
-    </section>
+      <Card
+        theme="black"
+        className={clsx(styles.card, styles.span5, styles.heroVisual)}
+      >
+        <Image
+          src="/assets/images/sections/hero/main.png"
+          alt={t('imageAlt')}
+          width={736}
+          height={752}
+          priority
+          fetchPriority="high"
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 460px, 460px"
+          className={styles.heroPhone}
+        />
+        <span className={clsx(styles.chip, styles.chipConnected)}>
+          <span aria-hidden="true">{countryFlag(CONNECTED_COUNTRY)}</span>
+          {t('connected')}
+        </span>
+        <span className={clsx(styles.chip, styles.chipNoLogs)}>{t('noLogs')}</span>
+        <p className={styles.statCard}>
+          <span className={styles.statValue}>{t('users', { users: USER_COUNT })}</span>
+          <span className={styles.statLabel}>{t('usersLabel')}</span>
+        </p>
+      </Card>
+    </>
   );
 };
 

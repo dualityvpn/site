@@ -119,15 +119,32 @@ export function webApplicationJsonLd(pageUrl: string, tool: { name: string; desc
   };
 }
 
+/** The FAQs of the messages: the full one (pricing page) and the short one of the home page. */
+export type FaqNamespace = 'Home.FAQ' | 'Home.Questions';
+
+/**
+ * The questions of a FAQ in `locale`, as its section shows them: the answers' figures come from the
+ * catalogue (the free allowance, the device limits), the company's name from ORGANIZATION_COMPANY.
+ */
+export async function getFaqEntries(locale: string, namespace: FaqNamespace): Promise<FaqEntry[]> {
+  const t = await getTranslations({ locale, namespace });
+  const { free, basic, premium } = getPricingCatalog().planCopy;
+  const values = {
+    ...free,
+    ...PLATFORM_LIST_PARAMS,
+    basicDevices: basic.maxDevices,
+    premiumDevices: premium.maxDevices,
+    company: ORGANIZATION_COMPANY.legalName,
+  };
+  return (t.raw('items') as FaqEntry[]).map((item, i) => ({
+    question: item.question,
+    answer: t(`items.${i}.answer`, values),
+  }));
+}
+
 /** The FAQ of the page's locale (`Home.FAQ`, as the FAQ section shows it), figures from the catalogue. */
 export async function getFaqJsonLd(locale: string) {
-  const t = await getTranslations({ locale, namespace: 'Home.FAQ' });
-  const allowance = getPricingCatalog().planCopy.free;
-  const entries: FaqEntry[] = (t.raw('items') as FaqEntry[]).map((item, i) => ({
-    question: item.question,
-    answer: t(`items.${i}.answer`, { ...allowance, ...PLATFORM_LIST_PARAMS }),
-  }));
-  return faqPageJsonLd(entries);
+  return faqPageJsonLd(await getFaqEntries(locale, 'Home.FAQ'));
 }
 
 /**

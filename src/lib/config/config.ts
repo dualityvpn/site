@@ -9,6 +9,9 @@ export const SITE_URL = (publicEnv.NEXT_PUBLIC_SITE_URL ?? 'https://dualityvpn.i
 /** Where the source code is published: the open-source sticker in the header links to it. */
 export const SOURCE_CODE_URL = 'https://github.com/dualityvpn';
 
+/** How many people use the apps, as the site states it ("18,000+"): the home page and the press page. */
+export const USER_COUNT = 18000;
+
 export const SUPPORT_EMAIL = publicEnv.NEXT_PUBLIC_SUPPORT_EMAIL;
 
 /**

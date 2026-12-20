@@ -1,50 +1,78 @@
-'use client';
-
-import SectionWithHeader from '@/ui/SectionWithHeader/SectionWithHeader';
-import Card from '@/ui/Card/Card';
 import Image from 'next/image';
-import GreyCardText from '@/components/GreyCardText/GreyCardText';
-import ButtonLink from '@/ui/Button/ButtonLink';
+import clsx from 'clsx';
 import { useTranslations } from 'next-intl';
+import Card from '@/ui/Card/Card';
+import ButtonLink from '@/ui/Button/ButtonLink';
+import { SERVER_LOCATIONS, countryFlag } from '@/data/server-locations';
+import styles from './home.module.scss';
 
-import styles from './features.module.scss';
+/** The server location the flags highlight (the black pill). */
+const HIGHLIGHTED_LOCATION = 'united-states';
 
+/** The features row of the home page: no browsing logs, the server countries, country routing. */
 const FeaturesSection = () => {
-  const tHide = useTranslations('Home.HideLocation');
-  const tRouting = useTranslations('Home.Routing');
   const t = useTranslations('Home.Features');
+  const tCountries = useTranslations('ServerPage.countries');
 
   return (
-    <SectionWithHeader header={t('title')}>
-      <div className={styles.grid}>
-        {/* Hide Your Location Card */}
-        <Card theme="black" className={styles.hideCard}>
-          <h3 className={styles.cardTitle}>{tHide('title')}</h3>
-          <p className={styles.cardText}>{tHide('body')}</p>
-          <div className={styles.imageWrapper}>
-            <Image
-              src="/assets/images/sections/hide/map.png"
-              alt={tHide('mapAlt')}
-              fill
-              className={styles.mapImage}
-            />
-          </div>
-        </Card>
+    <>
+      <Card
+        theme="white"
+        className={clsx(styles.card, styles.outlined, styles.span4, styles.feature)}
+      >
+        <h3 className={styles.cardTitle}>{t('noLogs.title')}</h3>
+        <p className={styles.cardText}>{t('noLogs.text')}</p>
+        <Image
+          src="/assets/images/sections/home/hand.png"
+          alt=""
+          width={400}
+          height={795}
+          sizes="200px"
+          className={clsx(styles.peek, styles.handPeek)}
+        />
+      </Card>
 
-        {/* Routing Card */}
-        <Card theme="white" className={styles.routingCard}>
-          <h3 className={styles.cardTitle}>{tRouting('heading')}</h3>
-          <GreyCardText>{tRouting('body')}</GreyCardText>
-          <ButtonLink
-            href="/routing"
-            theme="black"
-            className={styles.button}
-          >
-            {tRouting('cta')}
-          </ButtonLink>
-        </Card>
-      </div>
-    </SectionWithHeader>
+      <Card
+        theme="gray"
+        className={clsx(styles.card, styles.span4, styles.feature)}
+      >
+        <h3 className={styles.cardTitle}>{t('servers.title', { count: SERVER_LOCATIONS.length })}</h3>
+        <p className={styles.cardText}>{t('servers.text')}</p>
+        <ul className={styles.flags}>
+          {SERVER_LOCATIONS.map((loc) => (
+            <li
+              key={loc.slug}
+              className={clsx(styles.flag, loc.slug === HIGHLIGHTED_LOCATION && styles.flagHighlighted)}
+            >
+              <span aria-hidden="true">{countryFlag(loc.iso2)}</span> {tCountries(`${loc.slug}.name`)}
+            </li>
+          ))}
+        </ul>
+      </Card>
+
+      <Card
+        theme="black"
+        className={clsx(styles.card, styles.span4, styles.feature, styles.routing)}
+      >
+        <h3 className={styles.cardTitle}>{t('routing.title')}</h3>
+        <p className={clsx(styles.cardText, styles.onBlack)}>{t('routing.text')}</p>
+        <Image
+          src="/assets/routing/Body.png"
+          alt={t('routing.imageAlt')}
+          width={415}
+          height={871}
+          sizes="190px"
+          className={clsx(styles.peek, styles.routingPhone)}
+        />
+        <ButtonLink
+          href="/routing"
+          theme="white"
+          className={styles.routingLink}
+        >
+          {t('routing.cta')}
+        </ButtonLink>
+      </Card>
+    </>
   );
 };
 

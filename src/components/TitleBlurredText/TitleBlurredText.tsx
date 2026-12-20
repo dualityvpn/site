@@ -10,7 +10,7 @@ type Props = {
   /** Easing of blur growth */
   easing?: 'linear' | 'quad' | 'cubic';
   className?: string;
-  size?: 'xsmall' | 'small' | 'large';
+  size?: 'xsmall' | 'small' | 'medium' | 'large';
   isHeading?: boolean;
 };
 

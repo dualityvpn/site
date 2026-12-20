@@ -40,6 +40,10 @@ export const SERVER_LOCATIONS: ServerLocation[] = [
   { slug: 'singapore', name: 'Singapore', iso2: 'SG', region: 'Asia' },
 ];
 
+/** The flag of a country as an emoji, from its ISO 3166-1 alpha-2 code (`NL` → 🇳🇱). */
+export const countryFlag = (iso2: string): string =>
+  String.fromCodePoint(...Array.from(iso2.toUpperCase(), (letter) => 0x1f1e6 + letter.charCodeAt(0) - 65));
+
 export const SERVER_LOCATIONS_BY_REGION = SERVER_LOCATIONS.reduce<
   Record<ServerLocation['region'], ServerLocation[]>
 >(

@@ -4,7 +4,6 @@
       "download": "Download",
       "downloadNow": "Download Now",
       "buyNow": "Buy Now",
-      "startForFree": "Start For Free",
       "freeDownload": "Free Download",
       "joinDuality": "Join duality.vpn",
       "tryRouting": "Try Routing Feature",
@@ -21,35 +20,14 @@
     },
     "Home": {
       "Hero": {
-        "taglineLine1": "Take the next step to becoming your own",
-        "taglineLine2": "privacy hero",
-        "heading": "Free VPN for iPhone, Android and Mac",
-        "cta": "Free Download",
-        "availableLabel": "Available on:",
-        "devices": {
-          "apple": {
-            "sublabel": "iPhone"
-          },
-          "android": {
-            "sublabel": "Android"
-          },
-          "microsoft": {
-            "sublabel": "Windows"
-          },
-          "ios": {
-            "sublabel": "macOS"
-          },
-          "firefox": {
-            "sublabel": "Firefox ext."
-          },
-          "chrome": {
-            "sublabel": "Chrome ext."
-          }
-        },
-        "imageAlt": "Duality VPN illustration"
-      },
-      "Devices": {
-        "title": "Select your VPN Device"
+        "heading": "Private by default. Your bank app keeps working.",
+        "lead": "One tap to connect. Country routing lets sites in your own country open directly while the rest stays encrypted. Start on the free plan.",
+        "otherPlatforms": "{windows, select, yes {Also for Mac and Windows (beta)} other {Also for Mac}}",
+        "imageAlt": "Duality VPN on a phone in a hand",
+        "connected": "Connected · 24 ms",
+        "noLogs": "No browsing logs",
+        "users": "{users, number}+",
+        "usersLabel": "people use it"
       },
       "Steps": {
         "title": "3 Simple Steps To Using duality.vpn",
@@ -68,68 +46,25 @@
           }
         ]
       },
-      "HideLocation": {
-        "title": "Hide Your Location",
-        "body": "Duality VPN sends your traffic through our servers, so the sites you open see the server's IP address and country, not yours. You pick the country. On the Premium plan, country routing can keep local sites and your bank outside the tunnel, so they open as usual.",
-        "mapAlt": "World map"
-      },
-      "Routing": {
-        "title": "Routing",
-        "heading": "Experience the next level of online privacy and flexibility with our new Routing feature",
-        "body": "Choose your preferred server route, decide which traffic goes through the VPN and which goes directly, and get a secure, stable connection tailored to your needs. Whether you want the fastest speeds, access to specific locations, or advanced privacy, Routing puts you in charge.",
-        "cta": "Try Routing Feature"
-      },
       "Features": {
-        "title": "Features"
-      },
-      "PricingCTA": {
-        "title": "Ready to Get Started?",
-        "subtitle": "Choose a plan that fits your needs and start protecting your privacy today.",
-        "cta": "View Pricing Plans"
-      },
-      "Trust": {
-        "title": "Trusted & Secure VPN",
-        "features": [
-          {
-            "title": "Fast Connections and Modern Technologies",
-            "text": "Between the app and our servers, your traffic travels inside a TLS connection handled by the open-source Xray-core"
-          },
-          {
-            "title": "No browsing history logs",
-            "text": "Our VPN servers do not log the sites you visit or the IP address you connect from, so there is no browsing history to hand over to anyone"
-          },
-          {
-            "title": "Global Access",
-            "text": "Use the latest technologies for a stable, private connection wherever you are in the world"
-          }
-        ],
-        "locationsTitle": "Multiple Server Locations",
-        "locationsText": "Offers a wide range of server locations across different countries, giving you more choice of where your traffic appears to come from and helping optimize connection speeds",
-        "cta": "Join duality.vpn",
-        "mapAlt": "Map of the server locations"
-      },
-      "Transparency": {
-        "title": "Our Transparency",
-        "doTitle": "What we do",
-        "doPoints": [
-          "We run the VPN servers your traffic goes through",
-          "We encrypt the connection between your device and our servers with TLS",
-          "Websites see the server's IP address instead of yours",
-          "We count how much traffic your account uses, to apply plan limits"
-        ],
-        "dontTitle": "What we do not do",
-        "dontPoints": [
-          "We do NOT record which sites you visit*",
-          "We do NOT keep the IP address you connect from",
-          "We do NOT help to break the laws",
-          "We do NOT log your DNS queries on our VPN servers",
-          "We do NOT give our VPN servers your e-mail: they know you only by a random ID"
-        ],
-        "footnote": "*Our servers only count how much traffic your account uses. The apps use Firebase and AppsFlyer, and this site uses Google Tag Manager; the Privacy Policy explains what they collect."
+        "noLogs": {
+          "title": "No browsing logs",
+          "text": "Our servers keep no access, connection or DNS logs. The code is on GitHub."
+        },
+        "servers": {
+          "title": "Servers in {count, plural, one {# country} other {# countries}}",
+          "text": "Pick the country your traffic comes out in, and switch whenever you like."
+        },
+        "routing": {
+          "title": "Country routing",
+          "text": "Your bank and local sites open directly, the rest stays in the tunnel. Part of Premium.",
+          "cta": "How it works",
+          "imageAlt": "A country routing rule in the Duality VPN app"
+        }
       },
       "DownloadApp": {
         "title": "Download Our App Now",
-        "text": "Become a digital explorer – download our app and enjoy a stable, secure connection wherever you go. Join over 18000 users worldwide",
+        "text": "Become a digital explorer – download our app and enjoy a stable, secure connection wherever you go. Join over {users, number} users worldwide",
         "cta": "Download Now"
       },
       "Plans": {
@@ -216,10 +151,37 @@
           }
         ]
       },
-      "Partners": {
-        "title": "Start earning with us",
-        "text": "Share your code with your audience. You get {full}% of your followers' first {payments} payments and {later}% of every payment after that.",
-        "button": "Become a partner"
+      "PlansOverview": {
+        "title": "Plans",
+        "note": "Per month · yearly from {price}",
+        "routingTag": "routing",
+        "freeNote": "{freeWelcomeGb} GB, then {freeRecurringMb} MB {freeRecurringDays, plural, =1 {a day} other {every # days}}",
+        "basicNote": "No data cap · {maxDevices, plural, one {# device} other {up to # devices}}",
+        "premiumNote": "{maxDevices, plural, one {# device} other {Up to # devices}} · country routing"
+      },
+      "OpenSource": {
+        "title": "Open source, run from Romania",
+        "text": "The apps, the servers and this site are on GitHub. We work under EU law and the GDPR."
+      },
+      "Questions": {
+        "items": [
+          {
+            "question": "Do you keep logs?",
+            "answer": "Our VPN servers keep no access, connection or DNS logs: there is no record of the sites you visit or of the IP address you connect from. We keep your account (e-mail and plan) and count how much traffic it uses, to apply the plan’s limits."
+          },
+          {
+            "question": "Will my bank app work?",
+            "answer": "Yes, with country routing on Premium. In the app, open Settings → Network and turn on “Don’t use the VPN for traffic within my current country”: sites and apps of the country you are in, your bank among them, open directly, and everything else stays in the tunnel."
+          },
+          {
+            "question": "How many devices can I use?",
+            "answer": "Up to {basicDevices} at once on Basic and up to {premiumDevices} on Premium. The free plan works on {maxDevices, plural, one {one device} other {# devices}}."
+          },
+          {
+            "question": "Who runs Duality VPN?",
+            "answer": "{company}, a company registered in Romania. We work under Romanian law and the GDPR, and the code of the apps, the servers and this site is public on GitHub."
+          }
+        ]
       }
     },
     "Nav": {
@@ -1341,7 +1303,6 @@
       "download": "Descargar",
       "downloadNow": "Descargar ahora",
       "buyNow": "Comprar ahora",
-      "startForFree": "Comenzar gratis",
       "freeDownload": "Descarga gratuita",
       "joinDuality": "Únete a duality.vpn",
       "tryRouting": "Probar la función Routing",
@@ -1358,35 +1319,14 @@
     },
     "Home": {
       "Hero": {
-        "taglineLine1": "Da el siguiente paso para convertirte en tu propio",
-        "taglineLine2": "héroe de la privacidad",
-        "heading": "VPN gratis para iPhone, Android y Mac",
-        "cta": "Descarga gratuita",
-        "availableLabel": "Disponible en:",
-        "devices": {
-          "apple": {
-            "sublabel": "iPhone"
-          },
-          "android": {
-            "sublabel": "Android"
-          },
-          "microsoft": {
-            "sublabel": "Windows"
-          },
-          "ios": {
-            "sublabel": "macOS"
-          },
-          "firefox": {
-            "sublabel": "Ext. de Firefox"
-          },
-          "chrome": {
-            "sublabel": "Ext. de Chrome"
-          }
-        },
-        "imageAlt": "Ilustración de Duality VPN"
-      },
-      "Devices": {
-        "title": "Elige tu dispositivo VPN"
+        "heading": "Privado por defecto. La app de tu banco sigue funcionando.",
+        "lead": "Te conectas con un toque. Con el enrutamiento por país, los sitios de tu propio país se abren directamente y el resto va cifrado. Empieza con el plan gratuito.",
+        "otherPlatforms": "{windows, select, yes {También para Mac y Windows (beta)} other {También para Mac}}",
+        "imageAlt": "Duality VPN en un móvil, en la mano",
+        "connected": "Conectado · 24 ms",
+        "noLogs": "Sin registro de navegación",
+        "users": "{users, number}+",
+        "usersLabel": "personas la usan"
       },
       "Steps": {
         "title": "3 pasos sencillos para usar duality.vpn",
@@ -1405,68 +1345,25 @@
           }
         ]
       },
-      "HideLocation": {
-        "title": "Oculta tu ubicación",
-        "body": "Duality VPN envía tu tráfico a través de nuestros servidores, así que los sitios que abres ven la IP y el país del servidor, no los tuyos. Tú eliges el país. En el plan Prémium, el enrutamiento por país puede dejar las webs locales y tu banco fuera del túnel para que se abran como siempre.",
-        "mapAlt": "Mapa del mundo"
-      },
-      "Routing": {
-        "title": "Enrutamiento",
-        "heading": "Experimenta el siguiente nivel de privacidad y flexibilidad en línea con nuestra nueva función Routing",
-        "body": "Elige tu ruta de servidor preferida, personaliza las reglas de omisión y disfruta de un internet seguro y fluido adaptado exactamente a tus necesidades. Ya sea que busques la máxima velocidad, acceso a ubicaciones específicas o privacidad avanzada, Routing te pone al mando.",
-        "cta": "Probar la función Routing"
-      },
       "Features": {
-        "title": "Funciones"
-      },
-      "PricingCTA": {
-        "title": "¿Listo para empezar?",
-        "subtitle": "Elige un plan que se adapte a tus necesidades y empieza a proteger tu privacidad hoy.",
-        "cta": "Ver planes de precios"
-      },
-      "Trust": {
-        "title": "VPN fiable y segura",
-        "features": [
-          {
-            "title": "Conexiones rápidas y tecnologías modernas",
-            "text": "Entre la app y nuestros servidores, tu tráfico viaja dentro de una conexión TLS que gestiona Xray-core, de código abierto"
-          },
-          {
-            "title": "Sin registro de navegación",
-            "text": "Nuestros servidores VPN no registran los sitios que visitas ni la IP desde la que te conectas, así que no hay historial de navegación que entregar a nadie"
-          },
-          {
-            "title": "Acceso global",
-            "text": "Usa las últimas tecnologías para tener una conexión estable y privada estés donde estés"
-          }
-        ],
-        "locationsTitle": "Múltiples ubicaciones de servidores",
-        "locationsText": "Ofrecemos una amplia gama de ubicaciones de servidores en distintos países, lo que te da más opciones para elegir desde dónde parece venir tu tráfico y optimizar la velocidad de conexión",
-        "cta": "Únete a duality.vpn",
-        "mapAlt": "Mapa de las ubicaciones de los servidores"
-      },
-      "Transparency": {
-        "title": "Nuestra transparencia",
-        "doTitle": "Lo que hacemos",
-        "doPoints": [
-          "Gestionamos los servidores VPN por los que pasa tu tráfico",
-          "Ciframos con TLS la conexión entre tu dispositivo y nuestros servidores",
-          "Los sitios web ven la IP del servidor en lugar de la tuya",
-          "Contamos cuánto tráfico usa tu cuenta para aplicar los límites del plan"
-        ],
-        "dontTitle": "Lo que no hacemos",
-        "dontPoints": [
-          "NO registramos qué sitios visitas*",
-          "NO guardamos la IP desde la que te conectas",
-          "NO ayudamos a infringir la ley",
-          "NO registramos tus consultas DNS en nuestros servidores VPN",
-          "NO damos tu correo a nuestros servidores VPN: solo te conocen por un ID aleatorio"
-        ],
-        "footnote": "*Nuestros servidores solo cuentan cuánto tráfico usa tu cuenta. Las apps usan Firebase y AppsFlyer, y esta web usa Google Tag Manager; la Política de Privacidad explica qué recopilan."
+        "noLogs": {
+          "title": "Sin registro de navegación",
+          "text": "Nuestros servidores no guardan registros de acceso, de conexión ni de DNS. El código está en GitHub."
+        },
+        "servers": {
+          "title": "Servidores en {count, plural, one {# país} other {# países}}",
+          "text": "Elige el país por el que sale tu tráfico y cámbialo cuando quieras."
+        },
+        "routing": {
+          "title": "Enrutamiento por país",
+          "text": "El banco y los sitios locales se abren directamente; el resto va por el túnel. Incluido en Premium.",
+          "cta": "Cómo funciona",
+          "imageAlt": "Una regla de enrutamiento por país en la app Duality VPN"
+        }
       },
       "DownloadApp": {
         "title": "Descarga nuestra app ahora",
-        "text": "Conviértete en un explorador digital: descarga nuestra app y disfruta de una conexión estable y segura dondequiera que estés. Únete a más de 18 000 usuarios en todo el mundo",
+        "text": "Conviértete en un explorador digital: descarga nuestra app y disfruta de una conexión estable y segura dondequiera que estés. Únete a más de {users, number} usuarios en todo el mundo",
         "cta": "Descargar ahora"
       },
       "Plans": {
@@ -1553,10 +1450,37 @@
           }
         ]
       },
-      "Partners": {
-        "title": "Empieza a ganar con nosotros",
-        "text": "Comparte tu código con tu audiencia. Recibes el {full}% de los primeros {payments} pagos de tus seguidores y el {later}% de cada pago posterior.",
-        "button": "Hazte socio"
+      "PlansOverview": {
+        "title": "Planes",
+        "note": "Al mes · anual desde {price}",
+        "routingTag": "enrutamiento",
+        "freeNote": "{freeWelcomeGb} GB y luego {freeRecurringMb} MB {freeRecurringDays, plural, =1 {al día} other {cada # días}}",
+        "basicNote": "Sin tope de datos · {maxDevices, plural, one {# dispositivo} other {hasta # dispositivos}}",
+        "premiumNote": "{maxDevices, plural, one {# dispositivo} other {Hasta # dispositivos}} · enrutamiento por país"
+      },
+      "OpenSource": {
+        "title": "Código abierto, desde Rumanía",
+        "text": "Las apps, los servidores y esta web están en GitHub. Trabajamos bajo la ley de la UE y el RGPD."
+      },
+      "Questions": {
+        "items": [
+          {
+            "question": "¿Guardáis registros?",
+            "answer": "Nuestros servidores VPN no guardan registros de acceso, de conexión ni de DNS: no queda constancia de los sitios que visitas ni de la IP desde la que te conectas. Guardamos tu cuenta (correo y plan) y contamos cuánto tráfico usa, para aplicar los límites del plan."
+          },
+          {
+            "question": "¿Funcionará la app de mi banco?",
+            "answer": "Sí, con el enrutamiento por país del plan Premium. En la app, abre Configuración → Red y activa «No enviar por la VPN el tráfico de mi país»: los sitios y apps del país en el que estás, tu banco incluido, se abren directamente, y todo lo demás sigue por el túnel."
+          },
+          {
+            "question": "¿En cuántos dispositivos puedo usarla?",
+            "answer": "Hasta {basicDevices} a la vez con Basic y hasta {premiumDevices} con Premium. El plan gratuito funciona en {maxDevices, plural, one {un dispositivo} other {# dispositivos}}."
+          },
+          {
+            "question": "¿Quién está detrás de Duality VPN?",
+            "answer": "{company}, una empresa registrada en Rumanía. Trabajamos bajo la ley rumana y el RGPD, y el código de las apps, de los servidores y de esta web es público en GitHub."
+          }
+        ]
       }
     },
     "Nav": {
@@ -2452,7 +2376,6 @@
       "download": "Transferir",
       "downloadNow": "Transferir agora",
       "buyNow": "Comprar agora",
-      "startForFree": "Começar grátis",
       "freeDownload": "Download gratuito",
       "joinDuality": "Junta-te à duality.vpn",
       "tryRouting": "Experimentar a função Routing",
@@ -2469,35 +2392,14 @@
     },
     "Home": {
       "Hero": {
-        "taglineLine1": "Dá o próximo passo para te tornares o teu próprio",
-        "taglineLine2": "herói da privacidade",
-        "heading": "VPN grátis para iPhone, Android e Mac",
-        "cta": "Download gratuito",
-        "availableLabel": "Disponível em:",
-        "devices": {
-          "apple": {
-            "sublabel": "iPhone"
-          },
-          "android": {
-            "sublabel": "Android"
-          },
-          "microsoft": {
-            "sublabel": "Windows"
-          },
-          "ios": {
-            "sublabel": "macOS"
-          },
-          "firefox": {
-            "sublabel": "Ext. Firefox"
-          },
-          "chrome": {
-            "sublabel": "Ext. Chrome"
-          }
-        },
-        "imageAlt": "Ilustração da Duality VPN"
-      },
-      "Devices": {
-        "title": "Escolhe o teu dispositivo VPN"
+        "heading": "Privado por defeito. A app do teu banco continua a funcionar.",
+        "lead": "Ligas-te com um toque. Com o encaminhamento por país, os sites do teu próprio país abrem diretamente e o resto segue cifrado. Começa no plano gratuito.",
+        "otherPlatforms": "{windows, select, yes {Também para Mac e Windows (beta)} other {Também para Mac}}",
+        "imageAlt": "Duality VPN num telemóvel, na mão",
+        "connected": "Ligado · 24 ms",
+        "noLogs": "Sem registo de navegação",
+        "users": "{users, number}+",
+        "usersLabel": "pessoas usam-na"
       },
       "Steps": {
         "title": "3 passos simples para usar a duality.vpn",
@@ -2516,68 +2418,25 @@
           }
         ]
       },
-      "HideLocation": {
-        "title": "Oculta a tua localização",
-        "body": "O Duality VPN encaminha o teu tráfego pelos nossos servidores, por isso os sites que abres veem o IP e o país do servidor, e não os teus. És tu que escolhes o país. No plano Prémium, o encaminhamento por país pode deixar os sites locais e o teu banco fora do túnel, para abrirem como sempre.",
-        "mapAlt": "Mapa do mundo"
-      },
-      "Routing": {
-        "title": "Routing",
-        "heading": "Experimenta o próximo nível de privacidade e flexibilidade online com a nova função Routing",
-        "body": "Escolhe a rota de servidor que preferes, personaliza regras de exclusão e desfruta de internet segura e fluida – ajustada exatamente às tuas necessidades. Quer procures as velocidades mais rápidas, acesso a locais específicos ou privacidade avançada, o Routing dá-te o controlo.",
-        "cta": "Experimentar a função Routing"
-      },
       "Features": {
-        "title": "Funcionalidades"
-      },
-      "PricingCTA": {
-        "title": "Pronto para começar?",
-        "subtitle": "Escolhe um plano que se adapte às tuas necessidades e começa a proteger a tua privacidade hoje.",
-        "cta": "Ver planos de preços"
-      },
-      "Trust": {
-        "title": "VPN fiável e segura",
-        "features": [
-          {
-            "title": "Ligações rápidas e tecnologias modernas",
-            "text": "Entre a app e os nossos servidores, o teu tráfego segue dentro de uma ligação TLS gerida pelo Xray-core, de código aberto"
-          },
-          {
-            "title": "Sem registo de navegação",
-            "text": "Os nossos servidores VPN não registam os sites que visitas nem o IP a partir do qual te ligas, por isso não há histórico de navegação para entregar a ninguém"
-          },
-          {
-            "title": "Acesso global",
-            "text": "Usa as tecnologias mais recentes para teres uma ligação estável e privada onde quer que estejas"
-          }
-        ],
-        "locationsTitle": "Várias localizações de servidores",
-        "locationsText": "Oferecemos uma vasta gama de localizações em diferentes países, dando-te mais opções para escolher de onde parece vir o teu tráfego e otimizar a velocidade",
-        "cta": "Junta-te à duality.vpn",
-        "mapAlt": "Mapa das localizações dos servidores"
-      },
-      "Transparency": {
-        "title": "A nossa transparência",
-        "doTitle": "O que fazemos",
-        "doPoints": [
-          "Gerimos os servidores VPN por onde passa o teu tráfego",
-          "Ciframos com TLS a ligação entre o teu dispositivo e os nossos servidores",
-          "Os sites veem o IP do servidor em vez do teu",
-          "Contamos quanto tráfego a tua conta usa, para aplicar os limites do plano"
-        ],
-        "dontTitle": "O que não fazemos",
-        "dontPoints": [
-          "NÃO registamos os sites que visitas*",
-          "NÃO guardamos o IP a partir do qual te ligas",
-          "NÃO ajudamos a infringir leis",
-          "NÃO registamos as tuas consultas DNS nos nossos servidores VPN",
-          "NÃO damos o teu e-mail aos nossos servidores VPN: só te conhecem por um ID aleatório"
-        ],
-        "footnote": "*Os nossos servidores só contam quanto tráfego a tua conta usa. As apps usam Firebase e AppsFlyer, e este site usa o Google Tag Manager; a Política de Privacidade explica o que recolhem."
+        "noLogs": {
+          "title": "Sem registo de navegação",
+          "text": "Os nossos servidores não guardam registos de acesso, de ligação nem de DNS. O código está no GitHub."
+        },
+        "servers": {
+          "title": "Servidores em {count, plural, one {# país} other {# países}}",
+          "text": "Escolhe o país por onde sai o teu tráfego e muda quando quiseres."
+        },
+        "routing": {
+          "title": "Encaminhamento por país",
+          "text": "O banco e os sites locais abrem diretamente; o resto fica no túnel. Incluído no Premium.",
+          "cta": "Como funciona",
+          "imageAlt": "Uma regra de encaminhamento por país na app Duality VPN"
+        }
       },
       "DownloadApp": {
         "title": "Faz download da nossa app agora",
-        "text": "Torna-te num explorador digital: transfere a nossa app e desfruta de uma ligação estável e segura onde estiveres. Junta-te a mais de 18 000 utilizadores em todo o mundo",
+        "text": "Torna-te num explorador digital: transfere a nossa app e desfruta de uma ligação estável e segura onde estiveres. Junta-te a mais de {users, number} utilizadores em todo o mundo",
         "cta": "Transferir agora"
       },
       "Plans": {
@@ -2664,10 +2523,37 @@
           }
         ]
       },
-      "Partners": {
-        "title": "Comece a ganhar conosco",
-        "text": "Compartilhe seu código com seu público. Você recebe {full}% dos primeiros {payments} pagamentos dos seus seguidores e {later}% de cada pagamento depois disso.",
-        "button": "Seja parceiro"
+      "PlansOverview": {
+        "title": "Planos",
+        "note": "Por mês · anual desde {price}",
+        "routingTag": "encaminhamento",
+        "freeNote": "{freeWelcomeGb} GB e depois {freeRecurringMb} MB {freeRecurringDays, plural, =1 {por dia} other {a cada # dias}}",
+        "basicNote": "Sem limite de dados · {maxDevices, plural, one {# dispositivo} other {até # dispositivos}}",
+        "premiumNote": "{maxDevices, plural, one {# dispositivo} other {Até # dispositivos}} · encaminhamento por país"
+      },
+      "OpenSource": {
+        "title": "Código aberto, a partir da Roménia",
+        "text": "As apps, os servidores e este site estão no GitHub. Trabalhamos ao abrigo da lei da UE e do RGPD."
+      },
+      "Questions": {
+        "items": [
+          {
+            "question": "Guardam registos?",
+            "answer": "Os nossos servidores VPN não guardam registos de acesso, de ligação nem de DNS: não fica registo dos sites que visitas nem do IP a partir do qual te ligas. Guardamos a tua conta (e-mail e plano) e contamos quanto tráfego usa, para aplicar os limites do plano."
+          },
+          {
+            "question": "A app do meu banco vai funcionar?",
+            "answer": "Sim, com o encaminhamento por país do plano Premium. Na app, abre Definições → Rede e ativa «Não encaminhar pela VPN o tráfego do meu país»: os sites e apps do país onde estás, incluindo o teu banco, abrem diretamente, e todo o resto continua no túnel."
+          },
+          {
+            "question": "Em quantos dispositivos posso usar?",
+            "answer": "Até {basicDevices} ao mesmo tempo no Basic e até {premiumDevices} no Premium. O plano gratuito funciona em {maxDevices, plural, one {um dispositivo} other {# dispositivos}}."
+          },
+          {
+            "question": "Quem está por trás da Duality VPN?",
+            "answer": "A {company}, uma empresa registada na Roménia. Trabalhamos ao abrigo da lei romena e do RGPD, e o código das apps, dos servidores e deste site é público no GitHub."
+          }
+        ]
       }
     },
     "Nav": {
@@ -3563,7 +3449,6 @@
       "download": "Скачать",
       "downloadNow": "Скачать",
       "buyNow": "Купить",
-      "startForFree": "Начать бесплатно",
       "freeDownload": "Скачать",
       "joinDuality": "Присоединиться к duality.vpn",
       "tryRouting": "Попробовать функцию Routing",
@@ -3580,35 +3465,14 @@
     },
     "Home": {
       "Hero": {
-        "taglineLine1": "Сделайте следующий шаг, чтобы стать",
-        "taglineLine2": "собственным героем приватности",
-        "heading": "Бесплатный ВПН для iPhone, Android и Mac",
-        "cta": "Скачать",
-        "availableLabel": "Доступно на:",
-        "devices": {
-          "apple": {
-            "sublabel": "iPhone"
-          },
-          "android": {
-            "sublabel": "Android"
-          },
-          "microsoft": {
-            "sublabel": "Windows"
-          },
-          "ios": {
-            "sublabel": "macOS"
-          },
-          "firefox": {
-            "sublabel": "Расширение Firefox"
-          },
-          "chrome": {
-            "sublabel": "Расширение Chrome"
-          }
-        },
-        "imageAlt": "Иллюстрация Duality VPN"
-      },
-      "Devices": {
-        "title": "Выберите устройство для VPN"
+        "heading": "Приватность по умолчанию. Банковское приложение продолжает работать.",
+        "lead": "Подключение в одно касание. С маршрутизацией по стране сайты вашей страны открываются напрямую, а остальной трафик идёт в шифрованном туннеле. Начать можно с бесплатного тарифа.",
+        "otherPlatforms": "{windows, select, yes {Есть для Mac и Windows (бета)} other {Есть для Mac}}",
+        "imageAlt": "Duality VPN на телефоне в руке",
+        "connected": "Подключено · 24 мс",
+        "noLogs": "Без журнала посещений",
+        "users": "{users, number}+",
+        "usersLabel": "человек пользуются"
       },
       "Steps": {
         "title": "3 простых шага для использования duality.vpn",
@@ -3627,66 +3491,25 @@
           }
         ]
       },
-      "HideLocation": {
-        "title": "Скрывайте свою геолокацию",
-        "body": "Duality VPN пропускает ваш трафик через наши серверы, поэтому сайты видят IP-адрес и страну сервера, а не ваши. Страну выбираете вы. На тарифе Премиум маршрутизация по странам может оставить местные сайты и банк вне туннеля, и они будут открываться как обычно.",
-        "mapAlt": "Карта мира"
-      },
-      "Routing": {
-        "title": "Маршрутизация",
-        "heading": "Ощутите новый уровень приватности и гибкости с нашей функцией Routing",
-        "body": "Выбирайте предпочитаемые маршруты серверов, решайте, какой трафик идёт через VPN, а какой напрямую, и наслаждайтесь безопасным и плавным интернетом, точно настроенным под ваши задачи. Нужны максимальные скорости, доступ к конкретным локациям или повышенная конфиденциальность? Routing даёт полный контроль вам.",
-        "cta": "Попробовать функцию Routing"
-      },
       "Features": {
-        "title": "Возможности"
-      },
-      "PricingCTA": {
-        "title": "Готовы начать?",
-        "subtitle": "Выберите тариф, который подходит именно вам, и начните защищать свою конфиденциальность уже сегодня.",
-        "cta": "Тарифы"
-      },
-      "Trust": {
-        "title": "Надёжный и безопасный VPN",
-        "features": [
-          {
-            "title": "Быстрые подключения и современные технологии",
-            "text": "Между приложением и нашими серверами трафик идёт внутри TLS-соединения, которое обслуживает открытый Xray-core"
-          },
-          {
-            "title": "Конфиденциальность",
-            "text": "Мы защищаем вашу конфиденциальность и обеспечиваем безопасное соединение"
-          },
-          {
-            "title": "Глобальный доступ",
-            "text": "Передовые технологии дают стабильное и приватное соединение, где бы вы ни были"
-          }
-        ],
-        "locationsTitle": "Множество серверов по всему миру",
-        "locationsText": "Мы предлагаем широкий выбор серверных локаций в разных странах, чтобы вы могли выбрать, из какой страны будет виден ваш трафик, и получать оптимальную скорость",
-        "cta": "Присоединиться к duality.vpn",
-        "mapAlt": "Карта расположения серверов"
-      },
-      "Transparency": {
-        "title": "Наша прозрачность",
-        "doTitle": "Что мы делаем",
-        "doPoints": [
-          "Мы держим VPN-серверы, через которые идёт ваш трафик",
-          "Мы шифруем соединение между устройством и нашими серверами по TLS",
-          "Сайты видят IP-адрес сервера, а не ваш",
-          "Мы считаем, сколько трафика расходует ваш аккаунт, чтобы применять лимиты тарифа"
-        ],
-        "dontTitle": "Чего мы не делаем",
-        "dontPoints": [
-          "Мы НЕ записываем, какие сайты вы открываете*",
-          "Мы НЕ сохраняем IP-адрес, с которого вы подключаетесь",
-          "Мы НЕ помогаем нарушать законы"
-        ],
-        "footnote": "*Наши серверы считают только объём трафика вашего аккаунта. В приложениях работают Firebase и AppsFlyer, на сайте — Google Tag Manager; что они собирают, описано в Политике конфиденциальности."
+        "noLogs": {
+          "title": "Без журнала посещений",
+          "text": "Наши серверы не ведут журналов доступа, подключений и DNS-запросов. Код открыт на GitHub."
+        },
+        "servers": {
+          "title": "Серверы в {count, plural, one {# стране} few {# странах} many {# странах} other {# страны}}",
+          "text": "Выберите страну, через которую пойдёт трафик, и меняйте её когда угодно."
+        },
+        "routing": {
+          "title": "Маршрутизация по стране",
+          "text": "Банк и местные сайты открываются напрямую, остальное идёт через туннель. Входит в Premium.",
+          "cta": "Как это работает",
+          "imageAlt": "Правило маршрутизации по стране в приложении Duality VPN"
+        }
       },
       "DownloadApp": {
         "title": "Скачайте наше приложение",
-        "text": "Станьте цифровым исследователем: скачайте приложение и пользуйтесь стабильным, безопасным соединением где бы вы ни были. Присоединяйтесь к более чем 18 000 пользователей по всему миру",
+        "text": "Станьте цифровым исследователем: скачайте приложение и пользуйтесь стабильным, безопасным соединением где бы вы ни были. Присоединяйтесь к более чем {users, number} пользователей по всему миру",
         "cta": "Скачать"
       },
       "Plans": {
@@ -3773,10 +3596,37 @@
           }
         ]
       },
-      "Partners": {
-        "title": "Зарабатывайте с нами",
-        "text": "Поделитесь своим кодом с аудиторией. Вы получаете {full}% от первых {payments} платежей ваших подписчиков и {later}% от каждого следующего платежа.",
-        "button": "Стать партнёром"
+      "PlansOverview": {
+        "title": "Тарифы",
+        "note": "В месяц · на год от {price}",
+        "routingTag": "маршрутизация",
+        "freeNote": "{freeWelcomeGb} ГБ, затем {freeRecurringMb} МБ {freeRecurringDays, plural, =1 {в день} one {раз в # день} few {раз в # дня} other {раз в # дней}}",
+        "basicNote": "Без ограничения трафика · {maxDevices, plural, one {до # устройства} few {до # устройств} many {до # устройств} other {до # устройства}}",
+        "premiumNote": "{maxDevices, plural, one {До # устройства} few {До # устройств} many {До # устройств} other {До # устройства}} · маршрутизация по стране"
+      },
+      "OpenSource": {
+        "title": "Открытый код, компания в Румынии",
+        "text": "Приложения, серверы и этот сайт на GitHub. Мы работаем по законам ЕС и GDPR."
+      },
+      "Questions": {
+        "items": [
+          {
+            "question": "Вы ведёте логи?",
+            "answer": "Наши VPN-серверы не ведут журналов доступа, подключений и DNS-запросов: нигде не записано, какие сайты вы открываете и с какого IP-адреса подключаетесь. Мы храним ваш аккаунт (e-mail и тариф) и считаем, сколько трафика он расходует, чтобы применять лимиты тарифа."
+          },
+          {
+            "question": "Будет ли работать приложение банка?",
+            "answer": "Да, с маршрутизацией по стране на тарифе Premium. В приложении откройте «Настройки» → «Сеть» и включите «Не направлять через VPN трафик внутри моей страны»: сайты и приложения страны, где вы находитесь, в том числе банк, откроются напрямую, а всё остальное пойдёт через туннель."
+          },
+          {
+            "question": "На скольких устройствах можно пользоваться?",
+            "answer": "Одновременно до {basicDevices} на Basic и до {premiumDevices} на Premium. Бесплатный тариф работает на {maxDevices, plural, one {# устройстве} other {# устройствах}}."
+          },
+          {
+            "question": "Кто стоит за Duality VPN?",
+            "answer": "{company}, компания, зарегистрированная в Румынии. Мы работаем по румынским законам и GDPR, а код приложений, серверов и этого сайта открыт на GitHub."
+          }
+        ]
       }
     },
     "Nav": {
@@ -4672,7 +4522,6 @@
       "download": "İndir",
       "downloadNow": "Hemen indir",
       "buyNow": "Satın al",
-      "startForFree": "Ücretsiz başla",
       "freeDownload": "Ücretsiz indir",
       "joinDuality": "duality.vpn'e katıl",
       "tryRouting": "Yönlendirmeyi dene",
@@ -4689,35 +4538,14 @@
     },
     "Home": {
       "Hero": {
-        "taglineLine1": "Bir sonraki adımı atın:",
-        "taglineLine2": "kendi gizlilik kahramanınız olun",
-        "heading": "iPhone, Android ve Mac için ücretsiz VPN",
-        "cta": "Ücretsiz indir",
-        "availableLabel": "Kullanılabilir platformlar:",
-        "devices": {
-          "apple": {
-            "sublabel": "iPhone"
-          },
-          "android": {
-            "sublabel": "Android"
-          },
-          "microsoft": {
-            "sublabel": "Windows"
-          },
-          "ios": {
-            "sublabel": "macOS"
-          },
-          "firefox": {
-            "sublabel": "Firefox eklentisi"
-          },
-          "chrome": {
-            "sublabel": "Chrome eklentisi"
-          }
-        },
-        "imageAlt": "Duality VPN illüstrasyonu"
-      },
-      "Devices": {
-        "title": "VPN kullanacağınız cihazı seçin"
+        "heading": "Varsayılan olarak gizli. Banka uygulamanız çalışmaya devam eder.",
+        "lead": "Tek dokunuşla bağlanın. Ülkeye göre yönlendirme sayesinde kendi ülkenizdeki siteler doğrudan açılır, geri kalan trafik şifreli kalır. Ücretsiz planla başlayın.",
+        "otherPlatforms": "{windows, select, yes {Mac ve Windows (beta) için de var} other {Mac için de var}}",
+        "imageAlt": "Elde tutulan bir telefonda Duality VPN",
+        "connected": "Bağlı · 24 ms",
+        "noLogs": "Tarama geçmişi kaydı yok",
+        "users": "{users, number}+",
+        "usersLabel": "kişi kullanıyor"
       },
       "Steps": {
         "title": "duality.vpn'i kullanmak için 3 basit adım",
@@ -4736,68 +4564,25 @@
           }
         ]
       },
-      "HideLocation": {
-        "title": "Konumunuzu gizleyin",
-        "body": "Duality VPN trafiğinizi sunucularımız üzerinden geçirir; açtığınız siteler sizin IP adresinizi ve ülkenizi değil, sunucununkini görür. Ülkeyi siz seçersiniz. Premium planda ülkeye göre yönlendirme, yerel siteleri ve bankanızı tünelin dışında bırakabilir; bunlar her zamanki gibi açılır.",
-        "mapAlt": "Dünya haritası"
-      },
-      "Routing": {
-        "title": "Yönlendirme",
-        "heading": "Yeni Yönlendirme özelliğimizle çevrimiçi gizlilik ve esneklikte bir üst seviyeye geçin",
-        "body": "Tercih ettiğiniz sunucu rotasını seçin, atlama kurallarını özelleştirin ve tam ihtiyacınıza göre ayarlanmış, kesintisiz ve güvenli internetin keyfini çıkarın. İster en yüksek hızı, ister belirli konumlara erişimi, ister gelişmiş gizliliği isteyin; Yönlendirme ile kontrol sizde.",
-        "cta": "Yönlendirmeyi dene"
-      },
       "Features": {
-        "title": "Özellikler"
-      },
-      "PricingCTA": {
-        "title": "Başlamaya hazır mısınız?",
-        "subtitle": "İhtiyaçlarınıza uygun planı seçin ve gizliliğinizi bugün korumaya başlayın.",
-        "cta": "Planları ve fiyatları gör"
-      },
-      "Trust": {
-        "title": "Güvenilir ve güvenli VPN",
-        "features": [
-          {
-            "title": "Hızlı bağlantılar ve modern teknolojiler",
-            "text": "Uygulama ile sunucularımız arasındaki trafik, açık kaynaklı Xray-core'un yönettiği bir TLS bağlantısının içinden geçer"
-          },
-          {
-            "title": "Tarama geçmişi kaydı yok",
-            "text": "VPN sunucularımız ziyaret ettiğiniz siteleri ve bağlandığınız IP adresini kaydetmez; bu yüzden kimseye verilecek bir tarama geçmişi yoktur"
-          },
-          {
-            "title": "Küresel erişim",
-            "text": "Dünyanın neresinde olursanız olun, en yeni teknolojilerle kararlı ve gizli bir bağlantı"
-          }
-        ],
-        "locationsTitle": "Birçok sunucu konumu",
-        "locationsText": "Farklı ülkelerde geniş bir sunucu konumu yelpazesi sunar; trafiğinizin hangi ülkeden geliyor görüneceğini seçmek ve bağlantı hızını iyileştirmek için daha fazla seçenek sağlar",
-        "cta": "duality.vpn'e katıl",
-        "mapAlt": "Sunucu konumları haritası"
-      },
-      "Transparency": {
-        "title": "Şeffaflığımız",
-        "doTitle": "Ne yapıyoruz",
-        "doPoints": [
-          "Trafiğinizin geçtiği VPN sunucularını biz işletiyoruz",
-          "Cihazınızla sunucularımız arasındaki bağlantıyı TLS ile şifreliyoruz",
-          "Web siteleri sizin IP adresinizi değil, sunucunun IP adresini görür",
-          "Plan sınırlarını uygulamak için hesabınızın ne kadar trafik kullandığını sayıyoruz"
-        ],
-        "dontTitle": "Ne yapmıyoruz",
-        "dontPoints": [
-          "Hangi siteleri ziyaret ettiğinizi KAYDETMİYORUZ*",
-          "Bağlandığınız IP adresini SAKLAMIYORUZ",
-          "Yasaların çiğnenmesine yardım ETMİYORUZ",
-          "VPN sunucularımızda DNS sorgularınızı KAYDETMİYORUZ",
-          "E-posta adresinizi VPN sunucularımıza VERMİYORUZ: sunucular sizi yalnızca rastgele bir kimlikle tanır"
-        ],
-        "footnote": "*Sunucularımız yalnızca hesabınızın ne kadar trafik kullandığını sayar. Uygulamalar Firebase ve AppsFlyer, bu site ise Google Tag Manager kullanır; bunların neler topladığı Gizlilik Politikası'nda yazılıdır."
+        "noLogs": {
+          "title": "Tarama geçmişi kaydı yok",
+          "text": "Sunucularımız erişim, bağlantı veya DNS kaydı tutmaz. Kod GitHub’da."
+        },
+        "servers": {
+          "title": "{count} ülkede sunucu",
+          "text": "Trafiğinizin hangi ülkeden çıkacağını seçin, istediğiniz zaman değiştirin."
+        },
+        "routing": {
+          "title": "Ülkeye göre yönlendirme",
+          "text": "Bankanız ve yerel siteler doğrudan açılır, geri kalanı tünelde kalır. Premium’a dahildir.",
+          "cta": "Nasıl çalışır",
+          "imageAlt": "Duality VPN uygulamasında ülkeye göre yönlendirme kuralı"
+        }
       },
       "DownloadApp": {
         "title": "Uygulamamızı hemen indirin",
-        "text": "Dijital bir kâşif olun – uygulamamızı indirin ve nereye giderseniz gidin kararlı, güvenli bir bağlantının keyfini çıkarın. Dünya genelinde 18000'den fazla kullanıcıya katılın",
+        "text": "Dijital bir kâşif olun – uygulamamızı indirin ve nereye giderseniz gidin kararlı, güvenli bir bağlantının keyfini çıkarın. Dünya genelinde {users, number}'den fazla kullanıcıya katılın",
         "cta": "Hemen indir"
       },
       "Plans": {
@@ -4884,10 +4669,37 @@
           }
         ]
       },
-      "Partners": {
-        "title": "Bizimle kazanmaya başlayın",
-        "text": "Kodunuzu kitlenizle paylaşın. Takipçilerinizin ilk {payments} ödemesinden %{full}, sonraki her ödemeden %{later} pay alırsınız.",
-        "button": "Ortak olun"
+      "PlansOverview": {
+        "title": "Planlar",
+        "note": "Aylık fiyatlar · yıllık en düşük {price}",
+        "routingTag": "yönlendirme",
+        "freeNote": "{freeWelcomeGb} GB, ardından {freeRecurringMb} MB {freeRecurringDays, plural, =1 {her gün} other {# günde bir}}",
+        "basicNote": "Veri sınırı yok · {maxDevices, plural, one {# cihaz} other {en fazla # cihaz}}",
+        "premiumNote": "{maxDevices, plural, one {# cihaz} other {En fazla # cihaz}} · ülkeye göre yönlendirme"
+      },
+      "OpenSource": {
+        "title": "Açık kaynak, Romanya’dan",
+        "text": "Uygulamalar, sunucular ve bu site GitHub’da. AB hukuku ve GDPR kapsamında çalışıyoruz."
+      },
+      "Questions": {
+        "items": [
+          {
+            "question": "Kayıt tutuyor musunuz?",
+            "answer": "VPN sunucularımız erişim, bağlantı veya DNS kaydı tutmaz: ziyaret ettiğiniz sitelerin ve bağlandığınız IP adresinin kaydı yoktur. Hesabınızı (e-posta ve plan) saklıyor, plan sınırlarını uygulamak için de ne kadar trafik kullandığını sayıyoruz."
+          },
+          {
+            "question": "Banka uygulamam çalışır mı?",
+            "answer": "Evet, Premium plandaki ülkeye göre yönlendirmeyle. Uygulamada Ayarlar → Ağ bölümünü açın ve “Bulunduğum ülkedeki trafiği VPN dışında tut” seçeneğini etkinleştirin: bulunduğunuz ülkenin siteleri ve uygulamaları, bankanız da dahil, doğrudan açılır; geri kalan her şey tünelde kalır."
+          },
+          {
+            "question": "Kaç cihazda kullanabilirim?",
+            "answer": "Basic’te aynı anda en fazla {basicDevices}, Premium’da en fazla {premiumDevices} cihazda. Ücretsiz plan {maxDevices, plural, one {tek cihazda} other {# cihazda}} çalışır."
+          },
+          {
+            "question": "Duality VPN’i kim işletiyor?",
+            "answer": "Romanya’da kayıtlı bir şirket olan {company}. Romanya yasaları ve GDPR kapsamında çalışıyoruz; uygulamaların, sunucuların ve bu sitenin kodu GitHub’da herkese açık."
+          }
+        ]
       }
     },
     "Nav": {
@@ -5783,7 +5595,6 @@
       "download": "Unduh",
       "downloadNow": "Unduh Sekarang",
       "buyNow": "Beli Sekarang",
-      "startForFree": "Mulai Gratis",
       "freeDownload": "Unduh Gratis",
       "joinDuality": "Gabung duality.vpn",
       "tryRouting": "Coba Fitur Routing",
@@ -5800,35 +5611,14 @@
     },
     "Home": {
       "Hero": {
-        "taglineLine1": "Ambil langkah berikutnya untuk menjadi",
-        "taglineLine2": "penjaga privasi Anda sendiri",
-        "heading": "VPN gratis untuk iPhone, Android, dan Mac",
-        "cta": "Unduh Gratis",
-        "availableLabel": "Tersedia di:",
-        "devices": {
-          "apple": {
-            "sublabel": "iPhone"
-          },
-          "android": {
-            "sublabel": "Android"
-          },
-          "microsoft": {
-            "sublabel": "Windows"
-          },
-          "ios": {
-            "sublabel": "macOS"
-          },
-          "firefox": {
-            "sublabel": "Ekstensi Firefox"
-          },
-          "chrome": {
-            "sublabel": "Ekstensi Chrome"
-          }
-        },
-        "imageAlt": "Ilustrasi Duality VPN"
-      },
-      "Devices": {
-        "title": "Pilih Perangkat VPN Anda"
+        "heading": "Privat sejak awal. Aplikasi bank Anda tetap jalan.",
+        "lead": "Sekali ketuk untuk terhubung. Dengan routing per negara, situs dari negara Anda sendiri dibuka langsung, sisanya tetap terenkripsi. Mulai dengan paket gratis.",
+        "otherPlatforms": "{windows, select, yes {Juga untuk Mac dan Windows (beta)} other {Juga untuk Mac}}",
+        "imageAlt": "Duality VPN di ponsel dalam genggaman",
+        "connected": "Terhubung · 24 ms",
+        "noLogs": "Tanpa log penjelajahan",
+        "users": "{users, number}+",
+        "usersLabel": "orang memakainya"
       },
       "Steps": {
         "title": "3 Langkah Mudah Memakai duality.vpn",
@@ -5847,68 +5637,25 @@
           }
         ]
       },
-      "HideLocation": {
-        "title": "Sembunyikan Lokasi Anda",
-        "body": "Duality VPN mengalirkan trafik Anda melalui server kami, sehingga situs yang Anda buka melihat IP dan negara server, bukan milik Anda. Negaranya Anda yang pilih. Di paket Premium, perutean per negara bisa membiarkan situs lokal dan bank Anda di luar tunnel, jadi keduanya terbuka seperti biasa.",
-        "mapAlt": "Peta dunia"
-      },
-      "Routing": {
-        "title": "Routing",
-        "heading": "Privasi dan fleksibilitas online tingkat lanjut dengan fitur Routing baru kami",
-        "body": "Pilih rute server yang Anda inginkan, tentukan sendiri trafik mana yang lewat VPN dan mana yang langsung, dan nikmati internet yang lancar dan aman sesuai kebutuhan Anda. Mau kecepatan tertinggi, akses ke lokasi tertentu, atau privasi lanjutan, dengan Routing Anda yang menentukan.",
-        "cta": "Coba Fitur Routing"
-      },
       "Features": {
-        "title": "Fitur"
-      },
-      "PricingCTA": {
-        "title": "Siap Memulai?",
-        "subtitle": "Pilih paket yang sesuai kebutuhan Anda dan mulai lindungi privasi Anda hari ini.",
-        "cta": "Lihat Paket Harga"
-      },
-      "Trust": {
-        "title": "VPN Tepercaya dan Aman",
-        "features": [
-          {
-            "title": "Koneksi Cepat dan Teknologi Modern",
-            "text": "Trafik antara aplikasi dan server kami berjalan di dalam koneksi TLS yang ditangani Xray-core, perangkat lunak open source"
-          },
-          {
-            "title": "Tanpa log riwayat penjelajahan",
-            "text": "Server VPN kami tidak mencatat situs yang Anda kunjungi maupun alamat IP yang Anda pakai untuk terhubung, jadi tidak ada riwayat penjelajahan untuk diserahkan kepada siapa pun"
-          },
-          {
-            "title": "Akses Global",
-            "text": "Teknologi terbaru untuk koneksi yang stabil dan privat di mana pun Anda berada"
-          }
-        ],
-        "locationsTitle": "Banyak Lokasi Server",
-        "locationsText": "Beragam lokasi server di berbagai negara memberi Anda lebih banyak pilihan negara asal trafik dan membantu mengoptimalkan kecepatan koneksi",
-        "cta": "Gabung duality.vpn",
-        "mapAlt": "Peta lokasi server"
-      },
-      "Transparency": {
-        "title": "Transparansi Kami",
-        "doTitle": "Yang kami lakukan",
-        "doPoints": [
-          "Kami mengelola server VPN yang dilewati trafik Anda",
-          "Kami mengenkripsi koneksi antara perangkat Anda dan server kami dengan TLS",
-          "Situs web melihat IP server, bukan IP Anda",
-          "Kami menghitung jumlah trafik yang dipakai akun Anda untuk menerapkan batas paket"
-        ],
-        "dontTitle": "Yang tidak kami lakukan",
-        "dontPoints": [
-          "Kami TIDAK mencatat situs yang Anda kunjungi*",
-          "Kami TIDAK menyimpan alamat IP yang Anda pakai untuk terhubung",
-          "Kami TIDAK membantu pelanggaran hukum",
-          "Kami TIDAK mencatat kueri DNS Anda di server VPN kami",
-          "Kami TIDAK memberikan email Anda ke server VPN kami: server hanya mengenal Anda lewat ID acak"
-        ],
-        "footnote": "*Server kami hanya menghitung jumlah trafik yang dipakai akun Anda. Aplikasi kami memakai Firebase dan AppsFlyer, dan situs ini memakai Google Tag Manager; apa yang mereka kumpulkan dijelaskan di Kebijakan Privasi."
+        "noLogs": {
+          "title": "Tanpa log penjelajahan",
+          "text": "Server kami tidak menyimpan log akses, koneksi, maupun DNS. Kodenya ada di GitHub."
+        },
+        "servers": {
+          "title": "Server di {count} negara",
+          "text": "Pilih negara tempat lalu lintas Anda keluar, dan ganti kapan saja."
+        },
+        "routing": {
+          "title": "Routing per negara",
+          "text": "Bank dan situs lokal dibuka langsung, sisanya tetap di dalam terowongan. Termasuk dalam Premium.",
+          "cta": "Cara kerjanya",
+          "imageAlt": "Aturan routing per negara di aplikasi Duality VPN"
+        }
       },
       "DownloadApp": {
         "title": "Unduh Aplikasi Kami Sekarang",
-        "text": "Jadilah penjelajah digital – unduh aplikasi kami dan nikmati koneksi yang stabil dan aman ke mana pun Anda pergi. Bergabunglah dengan lebih dari 18000 pengguna di seluruh dunia",
+        "text": "Jadilah penjelajah digital – unduh aplikasi kami dan nikmati koneksi yang stabil dan aman ke mana pun Anda pergi. Bergabunglah dengan lebih dari {users, number} pengguna di seluruh dunia",
         "cta": "Unduh Sekarang"
       },
       "Plans": {
@@ -5995,10 +5742,37 @@
           }
         ]
       },
-      "Partners": {
-        "title": "Mulai dapatkan penghasilan bersama kami",
-        "text": "Bagikan kode Anda kepada audiens. Anda mendapat {full}% dari {payments} pembayaran pertama pengikut Anda dan {later}% dari setiap pembayaran berikutnya.",
-        "button": "Jadi mitra"
+      "PlansOverview": {
+        "title": "Paket",
+        "note": "Per bulan · tahunan mulai {price}",
+        "routingTag": "routing",
+        "freeNote": "{freeWelcomeGb} GB, lalu {freeRecurringMb} MB {freeRecurringDays, plural, =1 {per hari} other {tiap # hari}}",
+        "basicNote": "Tanpa batas data · {maxDevices, plural, other {hingga # perangkat}}",
+        "premiumNote": "{maxDevices, plural, other {Hingga # perangkat}} · routing per negara"
+      },
+      "OpenSource": {
+        "title": "Sumber terbuka, dijalankan dari Rumania",
+        "text": "Aplikasi, server, dan situs ini ada di GitHub. Kami bekerja di bawah hukum UE dan GDPR."
+      },
+      "Questions": {
+        "items": [
+          {
+            "question": "Apakah kalian menyimpan log?",
+            "answer": "Server VPN kami tidak menyimpan log akses, koneksi, maupun DNS: tidak ada catatan situs yang Anda kunjungi atau alamat IP yang Anda pakai untuk terhubung. Yang kami simpan adalah akun Anda (email dan paket) serta jumlah trafik yang dipakainya, untuk menerapkan batas paket."
+          },
+          {
+            "question": "Apakah aplikasi bank saya tetap jalan?",
+            "answer": "Ya, dengan routing per negara di paket Premium. Di aplikasi, buka Pengaturan → Jaringan dan aktifkan “Jangan gunakan VPN untuk lalu lintas di negara saya saat ini”: situs dan aplikasi dari negara tempat Anda berada, termasuk bank Anda, dibuka langsung, dan sisanya tetap di dalam terowongan."
+          },
+          {
+            "question": "Di berapa perangkat saya bisa memakainya?",
+            "answer": "Hingga {basicDevices} sekaligus di Basic dan hingga {premiumDevices} di Premium. Paket gratis berjalan di {maxDevices, plural, other {# perangkat}}."
+          },
+          {
+            "question": "Siapa yang menjalankan Duality VPN?",
+            "answer": "{company}, perusahaan yang terdaftar di Rumania. Kami bekerja di bawah hukum Rumania dan GDPR, dan kode aplikasi, server, serta situs ini terbuka di GitHub."
+          }
+        ]
       }
     },
     "Nav": {
@@ -6894,7 +6668,6 @@
       "download": "تنزيل",
       "downloadNow": "نزّل الآن",
       "buyNow": "اشترِ الآن",
-      "startForFree": "ابدأ مجانًا",
       "freeDownload": "نزّل مجانًا",
       "joinDuality": "انضم إلى duality.vpn",
       "tryRouting": "جرّب ميزة التوجيه",
@@ -6911,35 +6684,14 @@
     },
     "Home": {
       "Hero": {
-        "taglineLine1": "اتخذ الخطوة التالية لتصبح",
-        "taglineLine2": "بطل خصوصيتك",
-        "heading": "VPN مجاني لأجهزة iPhone و Android و Mac",
-        "cta": "نزّل مجانًا",
-        "availableLabel": "متاح على:",
-        "devices": {
-          "apple": {
-            "sublabel": "iPhone"
-          },
-          "android": {
-            "sublabel": "Android"
-          },
-          "microsoft": {
-            "sublabel": "Windows"
-          },
-          "ios": {
-            "sublabel": "macOS"
-          },
-          "firefox": {
-            "sublabel": "إضافة Firefox"
-          },
-          "chrome": {
-            "sublabel": "إضافة Chrome"
-          }
-        },
-        "imageAlt": "رسم توضيحي لـDuality VPN"
-      },
-      "Devices": {
-        "title": "اختر جهازك"
+        "heading": "خصوصيتك أولًا، وتطبيق البنك يبقى يعمل.",
+        "lead": "اتصال بلمسة واحدة. مع التوجيه حسب البلد تفتح مواقع بلدك مباشرة، ويبقى الباقي مشفّرًا. ابدأ بالخطة المجانية.",
+        "otherPlatforms": "{windows, select, yes {متوفر أيضًا لنظامي Mac وWindows (تجريبي)} other {متوفر أيضًا لنظام Mac}}",
+        "imageAlt": "Duality VPN على هاتف في يد",
+        "connected": "متصل · 24 ملّي ثانية",
+        "noLogs": "لا سجل للتصفح",
+        "users": "{users, number}+",
+        "usersLabel": "شخص يستخدمونه"
       },
       "Steps": {
         "title": "3 خطوات بسيطة لاستخدام duality.vpn",
@@ -6958,68 +6710,25 @@
           }
         ]
       },
-      "HideLocation": {
-        "title": "أخفِ موقعك",
-        "body": "يمرّر Duality VPN حركة بياناتك عبر خوادمنا، فترى المواقع التي تفتحها عنوان IP الخادم وبلده بدلًا من عنوانك وبلدك. أنت من يختار البلد. وفي خطة Premium يمكن للتوجيه حسب البلد أن يُبقي المواقع المحلية وتطبيق مصرفك خارج النفق، فتعمل كالمعتاد.",
-        "mapAlt": "خريطة العالم"
-      },
-      "Routing": {
-        "title": "التوجيه",
-        "heading": "خصوصية ومرونة أكبر على الإنترنت مع ميزة التوجيه الجديدة",
-        "body": "اختر مسار الخادم الذي تفضّله، وحدّد أي حركة بيانات تمر عبر VPN وأيها تذهب مباشرة، واحصل على اتصال آمن وسلس يناسب احتياجاتك. سواء أردت أعلى سرعة، أو الوصول إلى مواقع جغرافية محددة، أو خصوصية متقدمة، فالتحكم بيدك مع ميزة التوجيه.",
-        "cta": "جرّب ميزة التوجيه"
-      },
       "Features": {
-        "title": "المزايا"
-      },
-      "PricingCTA": {
-        "title": "هل أنت جاهز للبدء؟",
-        "subtitle": "اختر الخطة التي تناسب احتياجاتك وابدأ بحماية خصوصيتك اليوم.",
-        "cta": "اعرض خطط الأسعار"
-      },
-      "Trust": {
-        "title": "VPN موثوق وآمن",
-        "features": [
-          {
-            "title": "اتصال سريع وتقنيات حديثة",
-            "text": "تنتقل بياناتك بين التطبيق وخوادمنا داخل اتصال TLS يديره Xray-core مفتوح المصدر"
-          },
-          {
-            "title": "لا نسجّل سجل التصفح",
-            "text": "لا تسجّل خوادم VPN لدينا المواقع التي تزورها ولا عنوان IP الذي تتصل منه، لذلك لا يوجد سجل تصفح نسلّمه لأي جهة"
-          },
-          {
-            "title": "وصول عالمي",
-            "text": "أحدث التقنيات لاتصال مستقر وخاص أينما كنت في العالم"
-          }
-        ],
-        "locationsTitle": "خوادم في مواقع متعددة",
-        "locationsText": "مجموعة واسعة من مواقع الخوادم في دول مختلفة، تمنحك خيارات أكثر لاختيار البلد الذي تبدو حركة بياناتك قادمة منه وتحسين سرعة الاتصال",
-        "cta": "انضم إلى duality.vpn",
-        "mapAlt": "خريطة مواقع الخوادم"
-      },
-      "Transparency": {
-        "title": "شفافيتنا",
-        "doTitle": "ما نفعله",
-        "doPoints": [
-          "نشغّل خوادم VPN التي تمر عبرها بياناتك",
-          "نشفّر الاتصال بين جهازك وخوادمنا باستخدام TLS",
-          "ترى المواقع عنوان IP الخادم بدلًا من عنوانك",
-          "نحسب حجم البيانات التي يستهلكها حسابك لتطبيق حدود الخطة"
-        ],
-        "dontTitle": "ما لا نفعله",
-        "dontPoints": [
-          "لا نسجّل المواقع التي تزورها*",
-          "لا نحتفظ بعنوان IP الذي تتصل منه",
-          "لا نساعد على مخالفة القوانين",
-          "لا نسجّل استعلامات DNS الخاصة بك على خوادم VPN لدينا",
-          "لا نعطي بريدك الإلكتروني لخوادم VPN لدينا: فهي تعرفك بمعرّف عشوائي فقط"
-        ],
-        "footnote": "*تحسب خوادمنا حجم البيانات التي يستهلكها حسابك فقط. تستخدم تطبيقاتنا Firebase وAppsFlyer، ويستخدم هذا الموقع Google Tag Manager؛ وتوضّح سياسة الخصوصية ما تجمعه هذه الأدوات."
+        "noLogs": {
+          "title": "لا سجل للتصفح",
+          "text": "لا تحتفظ خوادمنا بسجلات الوصول أو الاتصال أو DNS. والكود منشور على GitHub."
+        },
+        "servers": {
+          "title": "خوادم في {count, plural, zero {# بلد} one {بلد واحد} two {بلدين} few {# بلدان} many {# بلدًا} other {# بلد}}",
+          "text": "اختر البلد الذي تخرج منه حركة بياناتك، وغيّره متى شئت."
+        },
+        "routing": {
+          "title": "التوجيه حسب البلد",
+          "text": "البنك والمواقع المحلية تفتح مباشرة، والباقي يمر عبر النفق. ضمن خطة Premium.",
+          "cta": "كيف يعمل",
+          "imageAlt": "قاعدة توجيه حسب البلد في تطبيق Duality VPN"
+        }
       },
       "DownloadApp": {
         "title": "نزّل تطبيقنا الآن",
-        "text": "كن مستكشفًا رقميًا: نزّل تطبيقنا واحصل على اتصال مستقر وآمن أينما ذهبت. انضم إلى أكثر من 18000 مستخدم حول العالم",
+        "text": "كن مستكشفًا رقميًا: نزّل تطبيقنا واحصل على اتصال مستقر وآمن أينما ذهبت. انضم إلى أكثر من {users, number} مستخدم حول العالم",
         "cta": "نزّل الآن"
       },
       "Plans": {
@@ -7106,10 +6815,37 @@
           }
         ]
       },
-      "Partners": {
-        "title": "ابدأ الربح معنا",
-        "text": "شارك رمزك مع جمهورك. تحصل على {full}% من أول {payments} دفعات لمتابعيك و{later}% من كل دفعة بعد ذلك.",
-        "button": "كن شريكًا"
+      "PlansOverview": {
+        "title": "الخطط",
+        "note": "شهريًا · سنويًا من {price}",
+        "routingTag": "التوجيه",
+        "freeNote": "{freeWelcomeGb} غيغابايت، ثم {freeRecurringMb} ميغابايت {freeRecurringDays, plural, =1 {يوميًا} two {كل يومين} few {كل # أيام} other {كل # يومًا}}",
+        "basicNote": "بلا حد للبيانات · {maxDevices, plural, one {جهاز واحد} two {جهازان} few {حتى # أجهزة} other {حتى # جهاز}}",
+        "premiumNote": "{maxDevices, plural, one {جهاز واحد} two {جهازان} few {حتى # أجهزة} other {حتى # جهاز}} · التوجيه حسب البلد"
+      },
+      "OpenSource": {
+        "title": "مفتوح المصدر، ويُدار من رومانيا",
+        "text": "التطبيقات والخوادم وهذا الموقع على GitHub. نعمل وفق قانون الاتحاد الأوروبي واللائحة العامة لحماية البيانات."
+      },
+      "Questions": {
+        "items": [
+          {
+            "question": "هل تحتفظون بسجلات؟",
+            "answer": "لا تحتفظ خوادم VPN لدينا بسجلات الوصول أو الاتصال أو DNS: لا يوجد سجل للمواقع التي تزورها ولا لعنوان IP الذي تتصل منه. نحتفظ بحسابك (البريد الإلكتروني والخطة) ونحسب حجم البيانات التي يستهلكها لتطبيق حدود الخطة."
+          },
+          {
+            "question": "هل سيعمل تطبيق البنك؟",
+            "answer": "نعم، مع التوجيه حسب البلد في خطة Premium. في التطبيق افتح الإعدادات ← الشبكة وفعّل خيار «استثناء حركة البيانات داخل بلدي الحالي من VPN»: تفتح مواقع وتطبيقات البلد الذي أنت فيه، ومنها البنك، مباشرة، ويبقى كل ما عداها في النفق."
+          },
+          {
+            "question": "على كم جهاز يمكنني استخدامه؟",
+            "answer": "حتى {basicDevices} في الوقت نفسه مع Basic، وحتى {premiumDevices} مع Premium. أما الخطة المجانية فتعمل على {maxDevices, plural, one {جهاز واحد} two {جهازين} few {# أجهزة} other {# جهاز}}."
+          },
+          {
+            "question": "من يدير Duality VPN؟",
+            "answer": "{company}، شركة مسجّلة في رومانيا. نعمل وفق القانون الروماني واللائحة العامة لحماية البيانات، وكود التطبيقات والخوادم وهذا الموقع منشور على GitHub."
+          }
+        ]
       }
     },
     "Nav": {
@@ -8005,7 +7741,6 @@
       "download": "دانلود",
       "downloadNow": "همین حالا دانلود کنید",
       "buyNow": "خرید",
-      "startForFree": "شروع رایگان",
       "freeDownload": "دانلود رایگان",
       "joinDuality": "به duality.vpn بپیوندید",
       "tryRouting": "امتحان قابلیت مسیریابی",
@@ -8022,35 +7757,14 @@
     },
     "Home": {
       "Hero": {
-        "taglineLine1": "قدم بعدی را بردارید و",
-        "taglineLine2": "نگهبان حریم خصوصی خودتان باشید",
-        "heading": "وی پی ان رایگان برای iPhone، Android و Mac",
-        "cta": "دانلود رایگان",
-        "availableLabel": "در دسترس برای:",
-        "devices": {
-          "apple": {
-            "sublabel": "iPhone"
-          },
-          "android": {
-            "sublabel": "Android"
-          },
-          "microsoft": {
-            "sublabel": "Windows"
-          },
-          "ios": {
-            "sublabel": "macOS"
-          },
-          "firefox": {
-            "sublabel": "افزونه Firefox"
-          },
-          "chrome": {
-            "sublabel": "افزونه Chrome"
-          }
-        },
-        "imageAlt": "تصویری از Duality VPN"
-      },
-      "Devices": {
-        "title": "دستگاه خود را برای وی‌پی‌ان انتخاب کنید"
+        "heading": "حریم خصوصی از همان اول. برنامه بانک‌تان هم کار می‌کند.",
+        "lead": "با یک لمس وصل شوید. با مسیریابی بر اساس کشور، سایت‌های کشور خودتان مستقیم باز می‌شوند و بقیه ترافیک رمزگذاری‌شده می‌ماند. با پلن رایگان شروع کنید.",
+        "otherPlatforms": "{windows, select, yes {برای Mac و Windows (بتا) هم هست} other {برای Mac هم هست}}",
+        "imageAlt": "Duality VPN روی گوشی در دست",
+        "connected": "وصل · ۲۴ میلی‌ثانیه",
+        "noLogs": "بدون ثبت تاریخچه مرور",
+        "users": "{users, number}+",
+        "usersLabel": "نفر از آن استفاده می‌کنند"
       },
       "Steps": {
         "title": "استفاده از duality.vpn در 3 قدم ساده",
@@ -8069,68 +7783,25 @@
           }
         ]
       },
-      "HideLocation": {
-        "title": "موقعیت مکانی خود را پنهان کنید",
-        "body": "Duality VPN ترافیک شما را از سرورهای ما عبور می‌دهد؛ برای همین سایت‌هایی که باز می‌کنید IP و کشور سرور را می‌بینند، نه IP و کشور شما را. کشور را خودتان انتخاب می‌کنید. در پلن Premium، مسیریابی بر اساس کشور می‌تواند سایت‌های داخلی و بانک شما را بیرون از تونل نگه دارد تا مثل همیشه باز شوند.",
-        "mapAlt": "نقشهٔ جهان"
-      },
-      "Routing": {
-        "title": "مسیریابی",
-        "heading": "حریم خصوصی و انعطاف بیشتر در اینترنت با قابلیت جدید مسیریابی",
-        "body": "مسیر سرور را خودتان انتخاب کنید، قوانین مستثنا کردن ترافیک را تنظیم کنید و اتصالی امن و بی‌وقفه داشته باشید که دقیقاً با نیاز شما جور است. چه بیشترین سرعت را بخواهید، چه خروج از کشورهای مشخص یا حریم خصوصی بیشتر، با مسیریابی کنترل در دست شماست.",
-        "cta": "امتحان قابلیت مسیریابی"
-      },
       "Features": {
-        "title": "امکانات"
-      },
-      "PricingCTA": {
-        "title": "آماده‌اید شروع کنید؟",
-        "subtitle": "پلنی را که با نیازتان جور است انتخاب کنید و از همین امروز از حریم خصوصی خود محافظت کنید.",
-        "cta": "مشاهده پلن‌ها و قیمت‌ها"
-      },
-      "Trust": {
-        "title": "وی‌پی‌ان امن و قابل اعتماد",
-        "features": [
-          {
-            "title": "اتصال سریع و فناوری‌های روز",
-            "text": "ترافیک بین برنامه و سرورهای ما داخل یک اتصال TLS جابه‌جا می‌شود که Xray-core متن‌باز آن را مدیریت می‌کند"
-          },
-          {
-            "title": "بدون ثبت تاریخچه مرور",
-            "text": "سرورهای وی‌پی‌ان ما سایت‌هایی را که باز می‌کنید و IPای را که از آن وصل می‌شوید ثبت نمی‌کنند؛ پس تاریخچه مروری وجود ندارد که به کسی تحویل بدهیم"
-          },
-          {
-            "title": "پوشش جهانی",
-            "text": "با فناوری‌های روز، هر جای دنیا که باشید اتصالی پایدار و خصوصی داشته باشید"
-          }
-        ],
-        "locationsTitle": "سرور در کشورهای مختلف",
-        "locationsText": "سرورهایی در کشورهای مختلف دنیا که برای انتخاب کشور خروج و بهتر کردن سرعت اتصال، گزینه‌های بیشتری به شما می‌دهند",
-        "cta": "به duality.vpn بپیوندید",
-        "mapAlt": "نقشهٔ موقعیت سرورها"
-      },
-      "Transparency": {
-        "title": "شفافیت ما",
-        "doTitle": "کارهایی که انجام می‌دهیم",
-        "doPoints": [
-          "سرورهای وی‌پی‌انی را که ترافیک شما از آن‌ها می‌گذرد خودمان اداره می‌کنیم",
-          "اتصال بین دستگاه شما و سرورهایمان را با TLS رمزگذاری می‌کنیم",
-          "سایت‌ها به‌جای IP شما، IP سرور را می‌بینند",
-          "حجم ترافیکی را که حسابتان مصرف می‌کند می‌شماریم تا محدودیت‌های پلن اعمال شود"
-        ],
-        "dontTitle": "کارهایی که انجام نمی‌دهیم",
-        "dontPoints": [
-          "سایت‌هایی را که باز می‌کنید ثبت نمی‌کنیم*",
-          "IPای را که از آن وصل می‌شوید نگه نمی‌داریم",
-          "به قانون‌شکنی کمک نمی‌کنیم",
-          "درخواست‌های DNS شما را روی سرورهای وی‌پی‌ان‌مان ثبت نمی‌کنیم",
-          "ایمیل شما را به سرورهای وی‌پی‌ان نمی‌دهیم: سرورها شما را فقط با یک شناسه تصادفی می‌شناسند"
-        ],
-        "footnote": "*سرورهای ما فقط حجم ترافیک حساب شما را می‌شمارند. برنامه‌های ما از Firebase و AppsFlyer و این سایت از Google Tag Manager استفاده می‌کنند؛ اینکه چه داده‌هایی جمع می‌کنند در سیاست حفظ حریم خصوصی آمده است."
+        "noLogs": {
+          "title": "بدون ثبت تاریخچه مرور",
+          "text": "سرورهای ما هیچ لاگ دسترسی، اتصال یا DNS نگه نمی‌دارند. کدش روی GitHub است."
+        },
+        "servers": {
+          "title": "سرور در {count} کشور",
+          "text": "کشوری را که ترافیک‌تان از آن خارج می‌شود انتخاب کنید و هر وقت خواستید عوضش کنید."
+        },
+        "routing": {
+          "title": "مسیریابی بر اساس کشور",
+          "text": "بانک و سایت‌های داخلی مستقیم باز می‌شوند و بقیه در تونل می‌ماند. جزو پلن Premium.",
+          "cta": "چطور کار می‌کند",
+          "imageAlt": "یک قانون مسیریابی بر اساس کشور در برنامه Duality VPN"
+        }
       },
       "DownloadApp": {
         "title": "دانلود و نصب وی پی ان",
-        "text": "Duality را از App Store یا Google Play دانلود کنید. اگر گوشی اندرویدی‌تان Google Play ندارد، فایل APK در صفحه دانلود هست. به بیش از 18000 کاربر در سراسر دنیا بپیوندید",
+        "text": "Duality را از App Store یا Google Play دانلود کنید. اگر گوشی اندرویدی‌تان Google Play ندارد، فایل APK در صفحه دانلود هست. به بیش از {users, number} کاربر در سراسر دنیا بپیوندید",
         "cta": "همین حالا دانلود کنید"
       },
       "Plans": {
@@ -8217,10 +7888,37 @@
           }
         ]
       },
-      "Partners": {
-        "title": "با ما درآمد کسب کنید",
-        "text": "کد خود را با مخاطبانتان به اشتراک بگذارید. {full}٪ از {payments} پرداخت اول دنبال‌کنندگانتان و {later}٪ از هر پرداخت بعدی به شما می‌رسد.",
-        "button": "همکار شوید"
+      "PlansOverview": {
+        "title": "پلن‌ها",
+        "note": "ماهانه · سالانه از {price}",
+        "routingTag": "مسیریابی",
+        "freeNote": "{freeWelcomeGb} گیگابایت، بعد {freeRecurringMb} مگابایت {freeRecurringDays, plural, =1 {در روز} other {هر # روز}}",
+        "basicNote": "بدون سقف حجم · {maxDevices, plural, one {# دستگاه} other {تا # دستگاه}}",
+        "premiumNote": "{maxDevices, plural, one {# دستگاه} other {تا # دستگاه}} · مسیریابی بر اساس کشور"
+      },
+      "OpenSource": {
+        "title": "متن‌باز، با شرکتی در رومانی",
+        "text": "برنامه‌ها، سرورها و همین سایت روی GitHub هستند. ما تابع قوانین اتحادیه اروپا و GDPR هستیم."
+      },
+      "Questions": {
+        "items": [
+          {
+            "question": "لاگ نگه می‌دارید؟",
+            "answer": "سرورهای وی‌پی‌ان ما هیچ لاگ دسترسی، اتصال یا DNS نگه نمی‌دارند: سایت‌هایی که باز می‌کنید و IPای که از آن وصل می‌شوید جایی ثبت نمی‌شود. حساب شما (ایمیل و پلن) را نگه می‌داریم و حجم ترافیک آن را می‌شماریم تا محدودیت‌های پلن اعمال شود."
+          },
+          {
+            "question": "برنامه بانکم کار می‌کند؟",
+            "answer": "بله، با مسیریابی بر اساس کشور در پلن Premium. در برنامه به Settings ← Network بروید و گزینه «Don’t use the VPN for traffic within my current country» را روشن کنید: سایت‌ها و برنامه‌های کشوری که در آن هستید، از جمله بانک‌تان، مستقیم باز می‌شوند و بقیه در تونل می‌ماند."
+          },
+          {
+            "question": "روی چند دستگاه می‌توانم استفاده کنم؟",
+            "answer": "هم‌زمان تا {basicDevices} دستگاه با Basic و تا {premiumDevices} دستگاه با Premium. پلن رایگان روی {maxDevices, plural, one {یک دستگاه} other {# دستگاه}} کار می‌کند."
+          },
+          {
+            "question": "چه کسی Duality VPN را اداره می‌کند؟",
+            "answer": "{company}، شرکتی ثبت‌شده در رومانی. ما تابع قوانین رومانی و GDPR هستیم و کد برنامه‌ها، سرورها و همین سایت روی GitHub در دسترس همه است."
+          }
+        ]
       }
     },
     "Nav": {

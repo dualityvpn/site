@@ -30,6 +30,12 @@
     line-height: clamp(28px, 14vw, 200px);
   }
 
+  /* Inside a card (the home page): 56 → 96 */
+  &.medium {
+    font-size: clamp(56px, 6.7vw, 96px);
+    line-height: 0.9;
+  }
+
   &.xsmall {
     /* font-size: 71 → 128 */
     font-size: clamp(20px, 10vw, 160px);

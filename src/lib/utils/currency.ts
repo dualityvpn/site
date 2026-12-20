@@ -32,6 +32,13 @@ export function convertPrice(usdAmount: number, locale: string): number {
   return Math.round(converted * 100) / 100;
 }
 
+/** A USD price as a page in `locale` shows it: converted, the sign before the amount, or after it for rubles. */
+export function formatLocalPrice(usdAmount: number, locale: string): string {
+  const { code, symbol } = getCurrencyConfig(locale);
+  const amount = convertPrice(usdAmount, locale);
+  return code === 'RUB' ? `${amount} ${symbol}` : `${symbol}${amount}`;
+}
+
 /**
  * Get just the currency symbol for a locale
  */

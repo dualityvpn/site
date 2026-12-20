@@ -13,7 +13,7 @@ import { Link } from '@/i18n/routing';
 import { normalizeStripeProducts, PricesPerPeriod } from '@/lib/utils/stripe';
 import { convertToUsd } from '@/lib/utils/price';
 import { useTranslations, useLocale } from 'next-intl';
-import { convertPrice, getCurrencySymbol } from '@/lib/utils/currency';
+import { convertPrice, formatLocalPrice, getCurrencySymbol } from '@/lib/utils/currency';
 import { usePricing } from '@/components/PricingProvider/PricingProvider';
 import { usePlanCopy } from '@/lib/hooks/usePlanCopy';
 import { useSession } from '@/lib/hooks/useProfile';
@@ -48,10 +48,7 @@ const ChooseThePlanSection = () => {
   // Per plan: the amount shown and its label, and the full price's label when a discount is shown.
   const prices = useMemo(() => {
     const period = cycle === 'yearly' ? 'year' : 'month';
-    const label = (usd: number) => {
-      const amount = convertPrice(usd, locale);
-      return isRub ? `${amount} ${currencySymbol}` : `${currencySymbol}${amount}`;
-    };
+    const label = (usd: number) => formatLocalPrice(usd, locale);
     const price = (entry: PricesPerPeriod | undefined, tier: 'basic' | 'premium') => {
       const cents = entry?.[period]?.default_price?.unit_amount || Math.round(canonical[tier][period] * 100);
       const shown = discountPercent === null ? cents : discountedCents(cents, discountPercent);
@@ -63,7 +60,7 @@ const ChooseThePlanSection = () => {
     };
 
     return { basic: price(normalized?.basic, 'basic'), premium: price(normalized?.premium, 'premium') };
-  }, [normalized, cycle, locale, canonical, discountPercent, isRub, currencySymbol]);
+  }, [normalized, cycle, locale, canonical, discountPercent]);
 
   const mobilePlans = useMemo(
     () =>
