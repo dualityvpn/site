@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import Card from '@/ui/Card/Card';
 import ButtonLink from '@/ui/Button/ButtonLink';
 import { SERVER_LOCATIONS, countryFlag } from '@/data/server-locations';
+import { SERVER_COUNTRY_COUNT } from '@/lib/config/config';
 import styles from './home.module.scss';
 
 /** The server location the flags highlight (the black pill). */
@@ -36,7 +37,7 @@ const FeaturesSection = () => {
         theme="gray"
         className={clsx(styles.card, styles.span4, styles.feature)}
       >
-        <h3 className={styles.cardTitle}>{t('servers.title', { count: SERVER_LOCATIONS.length })}</h3>
+        <h3 className={styles.cardTitle}>{t('servers.title', { count: SERVER_COUNTRY_COUNT })}</h3>
         <p className={styles.cardText}>{t('servers.text')}</p>
         <ul className={styles.flags}>
           {SERVER_LOCATIONS.map((loc) => (
