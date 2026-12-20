@@ -24,6 +24,11 @@ type FinalSection = {
   cta: string;
 };
 
+type AnswerSection = {
+  title: string;
+  body: string[];
+};
+
 type FaqRow = { question: string; answer: string };
 
 type MoreLink = { label: string; href: string };
@@ -55,6 +60,7 @@ const imageClassMap: Record<string, string | undefined> = {
 const ExperienceTheNextLevelSection = () => {
   const t = useTranslations('RoutingPage');
   const featureBlocks = t.raw('featureBlocks') as FeatureBlock[];
+  const answer = t.raw('answer') as AnswerSection;
   const finalSection = t.raw('final') as FinalSection;
   const faq = t.raw('faq.items') as FaqRow[];
   const moreLinks = t.raw('more.links') as MoreLink[];
@@ -87,6 +93,13 @@ const ExperienceTheNextLevelSection = () => {
           </div>
         </div>
       </Card>
+
+      <section className={styles.answer}>
+        <h2>{answer.title}</h2>
+        {answer.body.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </section>
 
       <div className={styles.featureStack}>
         {featureBlocks.map((feature, index) => (

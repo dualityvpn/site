@@ -7,6 +7,19 @@ import { PLATFORM_LIST_PARAMS } from '@/lib/download/store-links';
 
 const baseUrl = SITE_URL;
 
+/** The company that runs the service, as its Terms and Privacy Policy name it. */
+export const ORGANIZATION_COMPANY = {
+  legalName: 'FUNDAMENTAL PROJECTS S.R.L.',
+  foundingDate: '2024',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'B-dul PIPERA, Nr. 198/4, Bloc L3B3, Scara 3, Etaj 1, Ap. 20',
+    addressLocality: 'Oraş Voluntari',
+    addressRegion: 'Ilfov',
+    addressCountry: 'RO',
+  },
+};
+
 /** The organisation's logo for structured data: the square app icon (app/icon.png, 512×512). */
 export const ORGANIZATION_LOGO = {
   '@type': 'ImageObject',

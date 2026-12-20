@@ -8,7 +8,7 @@ import { storeLinksFor } from '@/lib/download/store-links';
 import { getLandingStatus, landingModified } from '@/lib/landing/status';
 import { breadcrumbJsonLd, faqPageJsonLd, webPageJsonLd } from '@/lib/seo/schema';
 import ButtonLink from '@/ui/Button/ButtonLink';
-import LandingBlock from './LandingBlock';
+import LandingSection from './LandingSection';
 import LandingStatus from './LandingStatus';
 import LandingText from './LandingText';
 import NextSteps from './NextSteps';
@@ -104,19 +104,11 @@ export default async function LandingPage({ page, locale }: Props) {
         )}
 
         {content.sections.map((section) => (
-          <section
+          <LandingSection
             key={section.heading}
-            className={styles.section}
-          >
-            <h2>{section.heading}</h2>
-            {section.blocks.map((block, i) => (
-              <LandingBlock
-                key={i}
-                block={block}
-                locale={locale}
-              />
-            ))}
-          </section>
+            section={section}
+            locale={locale}
+          />
         ))}
 
         <section className={styles.section}>
