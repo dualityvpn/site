@@ -11,7 +11,7 @@ $shadowSoft: 0 8px 20px rgba(0, 0, 0, 0.08);
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: $gap;
-  max-width: 1216px;
+  max-width: v.$contentMaxWidth;
   margin: 0 auto 64px;
 
   @include m.mobile {
