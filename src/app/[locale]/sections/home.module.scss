@@ -1,281 +1,342 @@
-// The home page: cards on a 12-column grid (the bento), shared by its sections.
+// The home page: what only its sections have. The grid, the cards and the chips are the shared
+// bento (styles/bento.module.scss).
 @use 'styles/variables' as v;
 @use 'styles/mixins' as m;
 
-$gap: 16px;
-$radius: 32px;
-$shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
-$shadowSoft: 0 8px 20px rgba(0, 0, 0, 0.08);
-
-.bento {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: $gap;
-  max-width: v.$contentMaxWidth;
-  margin: 0 auto 64px;
-
-  @include m.mobile {
-    grid-template-columns: minmax(0, 1fr);
-    margin-bottom: 48px;
-  }
-}
-
-// ---- Cards -----------------------------------------------------------------
-
-// Overrides the paddings and the radius of ui/Card for the bento.
-.card {
-  position: relative;
-  border-radius: $radius;
-  padding: 32px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-
-  @include m.mobile {
-    border-radius: 24px;
-    padding: 24px;
-  }
-}
-
-.outlined {
-  border: 1px solid v.$colorBorder;
-}
-
-.span12 {
-  grid-column: span 12;
-}
-
-.span8 {
-  grid-column: span 8;
-}
-
-.span7 {
-  grid-column: span 7;
-}
-
-.span5 {
-  grid-column: span 5;
-}
-
-.span4 {
-  grid-column: span 4;
-}
-
-// On a tablet every card takes the full width but the first two features, side by side.
-@include m.tablet {
-  .span8,
-  .span7,
-  .span5,
-  .span4 {
-    grid-column: span 12;
-  }
-
-  .feature:not(.routing) {
-    grid-column: span 6;
-  }
-}
-
-@include m.mobile {
-  .span12,
-  .span8,
-  .span7,
-  .span5,
-  .span4,
-  .feature:not(.routing) {
-    grid-column: 1 / -1;
-  }
-}
-
-.cardTitle {
-  margin: 0;
-  font-size: 28px;
-  font-weight: 600;
-  line-height: 1.2;
-
-  @include m.mobile {
-    font-size: v.$textSizeM;
-  }
-}
-
-.cardText {
-  position: relative;
-  // Above a picture that peeks into the card.
-  z-index: 1;
-  margin: 0;
-  max-width: 260px;
-  font-size: 17px;
-  line-height: 1.5;
-  color: v.$colorTextSecondary;
-
-  @include m.mobile {
-    font-size: v.$textSizeXS;
-    line-height: 1.5;
-  }
-}
-
-.onBlack {
-  color: v.$colorGrey;
-}
-
-// A picture that peeks into a card from its bottom edge, slightly turned.
-.peek {
-  position: absolute;
-  height: auto;
-  pointer-events: none;
-}
-
-// ---- Floating chips ----------------------------------------------------------
-
-.chip {
-  position: absolute;
-  padding: 12px 18px;
-  border-radius: 999px;
-  background: v.$colorWhite;
-  color: v.$colorBlack;
-  box-shadow: $shadow;
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.2;
-  white-space: nowrap;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  @include m.mobile {
-    padding: 10px 14px;
-    font-size: 13px;
-  }
-}
-
-// ---- Hero --------------------------------------------------------------------
-
-.heroIntro {
-  min-height: 520px;
-  padding: 48px;
-  justify-content: space-between;
-  gap: 32px;
-
-  @include m.mobile {
-    min-height: 0;
-    padding: 28px 24px;
-  }
-}
-
-.heroMap {
-  position: absolute;
-  inset-inline-end: -120px;
-  bottom: -40px;
-  width: 620px;
-  height: auto;
-  opacity: 0.14;
-  // The map is white dots (also on the dark routing card): drawn dark on the grey card.
-  filter: invert(1);
-  pointer-events: none;
-
-  @include m.mobile {
-    width: 420px;
-    inset-inline-end: -140px;
-  }
-}
-
-.heroCopy {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.wordmark {
-  margin: 0;
-  text-align: start;
-}
-
-.heroTitle {
-  margin: 0;
-  max-width: 520px;
-  font-size: v.$textSizeXL;
-  font-weight: 600;
-  line-height: 1.1;
-
-  @include m.mobile {
-    font-size: 30px;
-  }
-}
-
-.heroLead {
-  margin: 0;
-  max-width: 460px;
-  font-size: 19px;
-  line-height: 1.5;
-  color: v.$colorTextSecondary;
-
-  @include m.mobile {
-    font-size: v.$textSizeXS;
-    line-height: 1.5;
-  }
-}
-
-.stores {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-
-.storeButton {
-  height: auto;
-  padding: 16px 28px;
-  font-size: 17px;
-  font-weight: 500;
-
-  @include m.mobile {
-    height: auto;
-    padding: 14px 22px;
-    font-size: v.$textSizeXS;
-  }
-}
-
-// ui/Button's white theme has a grey border; on the grey card the white button has none.
-.storeButtonLight {
-  border: none;
-}
-
-.storesHint {
-  font-size: 14px;
-  color: v.$colorHint;
-}
-
-.heroVisual {
-  min-height: 520px;
-  padding: 0;
-  // The phone and the "No browsing logs" chip reach past the card's edge.
-  overflow: visible;
-
-  @include m.mobile {
-    min-height: 0;
-    aspect-ratio: 1 / 1.05;
-    overflow: hidden;
-  }
-}
-
-.heroPhone {
-  position: absolute;
-  inset-inline-start: 8%;
-  bottom: 0;
-  width: 86%;
-  height: auto;
-  max-width: 440px;
-
+// Under the page's root (`.page` on its bento grid): these rules outrank the shared bento
+// classes (styles/bento.module.scss), whatever order the stylesheets load in.
+.page {
+  // The first two features side by side on a tablet (the shared bento puts a span-4 card on a row of its own).
   @include m.tablet {
-    inset-inline-start: 50%;
-    width: min(92%, 460px);
-    transform: translateX(-50%);
+    .feature:not(.routing) {
+      grid-column: span 6;
+    }
   }
 
   @include m.mobile {
-    width: 100%;
+    .feature:not(.routing) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  // ---- Hero --------------------------------------------------------------------
+
+  .heroIntro {
+    min-height: 520px;
+    padding: 48px;
+    justify-content: space-between;
+    gap: 32px;
+
+    @include m.mobile {
+      min-height: 0;
+      padding: 28px 24px;
+    }
+  }
+
+  .heroMap {
+    position: absolute;
+    inset-inline-end: -120px;
+    bottom: -40px;
+    width: 620px;
+    height: auto;
+    opacity: 0.14;
+    // The map is white dots (also on the dark routing card): drawn dark on the grey card.
+    filter: invert(1);
+    pointer-events: none;
+
+    @include m.mobile {
+      width: 420px;
+      inset-inline-end: -140px;
+    }
+  }
+
+  .heroCopy {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .wordmark {
+    margin: 0;
+    text-align: start;
+  }
+
+  .heroTitle {
+    margin: 0;
+    max-width: 520px;
+    font-size: v.$textSizeXL;
+    font-weight: 600;
+    line-height: 1.1;
+
+    @include m.mobile {
+      font-size: 30px;
+    }
+  }
+
+  .heroLead {
+    margin: 0;
+    max-width: 460px;
+    font-size: 19px;
+    line-height: 1.5;
+    color: v.$colorTextSecondary;
+
+    @include m.mobile {
+      font-size: v.$textSizeXS;
+      line-height: 1.5;
+    }
+  }
+
+  .storesHint {
+    font-size: 14px;
+    color: v.$colorHint;
+  }
+
+  .heroVisual {
+    min-height: 520px;
+    padding: 0;
+    // The phone and the "No browsing logs" chip reach past the card's edge.
+    overflow: visible;
+
+    @include m.mobile {
+      min-height: 0;
+      aspect-ratio: 1 / 1.05;
+      overflow: hidden;
+    }
+  }
+
+  .heroPhone {
+    position: absolute;
+    inset-inline-start: 8%;
+    bottom: 0;
+    width: 86%;
+    height: auto;
+    max-width: 440px;
+
+    @include m.tablet {
+      inset-inline-start: 50%;
+      width: min(92%, 460px);
+      transform: translateX(-50%);
+    }
+
+    @include m.mobile {
+      width: 100%;
+    }
+  }
+
+  .chipConnected {
+    top: 36px;
+    inset-inline-end: 28px;
+    transform: rotate(4deg);
+
+    @include m.mobile {
+      top: 20px;
+      inset-inline-end: 16px;
+    }
+  }
+
+  .chipNoLogs {
+    top: 120px;
+    inset-inline-end: -18px;
+    transform: rotate(-5deg);
+
+    @include m.mobile {
+      top: 76px;
+      inset-inline-end: 12px;
+    }
+  }
+
+  // The figure card (bento.statCard) at the bottom of the hero's picture.
+  .statPlace {
+    bottom: 40px;
+    inset-inline-end: 30px;
+
+    @include m.mobile {
+      bottom: 20px;
+      inset-inline-end: 16px;
+    }
+  }
+
+  // ---- Features ----------------------------------------------------------------
+
+  .feature {
+    min-height: 300px;
+  }
+
+  .handPeek {
+    inset-inline-end: -30px;
+    bottom: -150px;
+    width: 200px;
+    transform: rotate(-12deg);
+
+    @include m.mobile {
+      width: 150px;
+      bottom: -130px;
+      inset-inline-end: -20px;
+    }
+  }
+
+  .flags {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 12px 6px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // Scattered as on the design: each pill turned a little and nudged up or down; they wrap in any
+  // language and at any width.
+  .flag {
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: v.$colorWhite;
+    box-shadow: v.$shadowSoft;
+    font-size: 14px;
+    line-height: 1.2;
+    white-space: nowrap;
+
+    &:nth-child(8n + 1) { transform: rotate(-4deg) translateY(6px); }
+    &:nth-child(8n + 2) { transform: rotate(3deg); }
+    &:nth-child(8n + 3) { transform: rotate(-2deg) translateY(4px); }
+    &:nth-child(8n + 4) { transform: rotate(-6deg) translateY(-2px); }
+    &:nth-child(8n + 5) { transform: rotate(5deg) translateY(2px); }
+    &:nth-child(8n + 6) { transform: rotate(-2deg) translateY(6px); }
+    &:nth-child(8n + 7) { transform: rotate(4deg); }
+    &:nth-child(8n + 8) { transform: rotate(-3deg) translateY(4px); }
+
+    @include m.mobile {
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+  }
+
+  .flagHighlighted {
+    background: v.$colorBlack;
+    color: v.$colorWhite;
+    box-shadow: none;
+  }
+
+  .routing {
+    padding-bottom: 32px;
+  }
+
+  .routingPhone {
+    inset-inline-end: -20px;
+    bottom: -220px;
+    width: 190px;
+    transform: rotate(8deg);
+
+    @include m.mobile {
+      width: 150px;
+      bottom: -190px;
+    }
+  }
+
+  .routingLink {
+    position: relative;
+    margin-top: auto;
+    height: auto;
+    padding: 10px 18px;
+    font-size: 15px;
+    border: none;
+
+    @include m.mobile {
+      height: auto;
+      margin-top: 24px;
+      font-size: 15px;
+    }
+  }
+
+  // ---- Plans -------------------------------------------------------------------
+
+  .plans {
+    padding: 40px;
+    gap: 24px;
+    overflow: visible;
+
+    @include m.mobile {
+      padding: 24px;
+    }
+  }
+
+  .plansHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .plansNote {
+    font-size: 15px;
+    color: v.$colorHint;
+  }
+
+  .planGrid {
+    // The cards fill the height the row gives the Plans card.
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include m.mobile {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .plan {
+    position: relative;
+    border-radius: 24px;
+    background: v.$colorWhite;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .planDark {
+    background: v.$colorBlack;
+    color: v.$colorWhite;
+
+    .planNote {
+      color: v.$colorGrey;
+    }
+  }
+
+  .planName {
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  .planPrice {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .planNote {
+    font-size: 14px;
+    line-height: 1.4;
+    color: v.$colorHint;
+  }
+
+  .planTag {
+    position: absolute;
+    top: -14px;
+    inset-inline-end: 16px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: v.$colorWhite;
+    color: v.$colorBlack;
+    font-size: 13px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    transform: rotate(5deg);
   }
 }
 
@@ -285,260 +346,10 @@ html[dir='rtl'] .heroPhone {
   }
 }
 
-.chipConnected {
-  top: 36px;
-  inset-inline-end: 28px;
-  transform: rotate(4deg);
-
-  @include m.mobile {
-    top: 20px;
-    inset-inline-end: 16px;
-  }
-}
-
-.chipNoLogs {
-  top: 120px;
-  inset-inline-end: -18px;
-  transform: rotate(-5deg);
-
-  @include m.mobile {
-    top: 76px;
-    inset-inline-end: 12px;
-  }
-}
-
-.statCard {
-  position: absolute;
-  bottom: 40px;
-  inset-inline-end: 30px;
-  padding: 14px 20px;
-  border-radius: 20px;
-  background: v.$colorWhite;
-  color: v.$colorBlack;
-  box-shadow: $shadow;
-  display: flex;
-  flex-direction: column;
-  transform: rotate(3deg);
-
-  @include m.mobile {
-    bottom: 20px;
-    inset-inline-end: 16px;
-    padding: 10px 14px;
-  }
-}
-
-.statValue {
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1.2;
-
-  @include m.mobile {
-    font-size: 22px;
-  }
-}
-
-.statLabel {
-  font-size: 13px;
-  color: v.$colorHint;
-}
-
-// ---- Features ----------------------------------------------------------------
-
-.feature {
-  min-height: 300px;
-}
-
-.handPeek {
-  inset-inline-end: -30px;
-  bottom: -150px;
-  width: 200px;
-  transform: rotate(-12deg);
-
-  @include m.mobile {
-    width: 150px;
-    bottom: -130px;
-    inset-inline-end: -20px;
-  }
-}
-
-.flags {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: 12px 6px;
-  margin: 14px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-// Scattered as on the design: each pill turned a little and nudged up or down; they wrap in any
-// language and at any width.
-.flag {
-  padding: 9px 14px;
-  border-radius: 999px;
-  background: v.$colorWhite;
-  box-shadow: $shadowSoft;
-  font-size: 14px;
-  line-height: 1.2;
-  white-space: nowrap;
-
-  &:nth-child(8n + 1) { transform: rotate(-4deg) translateY(6px); }
-  &:nth-child(8n + 2) { transform: rotate(3deg); }
-  &:nth-child(8n + 3) { transform: rotate(-2deg) translateY(4px); }
-  &:nth-child(8n + 4) { transform: rotate(-6deg) translateY(-2px); }
-  &:nth-child(8n + 5) { transform: rotate(5deg) translateY(2px); }
-  &:nth-child(8n + 6) { transform: rotate(-2deg) translateY(6px); }
-  &:nth-child(8n + 7) { transform: rotate(4deg); }
-  &:nth-child(8n + 8) { transform: rotate(-3deg) translateY(4px); }
-
-  @include m.mobile {
-    padding: 8px 12px;
-    font-size: 13px;
-  }
-}
-
-.flagHighlighted {
-  background: v.$colorBlack;
-  color: v.$colorWhite;
-  box-shadow: none;
-}
-
-.routing {
-  padding-bottom: 32px;
-}
-
-.routingPhone {
-  inset-inline-end: -20px;
-  bottom: -220px;
-  width: 190px;
-  transform: rotate(8deg);
-
-  @include m.mobile {
-    width: 150px;
-    bottom: -190px;
-  }
-}
-
-.routingLink {
-  position: relative;
-  margin-top: auto;
-  height: auto;
-  padding: 10px 18px;
-  font-size: 15px;
-  border: none;
-
-  @include m.mobile {
-    height: auto;
-    margin-top: 24px;
-    font-size: 15px;
-  }
-}
-
-// ---- Plans -------------------------------------------------------------------
-
-.plans {
-  padding: 40px;
-  gap: 24px;
-  overflow: visible;
-
-  @include m.mobile {
-    padding: 24px;
-  }
-}
-
-.plansHeader {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.sectionTitle {
-  margin: 0;
-  font-size: 44px;
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -1px;
-
-  @include m.mobile {
-    font-size: 32px;
-  }
-}
-
-.plansNote {
-  font-size: 15px;
-  color: v.$colorHint;
-}
-
-.planGrid {
-  // The cards fill the height the row gives the Plans card.
-  flex: 1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  @include m.mobile {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.plan {
-  position: relative;
-  border-radius: 24px;
-  background: v.$colorWhite;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.planDark {
-  background: v.$colorBlack;
-  color: v.$colorWhite;
-
-  .planNote {
-    color: v.$colorGrey;
-  }
-}
-
-.planName {
-  font-size: 17px;
-  font-weight: 500;
-}
-
-.planPrice {
-  font-size: 36px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.planNote {
-  font-size: 14px;
-  line-height: 1.4;
-  color: v.$colorHint;
-}
-
-.planTag {
-  position: absolute;
-  top: -14px;
-  inset-inline-end: 16px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: v.$colorWhite;
-  color: v.$colorBlack;
-  font-size: 13px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-  transform: rotate(5deg);
-}
-
 // ---- Open source ---------------------------------------------------------------
 
-.sourceCard {
+// Outside `.page`: the card is also on the download page. Doubled to outrank the shared bento card.
+.sourceCard.sourceCard {
   padding: 40px 40px 140px;
   gap: 16px;
 
@@ -579,43 +390,4 @@ html[dir='rtl'] .heroPhone {
   bottom: -150px;
   width: 190px;
   transform: rotate(-6deg);
-}
-
-// ---- Questions -------------------------------------------------------------------
-
-.questions {
-  padding: 32px 40px;
-
-  @include m.mobile {
-    padding: 8px 24px;
-  }
-}
-
-.questionList {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 48px;
-  align-items: start;
-
-  // The last row has no line under it.
-  > :nth-last-child(-n + 2):nth-child(odd),
-  > :last-child {
-    border-bottom: none;
-  }
-
-  @include m.mobile {
-    grid-template-columns: minmax(0, 1fr);
-
-    > :nth-last-child(-n + 2):nth-child(odd) {
-      border-bottom: 1px solid v.$colorLightGrey;
-    }
-  }
-}
-
-.answer {
-  margin: 0;
-  padding-top: 4px;
-  font-size: v.$textSizeXS;
-  line-height: 1.5;
-  color: v.$colorTextSecondary;
 }

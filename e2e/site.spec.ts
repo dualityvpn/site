@@ -66,6 +66,40 @@ for (const { device, ua, label } of stores) {
   });
 }
 
+test('without a detected platform the download page offers every platform', async ({ browser }) => {
+  const context = await browser.newContext({ userAgent: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120' });
+  await context.addInitScript(() => Object.defineProperty(navigator, 'platform', { get: () => 'Linux x86_64' }));
+  const page = await context.newPage();
+  await page.goto('/en/download');
+  const main = page.locator('main');
+  await expect(main.getByRole('heading', { name: 'All platforms' })).toBeVisible();
+  for (const platform of ['iPhone & iPad', 'Android', 'Mac', 'Windows']) {
+    await expect(main.getByRole('heading', { level: 3, name: platform, exact: true })).toBeVisible();
+  }
+  await expect(main.getByRole('link', { name: 'Download for iPhone' })).toHaveCount(0);
+  await context.close();
+});
+
+test('a detected platform gets its store first and the others as tiles', async ({ browser }) => {
+  const context = await browser.newContext({ userAgent: stores[0].ua });
+  const page = await context.newPage();
+  await page.goto('/en/download');
+  const main = page.locator('main');
+  await expect(main.getByRole('heading', { name: 'Other platforms' })).toBeVisible();
+  await expect(main.getByRole('heading', { level: 3, name: 'iPhone & iPad' })).toHaveCount(0);
+  await expect(main.getByRole('heading', { level: 3, name: 'Android', exact: true })).toBeVisible();
+  await context.close();
+});
+
+test('routing shows the direct answer and describes its questions as a FAQPage', async ({ page }) => {
+  await page.goto('/en/routing');
+  const main = page.locator('main');
+  await expect(main.getByRole('heading', { level: 1 })).toHaveText('Keep the VPN on. Your bank app keeps working.');
+  await expect(main.getByRole('heading', { name: 'Which VPNs have smart routing for banking and local sites?' })).toBeVisible();
+  const data = await page.locator('script[type="application/ld+json"]').allTextContents();
+  expect(data.some((text) => text.includes('"FAQPage"') && text.includes('Is this the same as split tunneling?'))).toBe(true);
+});
+
 test('header menu closes on route change', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/en');

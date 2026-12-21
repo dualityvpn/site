@@ -64,13 +64,12 @@ test.describe('the router guide', () => {
     expect(direction).toBe('ltr');
   });
 
-  test('the menu of the download button leads to it', async ({ page }) => {
-    for (const pagePath of ['/ru', '/ru/download']) {
-      await page.goto(pagePath);
-      await page.getByRole('button', { name: 'Другие платформы' }).first().click();
-      const item = page.getByRole('menuitem', { name: 'Установить на роутер' });
-      await expect(item).toHaveAttribute('href', '/ru/router');
-    }
+  test('the download page leads to it', async ({ page }) => {
+    await page.goto('/ru/download');
+    await expect(page.getByRole('main').getByRole('link', { name: 'Установить на роутер' })).toHaveAttribute(
+      'href',
+      '/ru/router',
+    );
   });
 
   test('it fits a phone screen', async ({ page }) => {

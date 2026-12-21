@@ -1,10 +1,10 @@
 @use 'styles/variables.scss' as v;
 @use 'styles/mixins.scss' as m;
 
-/* Container: pill with fixed height 58px, auto width (hug) */
+/* Container: a grey pill as wide as its two options */
 .switch {
-  --h: 58px;
-  --pad: 6px;             /* inner padding for thumb rails */
+  --h: 52px;
+  --pad: 5px;             /* inner padding for thumb rails */
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;   /* Monthly | Yearly */
@@ -12,7 +12,7 @@
   gap: 0;
   height: var(--h);
   padding: var(--pad);
-  background: #edf0f3;              /* your $colorLightGrey variant */
+  background: v.$colorLightGrey;
   border-radius: 9999px;
   outline: none;
   overflow: visible;
@@ -22,21 +22,20 @@
   }
 }
 
-/* Sliding white thumb */
+/* Sliding black thumb under the chosen option */
 .thumb {
   position: absolute;
   top: var(--pad);
   bottom: var(--pad);
   inset-inline-start: var(--pad);
   width: calc(50% - var(--pad));
-  background: #fff;
+  background: v.$colorBlack;
   border-radius: 9999px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
   transition: transform 220ms ease;
   pointer-events: none;
 }
 
-/* Move thumb when yearly selected */
+/* Move thumb when yearly selected (to the left in a right-to-left page) */
 .switch[data-value='yearly'] .thumb {
   transform: translateX(100%);
 
@@ -86,8 +85,14 @@
   gap: 8px;
   padding: 0 22px;
 
-  font-size: v.$textSizeS; /* 20px */
+  font-size: v.$textSizeXS;
+  color: v.$colorBlack;
   border-radius: 9999px;   /* helps focus ring shape */
+  transition: color 220ms ease;
+}
+
+.active {
+  color: v.$colorWhite;
 }
 
 /* Focus ring for accessibility */

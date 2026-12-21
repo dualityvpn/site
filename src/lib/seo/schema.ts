@@ -142,11 +142,6 @@ export async function getFaqEntries(locale: string, namespace: FaqNamespace): Pr
   }));
 }
 
-/** The FAQ of the page's locale (`Home.FAQ`, as the FAQ section shows it), figures from the catalogue. */
-export async function getFaqJsonLd(locale: string) {
-  return faqPageJsonLd(await getFaqEntries(locale, 'Home.FAQ'));
-}
-
 /**
  * A WebPage node for a page in `locale` (`path` inside the locale): its title, description and
  * language, and `dateModified` when the page states the day its content last changed.

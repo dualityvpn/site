@@ -8,6 +8,7 @@ import { Link } from '@/i18n/routing';
 import { SITE_FACTS } from '@/lib/config/site-facts';
 import { PLATFORM_LIST_PARAMS, storeLinksFor } from '@/lib/download/store-links';
 import { countryFlag } from '@/data/server-locations';
+import bento from '@/styles/bento.module.scss';
 import styles from './home.module.scss';
 
 /** The country of the "Connected" chip: one of the server locations. */
@@ -29,7 +30,7 @@ const HeroSection = () => {
     <>
       <Card
         theme="gray"
-        className={clsx(styles.card, styles.span7, styles.heroIntro)}
+        className={clsx(bento.card, bento.span7, styles.heroIntro)}
       >
         <Image
           src="/assets/images/sections/hide/map.png"
@@ -52,13 +53,13 @@ const HeroSection = () => {
           <h1 className={styles.heroTitle}>{t('heading')}</h1>
           <p className={styles.heroLead}>{t('lead')}</p>
         </div>
-        <div className={styles.stores}>
+        <div className={bento.actions}>
           {stores.map((store, i) => (
             <ButtonLink
               key={store.label}
               href={store.href}
               theme={i === 0 ? 'black' : 'white'}
-              className={clsx(styles.storeButton, i > 0 && styles.storeButtonLight)}
+              className={clsx(bento.action, i > 0 && bento.borderless)}
             >
               {tDownload(store.label)}
             </ButtonLink>
@@ -74,7 +75,7 @@ const HeroSection = () => {
 
       <Card
         theme="black"
-        className={clsx(styles.card, styles.span5, styles.heroVisual)}
+        className={clsx(bento.card, bento.span5, styles.heroVisual)}
       >
         <Image
           src="/assets/images/sections/hero/main.png"
@@ -86,14 +87,14 @@ const HeroSection = () => {
           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 460px, 460px"
           className={styles.heroPhone}
         />
-        <span className={clsx(styles.chip, styles.chipConnected)}>
+        <span className={clsx(bento.chip, styles.chipConnected)}>
           <span aria-hidden="true">{countryFlag(CONNECTED_COUNTRY)}</span>
           {t('connected')}
         </span>
-        <span className={clsx(styles.chip, styles.chipNoLogs)}>{t('noLogs')}</span>
-        <p className={styles.statCard}>
-          <span className={styles.statValue}>{t('users', { users: SITE_FACTS.users })}</span>
-          <span className={styles.statLabel}>{t('usersLabel')}</span>
+        <span className={clsx(bento.chip, styles.chipNoLogs)}>{t('noLogs')}</span>
+        <p className={clsx(bento.statCard, styles.statPlace)}>
+          <span className={bento.statValue}>{t('users', { users: SITE_FACTS.users })}</span>
+          <span className={bento.statLabel}>{t('usersLabel')}</span>
         </p>
       </Card>
     </>

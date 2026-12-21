@@ -15,7 +15,6 @@
         "perYear": "year"
       },
       "processing": "Processing…",
-      "goToSlide": "Go to slide {number}",
       "contact": "Contact: <link>{email}</link>"
     },
     "Home": {
@@ -85,13 +84,6 @@
       },
       "Plans": {
         "title": "Choose the Plan",
-        "billing": {
-          "aria": "Billing cycle",
-          "monthly": "Monthly",
-          "yearly": "Yearly",
-          "perMonth": "month",
-          "perYear": "year"
-        },
         "free": {
           "title": "Free Plan",
           "subtitle": "Get {freeWelcomeGb} GB when you sign up, then {freeRecurringMb} MB {freeRecurringDays, plural, =1 {every day} other {every # days}}—no subscriptions or hidden fees",
@@ -264,7 +256,6 @@
         "sidequest": "Download from SideQuest",
         "router": "Set up on a router",
         "otherPlatforms": "Other platforms",
-        "hint": "Click the arrow for more download options",
         "googlePlay": "Get it on Google Play",
         "telegram": "Open in Telegram",
         "apkNote": "No Google Play on your phone? Install the Android APK file directly from our server.",
@@ -272,6 +263,22 @@
         "windowsNote": "The Windows app is a beta. It comes as a zip file with no installer: unpack it and run the app from the folder. The app is not code-signed yet, so Windows shows a SmartScreen warning: click “More info”, then “Run anyway”. The app asks for administrator rights.",
         "windowsChecksum": "SHA-256 checksum",
         "windowsPost": "About the Windows beta"
+      },
+      "lead": "One account for all your devices. Sign in once and pick a country.",
+      "moreWays": "Other ways to install",
+      "Tiles": {
+        "choose": "Choose your device below.",
+        "all": "All platforms",
+        "ios": "iPhone & iPad",
+        "android": "Android",
+        "mac": "Mac",
+        "windows": "Windows",
+        "appStore": "App Store",
+        "googlePlay": "Google Play",
+        "apk": "APK",
+        "macAppStore": "Mac App Store",
+        "windowsZip": "Download .zip",
+        "beta": "beta"
       }
     },
     "Pricing": {
@@ -299,7 +306,28 @@
         "dataProtection": "Encrypted TLS connection",
         "noResets": "No data resets"
       },
-      "compareLink": "How these prices compare with NordVPN, Surfshark, Proton VPN and Mullvad"
+      "compareLink": "How these prices compare with NordVPN, Surfshark, Proton VPN and Mullvad",
+      "Plans": {
+        "lead": "Start free. Upgrade when you want no data limit or country routing.",
+        "orMonthly": "or {price} a month",
+        "orYearly": "or {price} a year"
+      },
+      "EveryPlan": {
+        "title": "Every plan",
+        "platforms": "{windows, select, yes {iPhone, iPad, Mac, Android and Windows (beta)} other {iPhone, iPad, Mac and Android}}",
+        "oneAccount": "One account on all your devices",
+        "openSource": "Open-source apps and servers"
+      },
+      "Pay": {
+        "title": "Pay your way",
+        "text": "In the App Store or Google Play, by card on this site, or with Telegram Stars.",
+        "methods": {
+          "appStore": "App Store",
+          "googlePlay": "Google Play",
+          "card": "Card",
+          "stars": "Telegram Stars"
+        }
+      }
     },
     "PlanCard": {
       "currentPlan": "Current plan",
@@ -318,7 +346,12 @@
         "heading": "Keep the VPN on. Your bank app keeps working.",
         "imageAlt": "Duality VPN app screen with a routing rule: main server, excluded country and traffic direction",
         "body": "Banks and government services often block logins from VPN servers and from abroad. Duality VPN sends traffic to your own country directly, from your normal connection, and everything else through the VPN. Turn it on once and stop switching the VPN off to pay a bill.",
-        "cta": "Download the app"
+        "cta": "Download the app",
+        "chips": {
+          "bank": "🏦 Bank · direct",
+          "vpn": "🔒 Everything else · VPN",
+          "country": "{country} · direct"
+        }
       },
       "answer": {
         "title": "Which VPNs have smart routing for banking and local sites?",
@@ -404,6 +437,9 @@
             "href": "/download"
           }
         ]
+      },
+      "premium": {
+        "title": "Premium, {price} a month"
       }
     },
     "Blog": {
@@ -1350,7 +1386,6 @@
         "perYear": "año"
       },
       "processing": "Procesando…",
-      "goToSlide": "Ir a la diapositiva {number}",
       "contact": "Contacto: <link>{email}</link>"
     },
     "Home": {
@@ -1420,13 +1455,6 @@
       },
       "Plans": {
         "title": "Elige el plan",
-        "billing": {
-          "aria": "Periodo de facturación",
-          "monthly": "Mensual",
-          "yearly": "Anual",
-          "perMonth": "mes",
-          "perYear": "año"
-        },
         "free": {
           "title": "Plan gratuito",
           "subtitle": "Recibe {freeWelcomeGb} GB al registrarte y luego {freeRecurringMb} MB {freeRecurringDays, plural, =1 {cada día} other {cada # días}}, sin suscripciones ni cargos ocultos",
@@ -1599,7 +1627,6 @@
         "sidequest": "Descargar de SideQuest",
         "router": "Configurar en el router",
         "otherPlatforms": "Otras plataformas",
-        "hint": "Haz clic en la flecha para más opciones",
         "googlePlay": "Disponible en Google Play",
         "telegram": "Abrir en Telegram",
         "apkNote": "¿Tu teléfono no tiene Google Play? Instala el archivo APK para Android directamente desde nuestro servidor.",
@@ -1607,6 +1634,22 @@
         "windowsNote": "La app para Windows está en beta. Viene en un archivo zip, sin instalador: descomprímelo y abre la app desde la carpeta. La app todavía no tiene firma de código, así que Windows muestra un aviso de SmartScreen: haz clic en «Más información» y luego en «Ejecutar de todas formas». La app pide permisos de administrador.",
         "windowsChecksum": "Suma de verificación SHA-256",
         "windowsPost": "Sobre la beta para Windows"
+      },
+      "lead": "Una cuenta para todos tus dispositivos. Inicia sesión una vez y elige un país.",
+      "moreWays": "Otras formas de instalarla",
+      "Tiles": {
+        "choose": "Elige tu dispositivo abajo.",
+        "all": "Todas las plataformas",
+        "ios": "iPhone y iPad",
+        "android": "Android",
+        "mac": "Mac",
+        "windows": "Windows",
+        "appStore": "App Store",
+        "googlePlay": "Google Play",
+        "apk": "APK",
+        "macAppStore": "Mac App Store",
+        "windowsZip": "Descargar .zip",
+        "beta": "beta"
       }
     },
     "Pricing": {
@@ -1634,7 +1677,28 @@
         "dataProtection": "Conexión cifrada con TLS",
         "noResets": "Sin reinicio de datos"
       },
-      "compareLink": "Cómo se comparan estos precios con NordVPN, Surfshark, Proton VPN y Mullvad"
+      "compareLink": "Cómo se comparan estos precios con NordVPN, Surfshark, Proton VPN y Mullvad",
+      "Plans": {
+        "lead": "Empieza gratis. Pásate a un plan de pago cuando quieras datos sin límite o enrutamiento por país.",
+        "orMonthly": "o {price} al mes",
+        "orYearly": "o {price} al año"
+      },
+      "EveryPlan": {
+        "title": "Todos los planes",
+        "platforms": "{windows, select, yes {iPhone, iPad, Mac, Android y Windows (beta)} other {iPhone, iPad, Mac y Android}}",
+        "oneAccount": "Una cuenta en todos tus dispositivos",
+        "openSource": "Apps y servidores de código abierto"
+      },
+      "Pay": {
+        "title": "Paga como prefieras",
+        "text": "En App Store o Google Play, con tarjeta en este sitio o con Estrellas de Telegram.",
+        "methods": {
+          "appStore": "App Store",
+          "googlePlay": "Google Play",
+          "card": "Tarjeta",
+          "stars": "Estrellas de Telegram"
+        }
+      }
     },
     "PlanCard": {
       "currentPlan": "Plan actual",
@@ -1653,7 +1717,12 @@
         "heading": "Deja la VPN encendida. La app del banco sigue funcionando.",
         "imageAlt": "Pantalla de la app Duality VPN con una regla de routing: servidor principal, país excluido y dirección del tráfico",
         "body": "Los bancos y los servicios públicos suelen bloquear los accesos desde servidores VPN y desde el extranjero. Duality VPN envía el tráfico de tu propio país directo, desde tu conexión normal, y todo lo demás por la VPN. Lo activas una vez y dejas de apagar la VPN para pagar una factura.",
-        "cta": "Descargar la app"
+        "cta": "Descargar la app",
+        "chips": {
+          "bank": "🏦 Banco · directo",
+          "vpn": "🔒 Todo lo demás · VPN",
+          "country": "{country} · directo"
+        }
       },
       "answer": {
         "title": "¿Qué VPN tienen enrutamiento inteligente para el banco y los sitios locales?",
@@ -1739,6 +1808,9 @@
             "href": "/download"
           }
         ]
+      },
+      "premium": {
+        "title": "Premium, {price} al mes"
       }
     },
     "Blog": {
@@ -2459,7 +2531,6 @@
         "perYear": "ano"
       },
       "processing": "A processar…",
-      "goToSlide": "Ir para o diapositivo {number}",
       "contact": "Contacto: <link>{email}</link>"
     },
     "Home": {
@@ -2529,13 +2600,6 @@
       },
       "Plans": {
         "title": "Escolhe o plano",
-        "billing": {
-          "aria": "Período de faturação",
-          "monthly": "Mensal",
-          "yearly": "Anual",
-          "perMonth": "mês",
-          "perYear": "ano"
-        },
         "free": {
           "title": "Plano gratuito",
           "subtitle": "Recebe {freeWelcomeGb} GB ao criar a conta e depois {freeRecurringMb} MB {freeRecurringDays, plural, =1 {todos os dias} other {a cada # dias}} — sem subscrições nem taxas escondidas",
@@ -2708,7 +2772,6 @@
         "sidequest": "Transferir do SideQuest",
         "router": "Configurar no roteador",
         "otherPlatforms": "Outras plataformas",
-        "hint": "Clica na seta para mais opções",
         "googlePlay": "Disponível no Google Play",
         "telegram": "Abrir no Telegram",
         "apkNote": "O teu telemóvel não tem Google Play? Instala o ficheiro APK para Android diretamente do nosso servidor.",
@@ -2716,6 +2779,22 @@
         "windowsNote": "A app para Windows está em beta. Vem num ficheiro zip, sem instalador: descompacta-o e abre a app a partir da pasta. A app ainda não tem assinatura de código, por isso o Windows mostra um aviso do SmartScreen: clica em «Mais informações» e depois em «Executar mesmo assim». A app pede permissões de administrador.",
         "windowsChecksum": "Soma de verificação SHA-256",
         "windowsPost": "Sobre a beta para Windows"
+      },
+      "lead": "Uma conta para todos os seus dispositivos. Inicie sessão uma vez e escolha um país.",
+      "moreWays": "Outras formas de instalar",
+      "Tiles": {
+        "choose": "Escolha o seu dispositivo abaixo.",
+        "all": "Todas as plataformas",
+        "ios": "iPhone e iPad",
+        "android": "Android",
+        "mac": "Mac",
+        "windows": "Windows",
+        "appStore": "App Store",
+        "googlePlay": "Google Play",
+        "apk": "APK",
+        "macAppStore": "Mac App Store",
+        "windowsZip": "Transferir .zip",
+        "beta": "beta"
       }
     },
     "Pricing": {
@@ -2743,7 +2822,28 @@
         "dataProtection": "Ligação cifrada com TLS",
         "noResets": "Sem resets de dados"
       },
-      "compareLink": "Como estes preços se comparam com NordVPN, Surfshark, Proton VPN e Mullvad"
+      "compareLink": "Como estes preços se comparam com NordVPN, Surfshark, Proton VPN e Mullvad",
+      "Plans": {
+        "lead": "Comece grátis. Passe para um plano pago quando quiser dados sem limite ou encaminhamento por país.",
+        "orMonthly": "ou {price} por mês",
+        "orYearly": "ou {price} por ano"
+      },
+      "EveryPlan": {
+        "title": "Todos os planos",
+        "platforms": "{windows, select, yes {iPhone, iPad, Mac, Android e Windows (beta)} other {iPhone, iPad, Mac e Android}}",
+        "oneAccount": "Uma conta em todos os seus dispositivos",
+        "openSource": "Apps e servidores de código aberto"
+      },
+      "Pay": {
+        "title": "Pague como preferir",
+        "text": "Na App Store ou no Google Play, com cartão neste site, ou com Estrelas do Telegram.",
+        "methods": {
+          "appStore": "App Store",
+          "googlePlay": "Google Play",
+          "card": "Cartão",
+          "stars": "Estrelas do Telegram"
+        }
+      }
     },
     "PlanCard": {
       "currentPlan": "Plano atual",
@@ -2762,7 +2862,12 @@
         "heading": "Deixe a VPN ligada. O app do banco continua funcionando.",
         "imageAlt": "Ecrã da app Duality VPN com uma regra de routing: servidor principal, país excluído e direção do tráfego",
         "body": "Bancos e serviços públicos costumam bloquear acessos vindos de servidores VPN e do exterior. A Duality VPN envia o tráfego do seu próprio país direto, pela sua conexão normal, e todo o resto pela VPN. Você ativa uma vez e para de desligar a VPN para pagar uma conta.",
-        "cta": "Baixar o app"
+        "cta": "Baixar o app",
+        "chips": {
+          "bank": "🏦 Banco · direto",
+          "vpn": "🔒 Todo o resto · VPN",
+          "country": "{country} · direto"
+        }
       },
       "answer": {
         "title": "Quais VPNs têm roteamento inteligente para o banco e os sites locais?",
@@ -2848,6 +2953,9 @@
             "href": "/download"
           }
         ]
+      },
+      "premium": {
+        "title": "Premium, {price} por mês"
       }
     },
     "Blog": {
@@ -3568,7 +3676,6 @@
         "perYear": "год"
       },
       "processing": "Обрабатываем…",
-      "goToSlide": "К слайду {number}",
       "contact": "Контакт: <link>{email}</link>"
     },
     "Home": {
@@ -3638,13 +3745,6 @@
       },
       "Plans": {
         "title": "Выберите тариф",
-        "billing": {
-          "aria": "Период оплаты",
-          "monthly": "Ежемесячно",
-          "yearly": "Ежегодно",
-          "perMonth": "месяц",
-          "perYear": "год"
-        },
         "free": {
           "title": "Бесплатный план",
           "subtitle": "Получайте {freeWelcomeGb} ГБ при регистрации, а затем {freeRecurringMb} МБ {freeRecurringDays, plural, =1 {каждый день} one {каждый # день} few {каждые # дня} many {каждые # дней} other {каждые # дня}} — бесплатно, без подписок и скрытых платежей",
@@ -3817,7 +3917,6 @@
         "sidequest": "Скачать из SideQuest",
         "router": "Установить на роутер",
         "otherPlatforms": "Другие платформы",
-        "hint": "Нажмите на стрелку для других вариантов",
         "googlePlay": "Скачать в Google Play",
         "telegram": "Открыть в Telegram",
         "apkNote": "На телефоне нет Google Play? Установите APK-файл для Android напрямую с нашего сервера.",
@@ -3825,6 +3924,22 @@
         "windowsNote": "Приложение для Windows — бета-версия. Оно поставляется в zip-архиве, без установщика: распакуйте архив и запустите приложение из папки. У приложения пока нет цифровой подписи, поэтому Windows покажет предупреждение SmartScreen: нажмите «Подробнее», затем «Выполнить в любом случае». Приложение запросит права администратора.",
         "windowsChecksum": "Контрольная сумма SHA-256",
         "windowsPost": "О бета-версии для Windows"
+      },
+      "lead": "Один аккаунт для всех устройств. Войдите один раз и выберите страну.",
+      "moreWays": "Другие способы установки",
+      "Tiles": {
+        "choose": "Выберите своё устройство ниже.",
+        "all": "Все платформы",
+        "ios": "iPhone и iPad",
+        "android": "Android",
+        "mac": "Mac",
+        "windows": "Windows",
+        "appStore": "App Store",
+        "googlePlay": "Google Play",
+        "apk": "APK",
+        "macAppStore": "Mac App Store",
+        "windowsZip": "Скачать .zip",
+        "beta": "бета"
       }
     },
     "Pricing": {
@@ -3852,7 +3967,28 @@
         "dataProtection": "Шифрование соединения по TLS",
         "noResets": "Без сброса данных"
       },
-      "compareLink": "Как эти цены выглядят рядом с NordVPN, Surfshark, Proton VPN и Mullvad"
+      "compareLink": "Как эти цены выглядят рядом с NordVPN, Surfshark, Proton VPN и Mullvad",
+      "Plans": {
+        "lead": "Начните бесплатно. Перейдите на платный тариф, когда понадобится трафик без лимита или маршрутизация по стране.",
+        "orMonthly": "или {price} в месяц",
+        "orYearly": "или {price} в год"
+      },
+      "EveryPlan": {
+        "title": "Во всех тарифах",
+        "platforms": "{windows, select, yes {iPhone, iPad, Mac, Android и Windows (бета)} other {iPhone, iPad, Mac и Android}}",
+        "oneAccount": "Один аккаунт на всех устройствах",
+        "openSource": "Открытый код приложений и серверов"
+      },
+      "Pay": {
+        "title": "Платите как удобно",
+        "text": "В App Store или Google Play, картой на этом сайте или звёздами Telegram.",
+        "methods": {
+          "appStore": "App Store",
+          "googlePlay": "Google Play",
+          "card": "Карта",
+          "stars": "Звёзды Telegram"
+        }
+      }
     },
     "PlanCard": {
       "currentPlan": "Текущий тариф",
@@ -3871,7 +4007,12 @@
         "heading": "VPN включён, а приложение банка работает",
         "imageAlt": "Экран приложения Duality VPN с правилом маршрутизации: основной сервер, страна-исключение и направление трафика",
         "body": "Банки и госсервисы часто не пускают с VPN-серверов и из-за границы. Duality VPN отправляет трафик внутри вашей страны напрямую, через обычное подключение, а всё остальное через VPN. Включаете один раз и больше не выключаете VPN, чтобы оплатить счёт.",
-        "cta": "Скачать приложение"
+        "cta": "Скачать приложение",
+        "chips": {
+          "bank": "🏦 Банк · напрямую",
+          "vpn": "🔒 Всё остальное · VPN",
+          "country": "{country} · напрямую"
+        }
       },
       "answer": {
         "title": "В каких VPN есть умная маршрутизация для банков и местных сайтов?",
@@ -3957,6 +4098,9 @@
             "href": "/download"
           }
         ]
+      },
+      "premium": {
+        "title": "Premium, {price} в месяц"
       }
     },
     "Blog": {
@@ -4677,7 +4821,6 @@
         "perYear": "yıl"
       },
       "processing": "İşleniyor…",
-      "goToSlide": "{number}. slayta git",
       "contact": "İletişim: <link>{email}</link>"
     },
     "Home": {
@@ -4747,13 +4890,6 @@
       },
       "Plans": {
         "title": "Planınızı seçin",
-        "billing": {
-          "aria": "Faturalandırma dönemi",
-          "monthly": "Aylık",
-          "yearly": "Yıllık",
-          "perMonth": "ay",
-          "perYear": "yıl"
-        },
         "free": {
           "title": "Ücretsiz plan",
           "subtitle": "Kayıt olunca {freeWelcomeGb} GB, ardından {freeRecurringDays, plural, =1 {her gün} other {# günde bir}} {freeRecurringMb} MB ücretsiz; abonelik veya gizli ücret yok",
@@ -4926,7 +5062,6 @@
         "sidequest": "SideQuest'ten indir",
         "router": "Router'a kur",
         "otherPlatforms": "Diğer platformlar",
-        "hint": "Diğer indirme seçenekleri için oka tıklayın",
         "googlePlay": "Google Play'den edinin",
         "telegram": "Telegram'da aç",
         "apkNote": "Telefonunuzda Google Play yok mu? Android APK dosyasını doğrudan sunucumuzdan kurun.",
@@ -4934,6 +5069,22 @@
         "windowsNote": "Windows uygulaması beta sürümündedir. Kurulum programı yoktur, uygulama zip dosyası olarak gelir: dosyayı ayıklayın ve uygulamayı klasörden çalıştırın. Uygulamanın henüz kod imzası yok, bu yüzden Windows bir SmartScreen uyarısı gösterir: önce “Daha fazla bilgi”ye, sonra “Yine de çalıştır”a tıklayın. Uygulama yönetici izni ister.",
         "windowsChecksum": "SHA-256 sağlama toplamı",
         "windowsPost": "Windows beta sürümü hakkında"
+      },
+      "lead": "Tüm cihazlarınız için tek hesap. Bir kez giriş yapın ve bir ülke seçin.",
+      "moreWays": "Diğer kurulum yolları",
+      "Tiles": {
+        "choose": "Aşağıdan cihazınızı seçin.",
+        "all": "Tüm platformlar",
+        "ios": "iPhone ve iPad",
+        "android": "Android",
+        "mac": "Mac",
+        "windows": "Windows",
+        "appStore": "App Store",
+        "googlePlay": "Google Play",
+        "apk": "APK",
+        "macAppStore": "Mac App Store",
+        "windowsZip": ".zip indir",
+        "beta": "beta"
       }
     },
     "Pricing": {
@@ -4961,7 +5112,28 @@
         "dataProtection": "TLS ile şifreli bağlantı",
         "noResets": "Veri sıfırlaması yok"
       },
-      "compareLink": "Bu fiyatlar NordVPN, Surfshark, Proton VPN ve Mullvad ile karşılaştırıldığında"
+      "compareLink": "Bu fiyatlar NordVPN, Surfshark, Proton VPN ve Mullvad ile karşılaştırıldığında",
+      "Plans": {
+        "lead": "Ücretsiz başlayın. Veri sınırı olmadan kullanmak ya da ülkeye göre yönlendirme için ücretli plana geçin.",
+        "orMonthly": "veya aylık {price}",
+        "orYearly": "veya yıllık {price}"
+      },
+      "EveryPlan": {
+        "title": "Her planda",
+        "platforms": "{windows, select, yes {iPhone, iPad, Mac, Android ve Windows (beta)} other {iPhone, iPad, Mac ve Android}}",
+        "oneAccount": "Tüm cihazlarınızda tek hesap",
+        "openSource": "Açık kaynak uygulamalar ve sunucular"
+      },
+      "Pay": {
+        "title": "İstediğiniz gibi ödeyin",
+        "text": "App Store veya Google Play üzerinden, bu sitede kartla ya da Telegram Yıldızları ile.",
+        "methods": {
+          "appStore": "App Store",
+          "googlePlay": "Google Play",
+          "card": "Kart",
+          "stars": "Telegram Yıldızları"
+        }
+      }
     },
     "PlanCard": {
       "currentPlan": "Mevcut plan",
@@ -4980,7 +5152,12 @@
         "heading": "VPN açık kalsın, banka uygulaman çalışsın",
         "imageAlt": "Duality VPN uygulamasında bir yönlendirme kuralı: ana sunucu, hariç tutulan ülke ve trafik yönü",
         "body": "Bankalar ve devlet hizmetleri çoğu zaman VPN sunucularından ve yurt dışından gelen girişleri engeller. Duality VPN kendi ülkenin trafiğini normal bağlantından doğrudan, geri kalan her şeyi VPN üzerinden gönderir. Bir kez açarsın, fatura ödemek için VPN'i kapatmaktan kurtulursun.",
-        "cta": "Uygulamayı indir"
+        "cta": "Uygulamayı indir",
+        "chips": {
+          "bank": "🏦 Banka · doğrudan",
+          "vpn": "🔒 Geri kalan her şey · VPN",
+          "country": "{country} · doğrudan"
+        }
       },
       "answer": {
         "title": "Hangi VPN'lerde banka ve yerel siteler için akıllı yönlendirme var?",
@@ -5066,6 +5243,9 @@
             "href": "/download"
           }
         ]
+      },
+      "premium": {
+        "title": "Premium, aylık {price}"
       }
     },
     "Blog": {
@@ -5786,7 +5966,6 @@
         "perYear": "tahun"
       },
       "processing": "Memproses…",
-      "goToSlide": "Ke slide {number}",
       "contact": "Kontak: <link>{email}</link>"
     },
     "Home": {
@@ -5856,13 +6035,6 @@
       },
       "Plans": {
         "title": "Pilih Paket",
-        "billing": {
-          "aria": "Periode tagihan",
-          "monthly": "Bulanan",
-          "yearly": "Tahunan",
-          "perMonth": "bulan",
-          "perYear": "tahun"
-        },
         "free": {
           "title": "Paket Gratis",
           "subtitle": "Dapatkan {freeWelcomeGb} GB saat mendaftar, lalu {freeRecurringMb} MB {freeRecurringDays, plural, =1 {setiap hari} other {setiap # hari}}, tanpa langganan atau biaya tersembunyi",
@@ -6035,7 +6207,6 @@
         "sidequest": "Unduh dari SideQuest",
         "router": "Pasang di router",
         "otherPlatforms": "Platform lain",
-        "hint": "Klik panah untuk opsi unduhan lainnya",
         "googlePlay": "Dapatkan di Google Play",
         "telegram": "Buka di Telegram",
         "apkNote": "Tidak ada Google Play di ponsel Anda? Instal file APK Android langsung dari server kami.",
@@ -6043,6 +6214,22 @@
         "windowsNote": "Aplikasi Windows masih beta. Aplikasinya berupa file zip tanpa penginstal: ekstrak file itu lalu jalankan aplikasi dari foldernya. Aplikasi ini belum memiliki tanda tangan kode, jadi Windows menampilkan peringatan SmartScreen: klik “Info selengkapnya”, lalu “Tetap jalankan”. Aplikasi meminta hak administrator.",
         "windowsChecksum": "Checksum SHA-256",
         "windowsPost": "Tentang beta Windows"
+      },
+      "lead": "Satu akun untuk semua perangkat Anda. Masuk sekali, lalu pilih negara.",
+      "moreWays": "Cara lain untuk memasang",
+      "Tiles": {
+        "choose": "Pilih perangkat Anda di bawah.",
+        "all": "Semua platform",
+        "ios": "iPhone & iPad",
+        "android": "Android",
+        "mac": "Mac",
+        "windows": "Windows",
+        "appStore": "App Store",
+        "googlePlay": "Google Play",
+        "apk": "APK",
+        "macAppStore": "Mac App Store",
+        "windowsZip": "Unduh .zip",
+        "beta": "beta"
       }
     },
     "Pricing": {
@@ -6070,7 +6257,28 @@
         "dataProtection": "Koneksi terenkripsi TLS",
         "noResets": "Tanpa reset data"
       },
-      "compareLink": "Perbandingan harga ini dengan NordVPN, Surfshark, Proton VPN, dan Mullvad"
+      "compareLink": "Perbandingan harga ini dengan NordVPN, Surfshark, Proton VPN, dan Mullvad",
+      "Plans": {
+        "lead": "Mulai gratis. Beralih ke paket berbayar saat Anda ingin data tanpa batas atau routing per negara.",
+        "orMonthly": "atau {price} per bulan",
+        "orYearly": "atau {price} per tahun"
+      },
+      "EveryPlan": {
+        "title": "Semua paket",
+        "platforms": "{windows, select, yes {iPhone, iPad, Mac, Android, dan Windows (beta)} other {iPhone, iPad, Mac, dan Android}}",
+        "oneAccount": "Satu akun di semua perangkat Anda",
+        "openSource": "Aplikasi dan server open source"
+      },
+      "Pay": {
+        "title": "Bayar dengan cara Anda",
+        "text": "Di App Store atau Google Play, dengan kartu di situs ini, atau dengan Telegram Stars.",
+        "methods": {
+          "appStore": "App Store",
+          "googlePlay": "Google Play",
+          "card": "Kartu",
+          "stars": "Telegram Stars"
+        }
+      }
     },
     "PlanCard": {
       "currentPlan": "Paket saat ini",
@@ -6089,7 +6297,12 @@
         "heading": "VPN tetap menyala. Aplikasi bank tetap jalan.",
         "imageAlt": "Layar aplikasi Duality VPN dengan aturan routing: server utama, negara yang dikecualikan, dan arah lalu lintas",
         "body": "Bank dan layanan pemerintah sering memblokir login dari server VPN dan dari luar negeri. Duality VPN mengirim lalu lintas di dalam negara Anda secara langsung, dari koneksi biasa, dan semua yang lain lewat VPN. Aktifkan sekali, lalu tidak perlu lagi mematikan VPN untuk membayar tagihan.",
-        "cta": "Unduh aplikasinya"
+        "cta": "Unduh aplikasinya",
+        "chips": {
+          "bank": "🏦 Bank · langsung",
+          "vpn": "🔒 Sisanya · VPN",
+          "country": "{country} · langsung"
+        }
       },
       "answer": {
         "title": "VPN mana yang punya routing pintar untuk bank dan situs lokal?",
@@ -6175,6 +6388,9 @@
             "href": "/download"
           }
         ]
+      },
+      "premium": {
+        "title": "Premium, {price} per bulan"
       }
     },
     "Blog": {
@@ -6895,7 +7111,6 @@
         "perYear": "سنة"
       },
       "processing": "جارٍ المعالجة…",
-      "goToSlide": "الانتقال إلى الشريحة {number}",
       "contact": "للتواصل: <link>{email}</link>"
     },
     "Home": {
@@ -6965,13 +7180,6 @@
       },
       "Plans": {
         "title": "اختر الخطة",
-        "billing": {
-          "aria": "دورة الدفع",
-          "monthly": "شهري",
-          "yearly": "سنوي",
-          "perMonth": "شهر",
-          "perYear": "سنة"
-        },
         "free": {
           "title": "الخطة المجانية",
           "subtitle": "احصل على {freeWelcomeGb} GB مجانًا عند التسجيل، ثم {freeRecurringMb} MB {freeRecurringDays, plural, =1 {كل يوم} =2 {كل يومين} few {كل # أيام} many {كل # يومًا} other {كل # يوم}}، بلا اشتراكات ولا رسوم خفية",
@@ -7144,7 +7352,6 @@
         "sidequest": "نزّل من SideQuest",
         "router": "الإعداد على الراوتر",
         "otherPlatforms": "منصات أخرى",
-        "hint": "اضغط على السهم لعرض خيارات تنزيل أخرى",
         "googlePlay": "احصل عليه من Google Play",
         "telegram": "افتح في Telegram",
         "apkNote": "لا يوجد Google Play على هاتفك؟ ثبّت ملف APK لنظام Android مباشرة من خادمنا.",
@@ -7152,6 +7359,22 @@
         "windowsNote": "تطبيق Windows إصدار تجريبي. يأتي في ملف zip من دون برنامج تثبيت: فُكّ ضغط الملف وشغّل التطبيق من المجلد. التطبيق غير موقّع رقميًا حتى الآن، لذلك يعرض Windows تحذير SmartScreen: انقر «مزيد من المعلومات» ثم «تشغيل على أي حال». يطلب التطبيق صلاحيات المسؤول.",
         "windowsChecksum": "المجموع الاختباري SHA-256",
         "windowsPost": "عن الإصدار التجريبي لنظام Windows"
+      },
+      "lead": "حساب واحد لكل أجهزتك. سجّل الدخول مرة واحدة واختر بلدًا.",
+      "moreWays": "طرق أخرى للتثبيت",
+      "Tiles": {
+        "choose": "اختر جهازك أدناه.",
+        "all": "كل المنصات",
+        "ios": "iPhone وiPad",
+        "android": "Android",
+        "mac": "Mac",
+        "windows": "Windows",
+        "appStore": "App Store",
+        "googlePlay": "Google Play",
+        "apk": "APK",
+        "macAppStore": "Mac App Store",
+        "windowsZip": "تنزيل ‎.zip",
+        "beta": "تجريبي"
       }
     },
     "Pricing": {
@@ -7179,7 +7402,28 @@
         "dataProtection": "اتصال مشفّر عبر TLS",
         "noResets": "بلا تصفير لرصيد البيانات"
       },
-      "compareLink": "كيف تُقارن هذه الأسعار بأسعار NordVPN وSurfshark وProton VPN وMullvad"
+      "compareLink": "كيف تُقارن هذه الأسعار بأسعار NordVPN وSurfshark وProton VPN وMullvad",
+      "Plans": {
+        "lead": "ابدأ مجانًا. انتقل إلى خطة مدفوعة عندما تريد بيانات بلا حد أو التوجيه حسب البلد.",
+        "orMonthly": "أو {price} شهريًا",
+        "orYearly": "أو {price} سنويًا"
+      },
+      "EveryPlan": {
+        "title": "في كل الخطط",
+        "platforms": "{windows, select, yes {iPhone وiPad وMac وAndroid وWindows (تجريبي)} other {iPhone وiPad وMac وAndroid}}",
+        "oneAccount": "حساب واحد على كل أجهزتك",
+        "openSource": "تطبيقات وخوادم مفتوحة المصدر"
+      },
+      "Pay": {
+        "title": "ادفع بالطريقة التي تناسبك",
+        "text": "عبر App Store أو Google Play، أو بالبطاقة على هذا الموقع، أو بنجوم Telegram.",
+        "methods": {
+          "appStore": "App Store",
+          "googlePlay": "Google Play",
+          "card": "بطاقة",
+          "stars": "نجوم Telegram"
+        }
+      }
     },
     "PlanCard": {
       "currentPlan": "الخطة الحالية",
@@ -7198,7 +7442,12 @@
         "heading": "أبقِ الـVPN مفعّلًا، وسيظل تطبيق البنك يعمل",
         "imageAlt": "شاشة تطبيق Duality VPN مع قاعدة توجيه: الخادم الرئيسي والدولة المستثناة واتجاه حركة البيانات",
         "body": "كثيرًا ما تحظر البنوك والخدمات الحكومية تسجيل الدخول من خوادم VPN ومن خارج البلد. يرسل Duality VPN الحركة داخل بلدك مباشرة عبر اتصالك العادي، وكل ما عدا ذلك عبر الـVPN. فعّله مرة واحدة ولن تحتاج إلى إيقاف الـVPN لدفع فاتورة.",
-        "cta": "تنزيل التطبيق"
+        "cta": "تنزيل التطبيق",
+        "chips": {
+          "bank": "🏦 البنك · مباشر",
+          "vpn": "🔒 كل ما عدا ذلك · VPN",
+          "country": "{country} · مباشر"
+        }
       },
       "answer": {
         "title": "أي خدمات VPN توفر توجيهًا ذكيًا للبنوك والمواقع المحلية؟",
@@ -7284,6 +7533,9 @@
             "href": "/download"
           }
         ]
+      },
+      "premium": {
+        "title": "Premium بسعر {price} شهريًا"
       }
     },
     "Blog": {
@@ -8004,7 +8256,6 @@
         "perYear": "سال"
       },
       "processing": "در حال پردازش…",
-      "goToSlide": "رفتن به اسلاید {number}",
       "contact": "تماس: <link>{email}</link>"
     },
     "Home": {
@@ -8074,13 +8325,6 @@
       },
       "Plans": {
         "title": "پلن خود را انتخاب کنید",
-        "billing": {
-          "aria": "دوره پرداخت",
-          "monthly": "ماهانه",
-          "yearly": "سالانه",
-          "perMonth": "ماه",
-          "perYear": "سال"
-        },
         "free": {
           "title": "پلن رایگان",
           "subtitle": "هنگام ثبت‌نام {freeWelcomeGb} گیگابایت بگیرید و پس از آن {freeRecurringMb} مگابایت {freeRecurringDays, plural, =1 {هر روز} other {هر # روز}}؛ بدون اشتراک و هزینه پنهان",
@@ -8253,7 +8497,6 @@
         "sidequest": "دانلود از SideQuest",
         "router": "نصب روی روتر",
         "otherPlatforms": "پلتفرم‌های دیگر",
-        "hint": "برای گزینه‌های بیشتر دانلود، روی فلش بزنید",
         "googlePlay": "دریافت از Google Play",
         "telegram": "باز کردن در Telegram",
         "apkNote": "Google Play روی گوشی‌تان نیست؟ فایل APK برنامه Android را مستقیم از سرور ما نصب کنید.",
@@ -8261,6 +8504,22 @@
         "windowsNote": "برنامه Windows نسخه بتا است. به شکل فایل zip و بدون برنامه نصب ارائه می‌شود: فایل را از حالت فشرده خارج کنید و برنامه را از داخل پوشه اجرا کنید. برنامه هنوز امضای کد ندارد، برای همین Windows هشدار SmartScreen نشان می‌دهد: روی «اطلاعات بیشتر» (More info) و بعد «اجرا در هر صورت» (Run anyway) کلیک کنید. برنامه دسترسی مدیر سیستم می‌خواهد.",
         "windowsChecksum": "چک‌سام SHA-256",
         "windowsPost": "درباره نسخه بتای Windows"
+      },
+      "lead": "یک حساب برای همه دستگاه‌هایتان. یک بار وارد شوید و کشوری را انتخاب کنید.",
+      "moreWays": "راه‌های دیگر نصب",
+      "Tiles": {
+        "choose": "دستگاه خود را در پایین انتخاب کنید.",
+        "all": "همه پلتفرم‌ها",
+        "ios": "iPhone و iPad",
+        "android": "Android",
+        "mac": "Mac",
+        "windows": "Windows",
+        "appStore": "App Store",
+        "googlePlay": "Google Play",
+        "apk": "APK",
+        "macAppStore": "Mac App Store",
+        "windowsZip": "دانلود ‎.zip",
+        "beta": "بتا"
       }
     },
     "Pricing": {
@@ -8288,7 +8547,28 @@
         "dataProtection": "اتصال رمزگذاری‌شده با TLS",
         "noResets": "حجم صفر نمی‌شود"
       },
-      "compareLink": "مقایسه این قیمت‌ها با NordVPN، Surfshark، Proton VPN و Mullvad"
+      "compareLink": "مقایسه این قیمت‌ها با NordVPN، Surfshark، Proton VPN و Mullvad",
+      "Plans": {
+        "lead": "رایگان شروع کنید. هر وقت داده بدون محدودیت یا مسیریابی بر اساس کشور خواستید، پلن پولی بگیرید.",
+        "orMonthly": "یا {price} در ماه",
+        "orYearly": "یا {price} در سال"
+      },
+      "EveryPlan": {
+        "title": "در همه پلن‌ها",
+        "platforms": "{windows, select, yes {iPhone، iPad، Mac، Android و Windows (بتا)} other {iPhone، iPad، Mac و Android}}",
+        "oneAccount": "یک حساب روی همه دستگاه‌هایتان",
+        "openSource": "برنامه‌ها و سرورهای متن‌باز"
+      },
+      "Pay": {
+        "title": "هر طور راحتید بپردازید",
+        "text": "در App Store یا Google Play، با کارت در همین سایت، یا با Telegram Stars.",
+        "methods": {
+          "appStore": "App Store",
+          "googlePlay": "Google Play",
+          "card": "کارت",
+          "stars": "Telegram Stars"
+        }
+      }
     },
     "PlanCard": {
       "currentPlan": "پلن فعلی",
@@ -8307,7 +8587,12 @@
         "heading": "VPN روشن بماند، اپ بانک هم کار کند",
         "imageAlt": "صفحهٔ برنامهٔ Duality VPN با یک قانون مسیریابی: سرور اصلی، کشوری که از وی‌پی‌ان مستثنا می‌شود و مسیر ترافیک",
         "body": "بانک‌ها و خدمات دولتی اغلب ورود از سرورهای VPN و از خارج کشور را مسدود می‌کنند. Duality VPN ترافیک داخل کشور خودتان را مستقیم و از اتصال معمولی‌تان می‌فرستد و بقیه را از VPN. یک بار روشنش می‌کنید و دیگر برای پرداخت قبض VPN را خاموش نمی‌کنید.",
-        "cta": "دانلود اپ"
+        "cta": "دانلود اپ",
+        "chips": {
+          "bank": "🏦 بانک · مستقیم",
+          "vpn": "🔒 بقیه ترافیک · VPN",
+          "country": "{country} · مستقیم"
+        }
       },
       "answer": {
         "title": "کدام VPNها مسیریابی هوشمند برای بانک و سایت‌های داخلی دارند؟",
@@ -8393,6 +8678,9 @@
             "href": "/download"
           }
         ]
+      },
+      "premium": {
+        "title": "Premium، ماهی {price}"
       }
     },
     "Blog": {
