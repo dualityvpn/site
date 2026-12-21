@@ -1,0 +1,359 @@
+// The routing page: what only its cards have (the grid and the cards: styles/bento.module.scss).
+@use 'styles/variables' as v;
+@use 'styles/mixins' as m;
+
+$artWidth: 640px;
+
+// Under the page's root (`.page` on its bento grid): these rules outrank the shared bento
+// classes (styles/bento.module.scss), whatever order the stylesheets load in.
+.page {
+  // Running text of a card: wider than a card's short line.
+  .prose {
+    max-width: 760px;
+  }
+
+  // ---- Hero ------------------------------------------------------------------------
+
+  .hero {
+    min-height: 560px;
+    padding: 56px;
+
+    @include m.tablet {
+      padding: 48px 40px 0;
+    }
+
+    @include m.mobile {
+      min-height: 0;
+      padding: 28px 24px 0;
+    }
+  }
+
+  .heroCopy {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: calc(100% - #{$artWidth} + 80px);
+
+    @include m.tablet {
+      max-width: 640px;
+    }
+  }
+
+  .heroTitle {
+    margin: 0;
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -2px;
+
+    @include m.mobile {
+      font-size: 36px;
+      letter-spacing: -1px;
+      line-height: 1.05;
+    }
+  }
+
+  .heroLead {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.5;
+    color: v.$colorTextSecondary;
+
+    @include m.mobile {
+      font-size: v.$textSizeXS;
+    }
+  }
+
+  // The picture: on the right of a wide card, under the text on a narrow one.
+  .heroArt {
+    position: absolute;
+    inset-inline-end: 0;
+    top: 0;
+    bottom: 0;
+    width: $artWidth;
+
+    @include m.tablet {
+      position: relative;
+      inset-inline-end: auto;
+      width: auto;
+      height: 460px;
+      margin: 24px -40px 0;
+    }
+
+    @include m.mobile {
+      height: 400px;
+      margin: 16px -24px 0;
+    }
+  }
+
+  .heroHands {
+    inset-inline-end: -40px;
+    bottom: -40px;
+    width: $artWidth;
+    opacity: 0.85;
+
+    @include m.tablet {
+      inset-inline-end: 50%;
+      width: min(100%, 560px);
+      transform: translateX(50%);
+    }
+  }
+
+  .heroPhone {
+    position: absolute;
+    inset-inline-end: 190px;
+    top: 40px;
+    width: 230px;
+    height: auto;
+    transform: rotate(-6deg);
+    filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.25));
+
+    @include m.tablet {
+      inset-inline-end: calc(50% - 115px);
+      top: 24px;
+    }
+
+    @include m.mobile {
+      width: 190px;
+      inset-inline-end: calc(50% - 95px);
+    }
+  }
+
+  .chipBank {
+    z-index: 3;
+    inset-inline-end: 60px;
+    top: 70px;
+    transform: rotate(7deg);
+
+    @include m.tablet {
+      inset-inline-end: calc(50% - 250px);
+    }
+
+    @include m.mobile {
+      inset-inline-end: 12px;
+      top: 40px;
+    }
+  }
+
+  .chipVpn {
+    z-index: 3;
+    inset-inline-end: 390px;
+    top: 300px;
+    transform: rotate(-5deg);
+
+    @include m.tablet {
+      inset-inline-end: calc(50% + 70px);
+      top: 240px;
+    }
+
+    @include m.mobile {
+      inset-inline-end: auto;
+      inset-inline-start: 12px;
+      top: 200px;
+    }
+  }
+
+  .chipCountry {
+    z-index: 3;
+    inset-inline-end: 40px;
+    bottom: 90px;
+    transform: rotate(-3deg);
+
+    @include m.tablet {
+      inset-inline-end: calc(50% - 260px);
+      bottom: 60px;
+    }
+
+    @include m.mobile {
+      inset-inline-end: 12px;
+      bottom: 40px;
+    }
+  }
+
+  // ---- Answer ------------------------------------------------------------------------
+
+  .answer {
+    padding: 36px 40px;
+    gap: 14px;
+
+    @include m.mobile {
+      padding: 24px;
+    }
+  }
+
+  // ---- Steps -------------------------------------------------------------------------
+
+  .step {
+    min-height: 300px;
+    gap: 12px;
+  }
+
+  .stepTitle {
+    font-size: 26px;
+
+    @include m.mobile {
+      font-size: 22px;
+    }
+  }
+
+  .step .stepList {
+    gap: 6px;
+    font-size: 15px;
+  }
+
+  .stepPicture {
+    margin-top: auto;
+    padding-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 8px;
+  }
+
+  .stepPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: v.$colorLightGrey;
+    color: v.$colorBlack;
+    font-size: 14px;
+    line-height: 1.2;
+    white-space: nowrap;
+
+    &:nth-child(3n + 1) { transform: rotate(-3deg); }
+    &:nth-child(3n + 2) { transform: rotate(4deg) translateY(-4px); }
+    &:nth-child(3n + 3) { transform: rotate(-2deg) translateY(4px); }
+  }
+
+  .stepPillWhite {
+    background: v.$colorWhite;
+    box-shadow: v.$shadowSoft;
+  }
+
+  .stepPillBlack {
+    background: v.$colorBlack;
+    color: v.$colorWhite;
+  }
+
+  .direction {
+    font-weight: 600;
+  }
+
+  // The app's switch, on.
+  .switchOn {
+    position: relative;
+    flex: none;
+    width: 34px;
+    height: 20px;
+    border-radius: 999px;
+    background: v.$colorBlack;
+  }
+
+  .switchKnob {
+    position: absolute;
+    inset-inline-end: 3px;
+    top: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: v.$colorWhite;
+  }
+
+  // ---- Own rules and when routing is not enough ------------------------------------
+
+  .rules {
+    min-height: 320px;
+    padding: 36px;
+    // The text on the left, the phone peeking on the right.
+    padding-inline-end: 210px;
+
+    @include m.mobile {
+      min-height: 0;
+      padding: 24px 24px 220px;
+    }
+  }
+
+  .rulesPhone {
+    inset-inline-end: 24px;
+    bottom: -150px;
+    width: 170px;
+    transform: rotate(6deg);
+    border-radius: 24px;
+    box-shadow: v.$shadowFloat;
+
+    @include m.mobile {
+      inset-inline-end: calc(50% - 85px);
+      bottom: -160px;
+    }
+  }
+
+  .notEnough {
+    padding: 36px 40px;
+    gap: 14px;
+
+    @include m.mobile {
+      padding: 24px;
+    }
+  }
+
+  // ---- Premium -------------------------------------------------------------------------
+
+  .premium {
+    padding: 36px;
+    gap: 12px;
+    min-height: 300px;
+
+    @include m.mobile {
+      padding: 24px 24px 160px;
+    }
+  }
+
+  .premiumTitle {
+    position: relative;
+    z-index: 1;
+    max-width: 360px;
+    font-size: v.$textSizeL;
+    line-height: 1.1;
+
+    @include m.mobile {
+      font-size: 26px;
+    }
+  }
+
+  .premiumButton {
+    margin-top: 8px;
+  }
+
+  .premiumHand {
+    inset-inline-end: 20px;
+    bottom: -160px;
+    width: 170px;
+    transform: rotate(-10deg);
+
+    @include m.mobile {
+      width: 140px;
+      bottom: -140px;
+    }
+  }
+
+  // ---- Read more ---------------------------------------------------------------------------
+
+  .more {
+    padding: 32px 40px;
+    gap: 16px;
+
+    @include m.mobile {
+      padding: 24px;
+    }
+  }
+}
+
+html[dir='rtl'] .heroHands {
+  @include m.tablet {
+    transform: translateX(-50%);
+  }
+}

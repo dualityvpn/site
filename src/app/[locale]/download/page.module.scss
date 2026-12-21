@@ -1,120 +1,360 @@
-@use '@/styles/mixins' as m;
-@use '@/styles/variables' as v;
+// The download page: what only its cards have (the grid and the cards: styles/bento.module.scss).
+@use 'styles/variables' as v;
+@use 'styles/mixins' as m;
 
-.downloadSection {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 64px 20px 72px;
-  margin-bottom: 32px;
-
-  @include m.mobile {
-    padding: 40px 16px 48px;
-    margin-bottom: 24px;
-  }
-}
-
-.downloadRow {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 64px;
-  width: 100%;
-  max-width: 960px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 24px;
-  padding: 44px 56px;
-
-  @include m.tablet {
-    gap: 40px;
-    padding: 36px 40px;
-  }
-
-  @include m.mobile {
-    grid-template-columns: 1fr;
-    text-align: center;
-    gap: 28px;
-    padding: 28px 20px;
-  }
-}
-
-.downloadCopy {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.downloadTitle {
-  font-size: v.$textSizeXL;
-  font-weight: 700;
-  margin: 0;
-  line-height: 1.2;
-
-  @include m.tablet {
-    font-size: v.$textSizeL;
-  }
-
-  @include m.mobile {
-    font-size: v.$textSizeM;
-  }
-}
-
-.downloadButtonCell {
-  display: flex;
-  justify-content: flex-end;
-
-  @include m.mobile {
+// Under the page's root (`.page` on its bento grid): these rules outrank the shared bento
+// classes (styles/bento.module.scss), whatever order the stylesheets load in.
+.page {
+  // ---- Heading and the visitor's store ------------------------------------------------
+  .intro {
+    display: flex;
+    flex-direction: column;
     justify-content: center;
+    gap: 18px;
+    padding: 32px 8px;
+
+    @include m.mobile {
+      padding: 8px 0;
+      gap: 14px;
+    }
   }
-}
 
-.buttonWrapper {
-  width: 100%;
-  max-width: 380px;
+  .title {
+    margin: 0;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -1.5px;
 
-  @include m.mobile {
-    max-width: none;
+    @include m.mobile {
+      font-size: 34px;
+      letter-spacing: -1px;
+      line-height: 1.05;
+    }
   }
-}
 
-.storeLinks {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 24px;
-  margin: 24px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 14px;
+  .lead {
+    margin: 0;
+    max-width: 520px;
+    font-size: 19px;
+    line-height: 1.5;
+    color: v.$colorTextSecondary;
 
-  a {
-    color: inherit;
+    @include m.mobile {
+      font-size: v.$textSizeXS;
+    }
+  }
+
+  // Holds the hint the server renders, then the button of the detected platform: as tall as the
+  // button with a link under it, so nothing below moves when one replaces the other.
+  .primarySlot {
+    min-height: 96px;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .primary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .primaryButton {
+    padding: 18px 32px;
+    font-size: 18px;
+
+    @include m.mobile {
+      padding: 16px 26px;
+    }
+  }
+
+  .secondaryLink {
+    font-size: 15px;
+    color: v.$colorTextSecondary;
     text-decoration: underline;
-    opacity: 0.7;
+    text-underline-offset: 3px;
+  }
 
-    &:hover {
-      opacity: 1;
+  .chooseHint {
+    margin: 0;
+    padding: 16px 0;
+    font-size: 17px;
+    color: v.$colorHint;
+  }
+
+  .telegram {
+    align-self: flex-start;
+  }
+
+  // ---- The card beside the heading ------------------------------------------------------
+
+  .aside {
+    min-height: 440px;
+    padding: 0;
+    // The chips reach past the card's edges.
+    overflow: visible;
+
+    @include m.mobile {
+      min-height: 380px;
+      overflow: hidden;
+    }
+  }
+
+  .asidePhones {
+    position: absolute;
+    inset-inline-start: 50%;
+    bottom: -30px;
+    width: 260px;
+    height: auto;
+    transform: translateX(-50%) rotate(-3deg);
+
+    @include m.mobile {
+      width: 230px;
+      bottom: -40px;
+    }
+  }
+
+  .asideChip {
+    inset-inline-start: -20px;
+    top: 60px;
+    transform: rotate(-6deg);
+
+    @include m.mobile {
+      inset-inline-start: 12px;
+      top: 24px;
+    }
+  }
+
+  .asideStat {
+    inset-inline-end: -14px;
+    top: 160px;
+    transform: rotate(5deg);
+
+    @include m.mobile {
+      inset-inline-end: 12px;
+      top: auto;
+      bottom: 28px;
+    }
+  }
+
+  // ---- Platforms ----------------------------------------------------------------------------
+
+  .platforms {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .platformsTitle {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 600;
+
+    @include m.mobile {
+      font-size: v.$textSizeM;
+    }
+  }
+
+  .tiles {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include m.mobile {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+
+  .tile {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 200px;
+    padding: 28px;
+    border-radius: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    @include m.mobile {
+      min-height: 150px;
+      padding: 20px;
+      border-radius: v.$radiusCardMobile;
+    }
+  }
+
+  .tileWhite {
+    background: v.$colorWhite;
+  }
+
+  .tileGray {
+    background: v.$colorLightGrey;
+  }
+
+  .tileBlack {
+    background: v.$colorBlack;
+    color: v.$colorWhite;
+  }
+
+  .tileName {
+    margin: 0;
+    font-size: v.$textSizeM;
+    font-weight: 600;
+    line-height: 1.2;
+
+    @include m.mobile {
+      font-size: 18px;
+    }
+  }
+
+  .tileLinks {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tileLink {
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid v.$colorBlack;
+    font-size: 14px;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+
+    @include m.mobile {
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+  }
+
+  .tileLinkSolid {
+    background: v.$colorBlack;
+    color: v.$colorWhite;
+  }
+
+  .tileLinkOutlined {
+    background: transparent;
+    color: v.$colorBlack;
+  }
+
+  .tileLinkOnBlack {
+    border-color: v.$colorWhite;
+
+    &.tileLinkSolid {
+      background: v.$colorWhite;
+      color: v.$colorBlack;
+    }
+
+    &.tileLinkOutlined {
+      color: v.$colorWhite;
+    }
+  }
+
+  .betaTag {
+    top: -14px;
+    inset-inline-end: 20px;
+    padding: 6px 12px;
+    font-size: 13px;
+    transform: rotate(6deg);
+  }
+
+  // ---- Other ways to install ----------------------------------------------------------------
+
+  .moreWays {
+    padding: 32px 40px;
+    gap: 16px;
+
+    @include m.mobile {
+      padding: 24px;
+    }
+  }
+
+  .notes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 760px;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .note {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: v.$colorTextSecondary;
+
+    a {
+      color: v.$colorBlack;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  .noteLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-top: 6px;
+  }
+
+  // ---- Three steps ---------------------------------------------------------------------------
+
+  .stepsTitle {
+    margin-top: 32px;
+
+    @include m.mobile {
+      margin-top: 24px;
+    }
+  }
+
+  .step {
+    min-height: 440px;
+    padding-bottom: 0;
+
+    @include m.mobile {
+      min-height: 0;
+      padding-bottom: 0;
+    }
+  }
+
+  .stepTitle {
+    white-space: pre-line;
+  }
+
+  .stepImage {
+    margin-top: auto;
+    align-self: center;
+    width: 82%;
+    max-width: 300px;
+    height: auto;
+  }
+
+  // ---- Open source -----------------------------------------------------------------------------
+
+  // The home page's card (sections/open-source) across the page: the seated figure on the side.
+  .openSource.openSource {
+    min-height: 240px;
+    padding: 40px;
+    padding-inline-end: 260px;
+
+    @include m.mobile {
+      min-height: 0;
+      padding: 24px 24px 150px;
     }
   }
 }
 
-.note {
-  max-width: 640px;
-  margin: 16px 0 0;
-  font-size: 14px;
-  text-align: center;
-  opacity: 0.7;
-
-  a {
-    color: inherit;
-    text-decoration: underline;
-  }
-}
-
-.noteLinks {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px 16px;
-  margin-top: 4px;
+html[dir='rtl'] .asidePhones {
+  transform: translateX(50%) rotate(3deg);
 }

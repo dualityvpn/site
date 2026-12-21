@@ -3,6 +3,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import Card from '@/ui/Card/Card';
 import { getPricingCatalog, type PlanId } from '@/lib/pricing/catalog';
 import { formatLocalPrice } from '@/lib/utils/currency';
+import bento from '@/styles/bento.module.scss';
 import styles from './home.module.scss';
 
 /** The three plans in short on the home page: monthly prices and limits from the catalogue. */
@@ -21,10 +22,10 @@ const PlansOverviewSection = () => {
   return (
     <Card
       theme="gray"
-      className={clsx(styles.card, styles.span8, styles.plans)}
+      className={clsx(bento.card, bento.span8, styles.plans)}
     >
       <div className={styles.plansHeader}>
-        <h2 className={styles.sectionTitle}>{t('title')}</h2>
+        <h2 className={bento.sectionTitle}>{t('title')}</h2>
         <span className={styles.plansNote}>{t('note', { price: formatLocalPrice(yearlyFrom, locale) })}</span>
       </div>
       <ul className={styles.planGrid}>

@@ -1,18 +1,325 @@
-@use '@/styles/variables.scss' as v;
-@use '@/styles/mixins.scss' as m;
+// The pricing page: what only its cards have (the grid and the cards: styles/bento.module.scss).
+@use 'styles/variables' as v;
+@use 'styles/mixins' as m;
 
-.compare {
-  margin: 0;
-  text-align: center;
-  font-size: v.$textSizeS;
+$hintOnBlack: #9ca3af;
 
-  a {
+// Under the page's root (`.page` on its bento grid): these rules outrank the shared bento
+// classes (styles/bento.module.scss), whatever order the stylesheets load in.
+.page {
+  // ---- Title and billing switch ----------------------------------------------------
+  .plansHeader {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 0 8px;
+
+    @include m.mobile {
+      padding-top: 16px;
+      gap: 20px;
+    }
+  }
+
+  .plansHeading {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 640px;
+  }
+
+  .plansTitle {
+    margin: 0;
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -2px;
+
+    @include m.mobile {
+      font-size: 48px;
+      letter-spacing: -1px;
+    }
+  }
+
+  .plansLead {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.5;
+    color: v.$colorTextSecondary;
+
+    @include m.mobile {
+      font-size: v.$textSizeXS;
+    }
+  }
+
+  // Behind the plan cards (they come later on the page): the fingers peek out above Premium.
+  .headerHand {
+    inset-inline-end: 260px;
+    top: 8px;
+    width: 100px;
+    transform: rotate(-18deg);
+
+    @include m.tablet {
+      inset-inline-end: 50%;
+    }
+
+    @include m.mobile {
+      display: none;
+    }
+  }
+
+  // ---- Plans ---------------------------------------------------------------------
+
+  .plan {
+    gap: 16px;
+    // The Premium tag reaches past the card's edge.
+    overflow: visible;
+  }
+
+  .planName {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  .planPrice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .planAmount {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+
+    @include m.mobile {
+      font-size: 44px;
+    }
+  }
+
+  .planPeriod {
+    font-size: 17px;
+    color: v.$colorHint;
+  }
+
+  .fullPrice {
+    font-size: 17px;
+    opacity: 0.6;
+  }
+
+  .planAlternative {
+    margin-top: -8px;
+    font-size: 15px;
+    color: v.$colorHint;
+  }
+
+  .planOffer {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .planSubtitle {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: v.$colorTextSecondary;
+  }
+
+  .planDark {
+    .planPeriod,
+    .planAlternative {
+      color: $hintOnBlack;
+    }
+
+    .planSubtitle {
+      color: v.$colorGrey;
+    }
+  }
+
+  .planButton {
+    align-self: stretch;
+    width: auto;
+    margin-top: auto;
+  }
+
+  .planTag {
+    top: -18px;
+    inset-inline-end: 28px;
+    transform: rotate(6deg);
+  }
+
+  // ---- Every plan ------------------------------------------------------------------
+
+  .everyPlan {
+    padding: 32px 36px;
+    gap: 16px;
+
+    @include m.mobile {
+      padding: 24px;
+    }
+  }
+
+  .everyPlan .everyPlanList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 32px;
+
+    @include m.mobile {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  // ---- Pay your way ------------------------------------------------------------------
+
+  .pay {
+    min-height: 240px;
+    padding: 32px 36px;
+
+    @include m.mobile {
+      min-height: 0;
+      padding: 24px;
+    }
+  }
+
+  .payPills {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    @include m.mobile {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 8px;
+      margin-top: 12px;
+    }
+  }
+
+  .payPill {
+    box-shadow: v.$shadowSoft;
+    font-size: 14px;
+
+    @include m.mobile {
+      position: static;
+    }
+  }
+
+  .payPill1 {
+    inset-inline-end: 30px;
+    top: 28px;
+    transform: rotate(6deg);
+  }
+
+  .payPill2 {
+    inset-inline-end: 70px;
+    top: 84px;
+    transform: rotate(-5deg);
+  }
+
+  .payPill3 {
+    inset-inline-end: 24px;
+    top: 136px;
+    transform: rotate(3deg);
+  }
+
+  .payPill4 {
+    inset-inline-end: 96px;
+    top: 184px;
+    transform: rotate(-4deg);
+  }
+
+  // ---- Team --------------------------------------------------------------------------
+
+  .team {
+    padding: 36px;
+    gap: 12px;
+
+    @include m.mobile {
+      padding: 24px;
+    }
+  }
+
+  .teamTag {
+    position: relative;
+    align-self: flex-start;
+    margin-bottom: 8px;
+    font-size: 14px;
+    transform: rotate(-3deg);
+  }
+
+  .teamTitle {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+  }
+
+  .team .teamText {
+    max-width: 440px;
+  }
+
+  .teamSetup {
+    position: relative;
+    z-index: 1;
+    margin: 12px 0 0;
+    font-size: v.$textSizeS;
+    font-weight: 600;
+  }
+
+  .teamButton {
+    margin-top: 12px;
+  }
+
+  // ---- Price comparison ----------------------------------------------------------------
+
+  .compare {
+    min-height: 240px;
+    padding: 36px 36px 140px;
+
+    @include m.mobile {
+      min-height: 0;
+      padding: 24px 24px 140px;
+    }
+  }
+
+  .compareLink {
+    position: relative;
+    z-index: 1;
+    max-width: 340px;
+    font-size: v.$textSizeM;
+    font-weight: 600;
+    line-height: 1.3;
     color: v.$colorBlack;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    @include m.mobile {
+      font-size: v.$textSizeS;
+    }
   }
 
-  @include m.mobile {
-    font-size: 16px;
+  .arrow {
+    display: inline-block;
   }
+
+  .compareSeated {
+    inset-inline-end: 12px;
+    bottom: -150px;
+    width: 170px;
+    transform: rotate(-6deg);
+  }
+}
+
+html[dir='rtl'] .arrow {
+  transform: scaleX(-1);
 }

@@ -5,6 +5,7 @@ import Card from '@/ui/Card/Card';
 import ButtonLink from '@/ui/Button/ButtonLink';
 import { SERVER_LOCATIONS, countryFlag } from '@/data/server-locations';
 import { SITE_FACTS } from '@/lib/config/site-facts';
+import bento from '@/styles/bento.module.scss';
 import styles from './home.module.scss';
 
 /** The server location the flags highlight (the black pill). */
@@ -19,26 +20,26 @@ const FeaturesSection = () => {
     <>
       <Card
         theme="white"
-        className={clsx(styles.card, styles.outlined, styles.span4, styles.feature)}
+        className={clsx(bento.card, bento.outlined, bento.span4, styles.feature)}
       >
-        <h3 className={styles.cardTitle}>{t('noLogs.title')}</h3>
-        <p className={styles.cardText}>{t('noLogs.text')}</p>
+        <h3 className={bento.cardTitle}>{t('noLogs.title')}</h3>
+        <p className={bento.cardText}>{t('noLogs.text')}</p>
         <Image
           src="/assets/images/sections/home/hand.png"
           alt=""
           width={400}
           height={795}
           sizes="200px"
-          className={clsx(styles.peek, styles.handPeek)}
+          className={clsx(bento.peek, styles.handPeek)}
         />
       </Card>
 
       <Card
         theme="gray"
-        className={clsx(styles.card, styles.span4, styles.feature)}
+        className={clsx(bento.card, bento.span4, styles.feature)}
       >
-        <h3 className={styles.cardTitle}>{t('servers.title', { count: SITE_FACTS.serverCountries })}</h3>
-        <p className={styles.cardText}>{t('servers.text')}</p>
+        <h3 className={bento.cardTitle}>{t('servers.title', { count: SITE_FACTS.serverCountries })}</h3>
+        <p className={bento.cardText}>{t('servers.text')}</p>
         <ul className={styles.flags}>
           {SERVER_LOCATIONS.map((loc) => (
             <li
@@ -53,17 +54,17 @@ const FeaturesSection = () => {
 
       <Card
         theme="black"
-        className={clsx(styles.card, styles.span4, styles.feature, styles.routing)}
+        className={clsx(bento.card, bento.span4, styles.feature, styles.routing)}
       >
-        <h3 className={styles.cardTitle}>{t('routing.title')}</h3>
-        <p className={clsx(styles.cardText, styles.onBlack)}>{t('routing.text')}</p>
+        <h3 className={bento.cardTitle}>{t('routing.title')}</h3>
+        <p className={clsx(bento.cardText, bento.onBlack)}>{t('routing.text')}</p>
         <Image
           src="/assets/routing/Body.png"
           alt={t('routing.imageAlt')}
           width={415}
           height={871}
           sizes="190px"
-          className={clsx(styles.peek, styles.routingPhone)}
+          className={clsx(bento.peek, styles.routingPhone)}
         />
         <ButtonLink
           href="/routing"
