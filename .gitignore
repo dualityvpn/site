@@ -113,3 +113,5 @@ public/robots.txt
 # The free tools' explanations and FAQ (/tools/what-is-my-ip, /tools/dns-leak-test): not in this repository, put in place by
 # deps/fetch.sh. There are no stand-ins: without the assets repository the tool shows without them.
 /content/tools/
+# The operator's figures (users, server countries): content/site/facts.json, from the private assets.
+/content/site/
